@@ -251,19 +251,70 @@
  * "Seasonal layer". Everything here is keyed off <html data-wd-season>,
  * which the inline head script in src/lib/seasonal.ts sets before first
  * paint, so none of it renders (or downloads) out of season. Decorative
- * art only: no copy changes, no layout shift, transform/opacity animation
- * only, and every one-off animation ends within 5s (WCAG 2.2.2).
+ * art only: no copy changes, no layout shift, transform/opacity/clip-path
+ * animation only, and every one-off animation ends within 5s.
+ *
+ * The head script also sets the December arc: data-wd-phase (advent, eve,
+ * newyear) and data-wd-daypart (day, dusk, night, from Roseville's
+ * sunset). The daypart drives the light: halos, light pools, stars and
+ * windows come up at dusk and night and soften by day.
  *
  * Motion runs only under `html[data-wd-season]:not([data-wd-season-calm])`
  * and prefers-reduced-motion: no-preference. The head script adds
  * data-wd-season-calm for reduced-motion and Save-Data visitors, who see
- * every piece in its finished, lit state.
+ * every piece in its finished, lit state. Looping ambience also stops
+ * under data-wd-season-paused (the hero's "Pause holiday animations"
+ * button, WCAG 2.2.2).
  * ------------------------------------------------------------------ */
 :root {
   /* Reserved for seasonal art — never for UI, text, or CTAs. */
   --wd-xmas-wire: #0a1226;
+  --wd-xmas-wire-light: #26305e;
   --wd-xmas-red: #ff6f61;
   --wd-xmas-gold: #ffd56a;
+}
+
+/* Light by daypart. Default (no arc) sits between dusk and day. */
+html[data-wd-season] {
+  --wd-halo: 0.55;
+  --wd-halo-size: 1;
+  --wd-pool: 0.16;
+  --wd-stars: 0.85;
+  --wd-windows: 0.6;
+  --wd-star-glow: 0.85;
+  --wd-moon: 0;
+  --wd-shade: 0.1;
+  --wd-wire: var(--wd-xmas-wire);
+}
+html[data-wd-season][data-wd-daypart="day"] {
+  --wd-halo: 0.4;
+  --wd-halo-size: 0.88;
+  --wd-pool: 0.08;
+  --wd-stars: 0.5;
+  --wd-windows: 0.3;
+  --wd-star-glow: 0.7;
+  --wd-shade: 0;
+}
+html[data-wd-season][data-wd-daypart="dusk"] {
+  --wd-halo: 0.66;
+  --wd-halo-size: 1.08;
+  --wd-pool: 0.22;
+  --wd-stars: 0.75;
+  --wd-windows: 0.8;
+  --wd-moon: 0.75;
+  --wd-shade: 0.16;
+  --wd-wire: #1a2350;
+}
+html[data-wd-season][data-wd-daypart="night"] {
+  --wd-halo: 0.86;
+  --wd-halo-size: 1.25;
+  --wd-pool: 0.34;
+  --wd-stars: 1;
+  --wd-windows: 1;
+  --wd-star-glow: 1;
+  --wd-moon: 1;
+  --wd-shade: 0.3;
+  --wd-wire: #262f62;
 }
 
 .wd-season-only {
@@ -279,16 +330,100 @@ html[data-wd-season] body:has([data-wd-season-quiet]) .wd-footer-greeting {
   display: none;
 }
 
+/* Greeting lines follow the phase (advent when there is no arc). */
+.wd-greet {
+  display: none;
+}
+html:not([data-wd-phase]) .wd-greet-advent,
+html[data-wd-phase="advent"] .wd-greet-advent,
+html[data-wd-phase="eve"] .wd-greet-eve,
+html[data-wd-phase="newyear"] .wd-greet-newyear {
+  display: inline;
+}
+
+/* Gold foil: the greeting in the display serif, with one highlight sweep.
+   The sweep is a clip-path band over a brighter copy of the text (the copy
+   has empty alt text, so screen readers hear the words once). */
+html[data-wd-season] .wd-foil {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.08em;
+  letter-spacing: 0.005em;
+  background: linear-gradient(100deg, #e2b85c 0%, #fff0c0 42%, #d9a64a 62%, #f4d58a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-wd-season] .wd-foil.hidden {
+  display: none;
+}
+@media (min-width: 40rem) {
+  html[data-wd-season] .wd-foil.sm\:hidden {
+    display: none;
+  }
+  html[data-wd-season] .wd-foil.sm\:inline {
+    display: inline-block;
+  }
+}
+html[data-wd-season] .wd-foil::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: #fffbe8;
+  -webkit-text-fill-color: #fffbe8;
+  clip-path: polygon(-30% 0, -18% 0, -24% 100%, -36% 100%);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  html[data-wd-season] .wd-foil {
+    background: none;
+    color: CanvasText;
+  }
+  html[data-wd-season] .wd-foil::after {
+    display: none;
+  }
+}
+@keyframes wd-foil-sweep {
+  from {
+    clip-path: polygon(-30% 0, -18% 0, -24% 100%, -36% 100%);
+  }
+  to {
+    clip-path: polygon(118% 0, 130% 0, 124% 100%, 112% 100%);
+  }
+}
+
 /* ---------- Homepage hero: twilight over the Pacific ---------- */
 
 /* Sunset to starry night: a deep sky that warms to a hibiscus-coral glow
-   over the water, settling into the navy reviews band below. */
+   over the water, settling into the navy reviews band below. Day lifts it
+   toward blue hour; night deepens it. Text stays AA throughout. */
 html[data-wd-season] .wd-hero-night {
   background:
     radial-gradient(ellipse 60% 34% at 74% 100%, rgb(255 138 101 / 0.42), transparent 72%),
     radial-gradient(ellipse 40% 24% at 20% 100%, rgb(255 213 106 / 0.12), transparent 70%),
     linear-gradient(180deg, #081330 0%, #0f1d4a 34%, #1d2763 60%, #3a2f6e 82%, #5b3a6f 100%);
   color-scheme: dark;
+}
+html[data-wd-season][data-wd-daypart="day"] .wd-hero-night {
+  background:
+    radial-gradient(ellipse 60% 34% at 74% 100%, rgb(255 160 120 / 0.34), transparent 72%),
+    radial-gradient(ellipse 40% 24% at 20% 100%, rgb(255 213 106 / 0.1), transparent 70%),
+    linear-gradient(180deg, #0c1c46 0%, #15306a 34%, #253f7a 60%, #3e3f7a 82%, #5c4476 100%);
+}
+html[data-wd-season][data-wd-daypart="dusk"] .wd-hero-night {
+  background:
+    radial-gradient(ellipse 70% 40% at 74% 100%, rgb(255 138 101 / 0.55), transparent 72%),
+    radial-gradient(ellipse 46% 28% at 22% 100%, rgb(255 190 110 / 0.18), transparent 70%),
+    linear-gradient(180deg, #091433 0%, #111f4e 32%, #23296a 58%, #45316f 80%, #6b3c6c 100%);
+}
+html[data-wd-season][data-wd-daypart="night"] .wd-hero-night {
+  background:
+    radial-gradient(ellipse 60% 30% at 74% 100%, rgb(255 128 101 / 0.3), transparent 72%),
+    radial-gradient(ellipse 40% 24% at 20% 100%, rgb(255 213 106 / 0.08), transparent 70%),
+    linear-gradient(180deg, #050b22 0%, #0a1538 34%, #141c50 60%, #2a2460 82%, #45306a 100%);
 }
 html[data-wd-season] .wd-hero-night::before,
 html[data-wd-season] .wd-hero-night::after {
@@ -309,8 +444,9 @@ html[data-wd-season] .wd-hero-night::before {
     radial-gradient(1.2px 1.2px at 94% 22%, rgb(255 248 230 / 0.8), transparent),
     radial-gradient(1px 1px at 33% 63%, rgb(255 248 230 / 0.5), transparent);
   background-size: 560px 380px;
+  opacity: var(--wd-stars);
 }
-/* A second, brighter set of stars that twinkles a few times on arrival. */
+/* A second, brighter set of stars that twinkles on arrival. */
 html[data-wd-season] .wd-hero-night::after {
   background-image:
     radial-gradient(2px 2px at 14% 28%, rgb(255 236 190 / 0.95), transparent),
@@ -318,65 +454,175 @@ html[data-wd-season] .wd-hero-night::after {
     radial-gradient(1.8px 1.8px at 76% 36%, rgb(255 236 190 / 0.9), transparent),
     radial-gradient(1.4px 1.4px at 61% 52%, rgb(255 236 190 / 0.8), transparent);
   background-size: 720px 420px;
-  opacity: 0.85;
+  opacity: calc(var(--wd-stars) * 0.85);
+}
+
+/* The moon rises at dusk and night (desktop sky), upper left of the scene:
+   the scene's key light. On Christmas Eve a sleigh crosses in front of it. */
+.wd-sky {
+  z-index: 0;
+}
+.wd-moon {
+  position: absolute;
+  left: 48%;
+  top: 34px;
+  display: none;
+  width: 54px;
+  aspect-ratio: 1;
+  opacity: var(--wd-moon);
+}
+.wd-moon svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.wd-moon-halo {
+  position: absolute;
+  inset: -110%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 246 214 / 0.3) 0, rgb(200 210 255 / 0.1) 30%, transparent 62%);
+}
+@media (min-width: 64rem) {
+  .wd-moon {
+    display: block;
+  }
+}
+.wd-sleigh {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  width: clamp(150px, 14vw, 200px);
+  opacity: 0;
+}
+.wd-sleigh svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 64rem) {
+  html[data-wd-eve-moment] .wd-sleigh {
+    display: block;
+  }
+}
+/* It appears right of the greeting chip, crosses in front of the moon and
+   climbs out of the top-right of the sky, clear of text and the palm. */
+@keyframes wd-sleigh-cross {
+  0% {
+    opacity: 0;
+    transform: translate(max(36vw, 480px), 40px);
+  }
+  14% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(102vw, -64px);
+  }
+}
+@keyframes wd-sleigh-bob {
+  0%,
+  100% {
+    transform: translateY(6px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-9deg);
+  }
 }
 
 /* The scene scales from its own width, so every piece keeps its place
-   from a phone to a desktop. */
+   from a phone to a desktop. `--u` is one scene unit. */
 .wd-scene {
+  --u: 1cqw;
   container-type: inline-size;
 }
 
-/* String lights: bulbs hang from the wire and switch on one by one. */
+/* String lights: a socket, glass with a hot white core inside a coloured
+   body, and an additive halo (pre-rendered gradient, screen blend). They
+   switch on one by one, then twinkle softly until paused. */
 .wd-bulb {
   position: absolute;
   z-index: 1;
-  width: 1.9cqw;
+  width: calc(var(--u) * 1.9);
   translate: -50% 0;
+  transform-origin: 50% 0;
 }
 .wd-bulb::before {
   /* socket */
   content: "";
   display: block;
-  width: 1cqw;
-  height: 1.1cqw;
+  width: calc(var(--u) * 1);
+  height: calc(var(--u) * 1.1);
   margin: 0 auto;
-  border-radius: 0.25cqw;
-  background: var(--wd-xmas-wire);
+  border-radius: calc(var(--u) * 0.25);
+  background: linear-gradient(90deg, #1c2546, var(--wd-xmas-wire) 60%);
 }
 .wd-bulb > span {
   position: relative;
   display: block;
-  height: 2.6cqw;
+  height: calc(var(--u) * 2.6);
   border-radius: 50% 50% 46% 46% / 38% 38% 62% 62%;
-  background: radial-gradient(circle at 40% 32%, #fffaf0 0 18%, var(--bulb) 60%);
+  background:
+    radial-gradient(circle at 42% 40%, #fff 0 13%, color-mix(in srgb, var(--bulb) 35%, #fff) 26%, var(--bulb) 56%, color-mix(in srgb, var(--bulb) 72%, #000) 100%);
+  box-shadow: inset 0 calc(var(--u) * -0.35) calc(var(--u) * 0.5) rgb(0 0 0 / 0.25);
 }
 .wd-bulb > span::after {
-  /* glow */
+  /* halo */
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 7cqw;
+  width: calc(var(--u) * 7);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: var(--wd-halo-size);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--bulb) 70%, #fff) 0,
+    color-mix(in srgb, var(--bulb) 60%, transparent) 20%,
+    color-mix(in srgb, var(--bulb) 18%, transparent) 44%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: var(--wd-halo);
+  pointer-events: none;
+}
+.wd-bulb::after {
+  /* a second, wider bloom that breathes while the lights twinkle */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 2.3);
+  width: calc(var(--u) * 11);
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 9999px;
-  background: radial-gradient(circle, var(--bulb) 0, transparent 68%);
-  opacity: 0.55;
+  background: radial-gradient(circle, color-mix(in srgb, var(--bulb) 40%, transparent) 0, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--wd-halo) * 0.35);
+  pointer-events: none;
 }
 .wd-bulb-sm {
-  width: 1.4cqw;
+  width: calc(var(--u) * 1.4);
   rotate: 12deg;
 }
 .wd-bulb-sm::before {
-  width: 0.8cqw;
-  height: 0.8cqw;
+  width: calc(var(--u) * 0.8);
+  height: calc(var(--u) * 0.8);
 }
 .wd-bulb-sm > span {
-  height: 1.9cqw;
+  height: calc(var(--u) * 1.9);
 }
 .wd-bulb-sm > span::after {
-  width: 5.5cqw;
+  width: calc(var(--u) * 5.5);
+}
+.wd-bulb-sm::after {
+  top: calc(var(--u) * 1.7);
+  width: calc(var(--u) * 8);
 }
 @keyframes wd-bulb-on {
   0% {
@@ -395,12 +641,81 @@ html[data-wd-season] .wd-hero-night::after {
     opacity: 0.6;
   }
 }
+@keyframes wd-bulb-breathe {
+  from {
+    opacity: calc(var(--wd-halo) * 0.15);
+  }
+  to {
+    opacity: calc(var(--wd-halo) * 0.7);
+  }
+}
+/* Christmas Eve: every bulb chases once. No 0%/100% stops, so it rides on
+   top of the switch-on and settles back to it. */
+@keyframes wd-bulb-chase {
+  40% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+/* A tap plucks the strand: each bulb swings on its socket, outward from
+   the one touched. */
+@keyframes wd-pluck {
+  0% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  62% {
+    transform: rotate(5deg);
+  }
+  82% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
 
-/* The star on top of the palm: it ignites once the trunk lights reach it. */
+/* Invisible tap targets on the signature pieces (at least 32px). */
+.wd-hit {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 2.3);
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.wd-hit-crown {
+  width: max(64px, calc(var(--u) * 16));
+  height: max(64px, calc(var(--u) * 16));
+}
+.wd-hit-sticker {
+  width: max(40px, calc(var(--u) * 12));
+  height: max(40px, calc(var(--u) * 12));
+}
+@media (hover: hover) {
+  .wd-bulb:has(.wd-hit:hover) > span::after {
+    opacity: 1;
+  }
+  [data-wd-crown-host]:has(.wd-hit-crown:hover) .wd-star-glow {
+    opacity: 1;
+    scale: 1.12;
+  }
+}
+
+/* The star on top of the palm: it ignites once the trunk lights reach it,
+   then its gold foil catches the light once. */
 .wd-star {
   position: absolute;
   z-index: 2;
-  width: 10cqw;
+  width: calc(var(--u) * 10);
   aspect-ratio: 1;
   translate: -50% -50%;
 }
@@ -409,13 +724,18 @@ html[data-wd-season] .wd-hero-night::after {
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 1.2cqw rgb(255 213 106 / 0.8));
+  filter: drop-shadow(0 0 calc(var(--u) * 1.2) rgb(255 213 106 / 0.8));
 }
 .wd-star-glow {
   position: absolute;
   inset: -90%;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgb(255 222 140 / 0.55) 0, rgb(255 180 100 / 0.18) 38%, transparent 66%);
+  background: radial-gradient(circle, rgb(255 230 150 / 0.62) 0, rgb(255 190 110 / 0.2) 36%, transparent 66%);
+  mix-blend-mode: screen;
+  opacity: var(--wd-star-glow);
+  transition:
+    opacity 0.3s ease,
+    scale 0.3s ease;
 }
 .wd-star-rays {
   position: absolute;
@@ -423,6 +743,11 @@ html[data-wd-season] .wd-hero-night::after {
   background: repeating-conic-gradient(from 0deg, rgb(255 236 190 / 0.32) 0deg 3deg, transparent 3deg 30deg);
   mask-image: radial-gradient(circle, #000 18%, transparent 62%);
   opacity: 0.7;
+}
+.wd-star-sheen {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
+  transform: rotate(20deg);
 }
 @keyframes wd-star-ignite {
   0% {
@@ -448,7 +773,6 @@ html[data-wd-season] .wd-hero-night::after {
     transform: scale(1.25);
   }
   100% {
-    opacity: 1;
     transform: scale(1);
   }
 }
@@ -463,6 +787,46 @@ html[data-wd-season] .wd-hero-night::after {
   100% {
     opacity: 0.7;
     transform: rotate(30deg) scale(1);
+  }
+}
+@keyframes wd-rays-drift {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(390deg);
+  }
+}
+@keyframes wd-sheen-sweep {
+  from {
+    transform: rotate(20deg) translateX(0);
+  }
+  to {
+    transform: rotate(20deg) translateX(60px);
+  }
+}
+/* A tap (or Christmas Eve) makes the star flare. */
+@keyframes wd-star-flare {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.3) rotate(8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes wd-glow-flare {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.7);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
@@ -484,9 +848,26 @@ html[data-wd-season] .wd-hero-night::after {
     transform: rotate(0deg);
   }
 }
+@keyframes wd-fronds-rustle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  55% {
+    transform: rotate(1.6deg);
+  }
+  80% {
+    transform: rotate(-0.6deg);
+  }
+}
 
 /* Polaroids clipped to the string: one damped swing around the clothespin
-   and a little lift on hover. */
+   and a little lift on hover. Lit from the upper left (the moon), so the
+   shadow falls down and to the right, and the bulbs above pool coloured
+   light on the frame and photo. */
 .wd-polaroid {
   position: absolute;
   z-index: 1;
@@ -494,13 +875,40 @@ html[data-wd-season] .wd-hero-night::after {
   background: var(--color-cream);
   border-radius: 0.6cqw;
   box-shadow:
-    0 2.4cqw 5cqw -1.6cqw rgb(3 8 22 / 0.7),
+    1.2cqw 2.6cqw 5cqw -1.6cqw rgb(3 8 22 / 0.7),
+    0.3cqw 0.6cqw 1cqw -0.3cqw rgb(3 8 22 / 0.35),
     0 0 0 1px rgb(11 33 64 / 0.06);
   rotate: var(--tilt);
   transform-origin: 50% 0;
   transition:
     translate 0.3s ease,
     scale 0.3s ease;
+}
+/* After dark the Polaroids sit in the night (a soft multiply shade that
+   deepens toward the bottom), so the bulbs' light pools read on them. */
+.wd-polaroid::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgb(30 40 90 / 0.35), rgb(14 20 60 / 0.9));
+  mix-blend-mode: multiply;
+  opacity: var(--wd-shade);
+  pointer-events: none;
+}
+.wd-polaroid::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    var(--pool, none),
+    linear-gradient(315deg, rgb(255 150 110 / 0.35), transparent 32%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--wd-pool) * 1.6);
+  pointer-events: none;
 }
 .wd-polaroid:hover {
   translate: 0 -0.8cqw;
@@ -523,16 +931,34 @@ html[data-wd-season] .wd-hero-night::after {
     rotate: var(--tilt);
   }
 }
+@keyframes wd-swing-poke {
+  0% {
+    rotate: var(--tilt);
+  }
+  18% {
+    rotate: calc(var(--tilt) + 6deg);
+  }
+  42% {
+    rotate: calc(var(--tilt) - 3.5deg);
+  }
+  66% {
+    rotate: calc(var(--tilt) + 1.5deg);
+  }
+  100% {
+    rotate: var(--tilt);
+  }
+}
 .wd-clothespin {
   position: absolute;
+  z-index: 3;
   left: 50%;
   top: 0;
   width: 2.6cqw;
   height: 6.4cqw;
   translate: -50% -58%;
   border-radius: 0.5cqw;
-  background: linear-gradient(90deg, #b9864f, #d8ab72 45%, #b9864f);
-  box-shadow: 0 0.4cqw 0.8cqw rgb(3 8 22 / 0.45);
+  background: linear-gradient(90deg, #d8ab72, #e8c48e 35%, #b9864f 80%);
+  box-shadow: 0.3cqw 0.5cqw 0.8cqw rgb(3 8 22 / 0.45);
 }
 .wd-clothespin::after {
   /* a little red ribbon tied round the pin */
@@ -542,13 +968,17 @@ html[data-wd-season] .wd-hero-night::after {
   height: 1.3cqw;
   border-radius: 0.5cqw;
   background: linear-gradient(180deg, #e65a4f, #b02a37);
-  box-shadow: 0 0.2cqw 0.4cqw rgb(3 8 22 / 0.35);
+  box-shadow: 0.15cqw 0.25cqw 0.4cqw rgb(3 8 22 / 0.35);
 }
 
 /* Stickers pop in once the lights are on. */
 .wd-santa,
 .wd-gift {
   z-index: 2;
+  pointer-events: none;
+}
+.wd-hit-sticker {
+  z-index: 3;
 }
 @keyframes wd-sticker-pop {
   0% {
@@ -564,6 +994,36 @@ html[data-wd-season] .wd-hero-night::after {
     transform: none;
   }
 }
+@keyframes wd-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(9deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes wd-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-16%) scale(1.04, 0.97);
+  }
+  50% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  70% {
+    transform: translateY(-5%) scale(1);
+  }
+}
 
 /* "breathe easy." underline turns hibiscus red and draws itself in. */
 html[data-wd-season] .wd-hero-wave {
@@ -575,52 +1035,213 @@ html[data-wd-season] .wd-hero-wave {
   }
 }
 
-/* Plumeria flurry — once per session, under 5s. The layer is a size
-   container so the paths scale with the scene. */
-.wd-flurry {
-  z-index: 3;
-  overflow: hidden;
-  container-type: size;
-  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 82%, transparent);
+/* ---------- Phone first screen (below lg) ---------- */
+.wd-canopy {
+  --canopy-w: clamp(196px, 54vw, 212px);
+  height: calc(var(--canopy-w) * 0.75);
 }
-.wd-petal {
+@media (min-width: 40rem) {
+  .wd-canopy {
+    --canopy-w: clamp(228px, 34vw, 300px);
+  }
+}
+@media (min-width: 64rem) {
+  html[data-wd-season] .wd-canopy {
+    display: none;
+  }
+}
+/* Light from the strand pools on the sky beneath it. */
+.wd-canopy-pool {
+  position: absolute;
+  inset: 0 0 -30%;
+  background:
+    radial-gradient(40% 70% at 28% 0%, rgb(255 210 122 / 0.5), transparent 70%),
+    radial-gradient(34% 60% at 62% 0%, rgb(255 90 78 / 0.35), transparent 70%),
+    radial-gradient(36% 80% at 86% 20%, rgb(255 213 106 / 0.45), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--wd-pool) * 1.4);
+}
+.wd-strand {
+  --u: 5.4px;
   position: absolute;
   top: 0;
-  width: var(--size);
-  margin-left: calc(var(--size) / -2);
-  opacity: 0;
-  animation: wd-petal-fall var(--duration) var(--delay) cubic-bezier(0.3, 0.1, 0.5, 1) both;
+  left: 56px;
+  right: calc(var(--canopy-w) * 0.4375);
+  height: 64px;
 }
-.wd-petal svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0.3rem 0.4rem rgb(3 8 22 / 0.35));
+.wd-canopy-palm {
+  --u: calc(var(--canopy-w) / 64);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--canopy-w);
+  aspect-ratio: 4 / 3;
 }
-.wd-petal-star {
-  width: calc(var(--size) * 0.7);
+.wd-canopy-palm .wd-star {
+  width: calc(var(--u) * 10.5);
 }
-@keyframes wd-petal-fall {
-  0% {
-    opacity: 0;
-    transform: translate(0, -6cqh) rotate(0deg);
-  }
-  12% {
-    opacity: 1;
-  }
-  50% {
-    transform: translate(calc(var(--drift) * -0.6), 46cqh) rotate(calc(var(--spin) * 0.5));
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--drift), 96cqh) rotate(var(--spin));
+@media (min-width: 40rem) {
+  .wd-strand {
+    left: 64px;
   }
 }
 
-/* Light on the water below Diamond Head shimmers a few times. */
+/* The pause control: a small gold star button above the greeting chip. */
+.wd-pause {
+  display: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgb(253 252 250 / 0.22);
+  background: rgb(10 18 38 / 0.55);
+  color: var(--color-cream);
+  box-shadow: 0 0 14px rgb(255 213 106 / 0.18);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.wd-pause svg {
+  width: 24px;
+  height: 24px;
+}
+.wd-pause-star {
+  fill: #e8c06a;
+}
+.wd-pause-glyph {
+  fill: #0a1226;
+}
+.wd-pause[aria-pressed="true"] .wd-pause-star {
+  fill: #c9c4b4;
+}
+.wd-pause:hover {
+  border-color: rgb(255 213 106 / 0.6);
+  background: rgb(10 18 38 / 0.8);
+}
+.wd-pause:focus-visible {
+  outline: 2px solid #ffd56a;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-pause {
+    display: grid;
+  }
+}
+
+/* ---------- Ambience: three depths of petals and gold dust ---------- */
+.wd-ambience {
+  --wd-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2-2.2 8.3-2.2-8.3L1.5 12l8.3-2.2Z' fill='%23ffe08a'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23fffbe8'/%3E%3C/svg%3E");
+  overflow: hidden;
+  container-type: size;
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 88%, transparent);
+}
+.wd-ambience-front {
+  z-index: 3;
+  /* near petals never drift across the doctor card at the foot of the hero */
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 62%, transparent 76%);
+}
+html[data-wd-season-paused] .wd-ambience {
+  display: none;
+}
+.wd-p {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  aspect-ratio: 1;
+  margin-left: calc(var(--s) / -2);
+  transform: translateY(-10cqh);
+}
+.wd-p > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/seasonal/christmas-2026/petal.svg") center / contain no-repeat;
+}
+.wd-p-far > i {
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff6d8 0 30%, rgb(255 226 150 / 0.5) 55%, transparent 72%);
+}
+.wd-p-far {
+  opacity: 0.55;
+}
+.wd-p-mid {
+  opacity: 0.9;
+}
+.wd-p-mid[data-alt] > i {
+  /* a small gold sparkle among the petals */
+  background-image: var(--wd-sparkle);
+  scale: 0.85;
+}
+@media (max-width: 63.98rem) {
+  /* On phones the text runs edge to edge, so the mid layer is tiny gold
+     glints rather than petals. */
+  .wd-p-mid > i {
+    background-image: var(--wd-sparkle);
+    scale: 0.6;
+  }
+}
+@media (min-width: 64rem) {
+  /* New Year: gold confetti beside the text (phones keep tiny glints). */
+  html[data-wd-phase="newyear"] .wd-p-mid > i {
+    /* gold confetti for the New Year week */
+    border-radius: 1px;
+    background: linear-gradient(90deg, #f6d27a, #fff0c0 45%, #d9a64a);
+    mask-image: none;
+    scale: 0.55 1;
+  }
+  html[data-wd-phase="newyear"] .wd-p-mid:nth-child(3n) > i {
+    background: linear-gradient(90deg, #fff6dc, #ffffff 45%, #e9dcc0);
+  }
+  html[data-wd-phase="newyear"] .wd-p-mid:nth-child(4n) > i {
+    background: linear-gradient(90deg, #ff8a7a, #ffd0c4 45%, #e65a4f);
+  }
+}
+.wd-p-near {
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+.wd-p-near > i {
+  background-image: url("/seasonal/christmas-2026/petal-soft.svg");
+}
+.wd-p[data-desk] {
+  display: none;
+}
+@media (max-width: 63.98rem) {
+  .wd-p {
+    left: var(--xp, var(--x));
+  }
+}
+@media (min-width: 64rem) {
+  .wd-p[data-desk] {
+    display: block;
+  }
+}
+@keyframes wd-fall {
+  from {
+    transform: translateY(-10cqh);
+  }
+  to {
+    transform: translateY(108cqh);
+  }
+}
+@keyframes wd-sway {
+  from {
+    transform: translateX(calc(var(--drift) * -1)) rotate(calc(var(--spin) * -0.5));
+  }
+  to {
+    transform: translateX(var(--drift)) rotate(calc(var(--spin) * 0.5));
+  }
+}
+@keyframes wd-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Light on the water below Diamond Head shimmers a few times; the hotel
+   windows along the beach glow with the daypart. */
 @keyframes wd-glint {
   from {
     transform: scaleX(0.7);
@@ -631,23 +1252,14 @@ html[data-wd-season] .wd-hero-wave {
   transform-box: fill-box;
   transform-origin: center;
 }
+.wd-windows {
+  opacity: var(--wd-windows);
+}
 
 /* ---------- Team garland (homepage, below the fold) ---------- */
 .wd-garland {
+  --u: 1.16cqw;
   container-type: inline-size;
-}
-.wd-bulb-garland {
-  width: 2.2cqw;
-}
-.wd-bulb-garland::before {
-  width: 1.2cqw;
-  height: 1.2cqw;
-}
-.wd-bulb-garland > span {
-  height: 3cqw;
-}
-.wd-bulb-garland > span::after {
-  width: 8cqw;
 }
 .wd-garland[data-play="ready"] .wd-bulb > span {
   opacity: 0.15;
@@ -664,6 +1276,9 @@ html[data-wd-season] .wd-hero-wave {
 }
 .wd-greeting[data-play="ready"] .wd-greeting-sparkles {
   opacity: 0;
+}
+html[data-wd-season] .wd-greeting .wd-foil {
+  font-size: 1em;
 }
 
 /* ---------- 404: the Santa tooth over the night Tide ---------- */
@@ -690,21 +1305,39 @@ html[data-wd-season] .wd-porthole {
 
 /* ---------- Motion (full-motion visitors only) ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* One-off reveal (ends within 5s) */
   html[data-wd-season]:not([data-wd-season-calm]) .wd-hero-night::after {
     animation: wd-twinkle 1.5s 0.6s ease-in-out 3 alternate both;
   }
   html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-bulb > span,
-  html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-bulb > span::after {
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-bulb > span::after,
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-canopy .wd-bulb > span,
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-canopy .wd-bulb > span::after {
     animation: wd-bulb-on 0.9s var(--delay, 0s) ease-out both;
   }
-  html[data-wd-season]:not([data-wd-season-calm]) .wd-star-shape {
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-star-shape {
     animation: wd-star-ignite 1.1s 2.45s cubic-bezier(0.34, 1.4, 0.5, 1) both;
   }
-  html[data-wd-season]:not([data-wd-season-calm]) .wd-star-glow {
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-canopy .wd-star-shape {
+    animation: wd-star-ignite 1.1s 1.6s cubic-bezier(0.34, 1.4, 0.5, 1) both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-star-glow {
     animation: wd-star-bloom 1.4s 2.45s ease-out both;
   }
-  html[data-wd-season]:not([data-wd-season-calm]) .wd-star-rays {
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-canopy .wd-star-glow {
+    animation: wd-star-bloom 1.4s 1.6s ease-out both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-star-rays {
     animation: wd-rays-turn 2.2s 2.5s ease-out both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-canopy .wd-star-rays {
+    animation: wd-rays-turn 2.2s 1.65s ease-out both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-scene .wd-star-sheen {
+    animation: wd-sheen-sweep 1.2s 3.5s ease-in-out both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-canopy .wd-star-sheen {
+    animation: wd-sheen-sweep 1.2s 2.7s ease-in-out both;
   }
   html[data-wd-season]:not([data-wd-season-calm]) .wd-bauble {
     animation: wd-bauble-swing 2.2s var(--delay, 2s) cubic-bezier(0.33, 0.7, 0.45, 1) both;
@@ -723,6 +1356,12 @@ html[data-wd-season] .wd-porthole {
     stroke-dashoffset: 1;
     animation: wd-wave-draw 1.5s 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
   }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-chip .wd-foil::after {
+    animation: wd-foil-sweep 1.6s 1.2s ease-in-out both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-greeting[data-play="on"] .wd-foil::after {
+    animation: wd-foil-sweep 1.8s 0.6s ease-in-out both;
+  }
   html[data-wd-season]:not([data-wd-season-calm]) .wd-glints ellipse {
     animation: wd-glint 1.1s var(--delay, 0s) ease-in-out 3 alternate both;
   }
@@ -735,6 +1374,90 @@ html[data-wd-season] .wd-porthole {
   }
   html[data-wd-season]:not([data-wd-season-calm]) .wd-float {
     animation: wd-float 2.4s ease-in-out 0.3s 2 alternate both;
+  }
+
+  /* Looping ambience (stops under the pause control) */
+  html[data-wd-season]:not([data-wd-season-calm]):not([data-wd-season-paused]) .wd-hero-night .wd-bulb::after {
+    animation: wd-bulb-breathe 2.8s calc(var(--delay, 0s) + 1.2s + var(--i, 0) * 0.37s) ease-in-out infinite alternate both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]):not([data-wd-season-paused]) .wd-hero-night .wd-star-rays {
+    animation:
+      wd-rays-turn 2.2s 2.5s ease-out both,
+      wd-rays-drift 90s 4.7s linear infinite;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]):not([data-wd-season-paused]) .wd-canopy .wd-star-rays {
+    animation:
+      wd-rays-turn 2.2s 1.65s ease-out both,
+      wd-rays-drift 90s 3.85s linear infinite;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]):not([data-wd-season-paused]) .wd-ambience {
+    animation: wd-fade-in 1.6s ease-out both;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]):not([data-wd-season-paused]) .wd-p {
+    animation: wd-fall var(--fall) var(--d) linear infinite;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]):not([data-wd-season-paused]) .wd-p > i {
+    animation: wd-sway var(--sway) var(--d) ease-in-out infinite alternate;
+  }
+  .wd-ambience[data-idle] .wd-p,
+  .wd-ambience[data-idle] .wd-p > i {
+    animation-play-state: paused;
+  }
+
+  /* Christmas Eve, once per session on the homepage */
+  html[data-wd-eve-moment]:not([data-wd-season-calm]) .wd-sleigh {
+    animation: wd-sleigh-cross 4.2s 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;
+  }
+  html[data-wd-eve-moment]:not([data-wd-season-calm]) .wd-sleigh-bob {
+    display: block;
+    animation: wd-sleigh-bob 2.1s 0.8s ease-in-out 2 both;
+  }
+  html[data-wd-eve-moment]:not([data-wd-season-calm]) .wd-hero-night .wd-bulb > span::after {
+    animation:
+      wd-bulb-on 0.9s var(--delay, 0s) ease-out both,
+      wd-bulb-chase 0.7s calc(3.4s + var(--i, 0) * 0.08s) ease-in-out;
+  }
+  html[data-wd-eve-moment]:not([data-wd-season-calm]) .wd-scene .wd-star-glow {
+    animation:
+      wd-star-bloom 1.4s 2.45s ease-out both,
+      wd-glow-flare 1.3s 3.75s ease-in-out;
+  }
+  html[data-wd-eve-moment]:not([data-wd-season-calm]) .wd-canopy .wd-star-glow {
+    animation:
+      wd-star-bloom 1.4s 1.6s ease-out both,
+      wd-glow-flare 1.3s 3.4s ease-in-out;
+  }
+  html[data-wd-eve-moment]:not([data-wd-season-calm]) .wd-chip-glyph {
+    animation: wd-wave 1.2s 3.5s ease-in-out;
+  }
+
+  /* Tap reactions (user-initiated, so they also play while paused) */
+  html[data-wd-season]:not([data-wd-season-calm]) [data-wd-strand][data-poked] .wd-bulb {
+    animation: wd-pluck 1.1s var(--pd, 0ms) cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) [data-wd-crown-host][data-poked] .wd-star-shape {
+    animation: wd-star-flare 0.9s ease-in-out;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) [data-wd-crown-host][data-poked] .wd-star-glow {
+    animation: wd-glow-flare 0.9s ease-in-out;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) [data-wd-crown-host][data-poked] .wd-star-sheen {
+    animation: wd-sheen-sweep 0.9s ease-in-out;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) [data-wd-crown-host][data-poked] .wd-bauble {
+    animation: wd-bauble-swing 1.8s cubic-bezier(0.33, 0.7, 0.45, 1);
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) [data-wd-crown-host][data-poked] .wd-fronds {
+    animation: wd-fronds-rustle 1.2s ease-in-out;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-polaroid[data-poked] {
+    animation: wd-swing-poke 1.8s cubic-bezier(0.33, 0.7, 0.45, 1);
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-santa[data-poked] {
+    animation: wd-wave 1s ease-in-out;
+  }
+  html[data-wd-season]:not([data-wd-season-calm]) .wd-gift[data-poked] {
+    animation: wd-hop 0.8s ease-out;
   }
 }
 @keyframes wd-twinkle {

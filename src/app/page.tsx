@@ -10,7 +10,14 @@ import {
   VisitPanel,
 } from "@/components/sections";
 import { JsonLd } from "@/components/page-templates";
-import { ChristmasHeroScene, HeroShoreline, PoinsettiaGlyph } from "@/components/seasonal";
+import {
+  ChristmasHeroScene,
+  HeroShoreline,
+  HeroSky,
+  PhoneHeroCanopy,
+  SeasonGreetingChip,
+} from "@/components/seasonal";
+import { SeasonAmbience, SeasonPauseButton, SeasonPokes } from "@/components/seasonal-client";
 import { WaveUnderline } from "@/components/waves";
 import {
   artwork,
@@ -29,15 +36,16 @@ export default function Home() {
       <JsonLd />
 
       <section className="wd-hero-night relative overflow-hidden bg-background">
+        <HeroSky />
         <HeroShoreline />
+        <SeasonAmbience depth="back" />
+        <PhoneHeroCanopy />
+        <SeasonPokes />
         <div className="wrap-wide relative grid items-center gap-12 pb-20 pt-14 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24 lg:pt-20">
           <div>
-            <div className="wd-season-only mb-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/[0.07] py-1.5 pl-2 pr-4 text-[13px] font-medium text-cream/90">
-                <PoinsettiaGlyph className="size-5 shrink-0" />
-                Mele Kalikimaka · calm, gentle care all season
-              </p>
-            </div>
+            <SeasonGreetingChip>
+              <SeasonPauseButton className="absolute bottom-[calc(100%+0.75rem)] left-0 z-[2]" />
+            </SeasonGreetingChip>
             <span className="inline-flex max-w-full flex-nowrap items-center gap-2.5 font-sans text-[10px] font-semibold uppercase leading-[1.45] tracking-[0.12em] text-ocean-600 season:text-gold-soft sm:text-[11px] sm:tracking-[0.24em]">
               <Image
                 src={brandAssets.icon}
@@ -90,7 +98,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[640px] pb-10 season:pb-16 sm:pb-8 sm:season:pb-8 lg:max-w-none lg:pb-0 lg:season:pb-0">
+          <div className="relative mx-auto w-full max-w-[640px] pb-10 season:pb-28 sm:pb-8 sm:season:pb-8 lg:max-w-none lg:pb-0 lg:season:pb-0">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-deep shadow-soft-lg season:hidden sm:aspect-[4/3] lg:aspect-square">
               <AmbientVideo
                 artwork={artwork.tide}
@@ -136,6 +144,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <SeasonAmbience depth="front" />
       </section>
 
       <HomeReviewProof />

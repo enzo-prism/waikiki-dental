@@ -5,8 +5,15 @@ import { runInNewContext } from "node:vm";
 import {
   SEASON_ATTRIBUTE,
   SEASON_CALM_ATTRIBUTE,
+  SEASON_DAYPART_ATTRIBUTE,
+  SEASON_EVE_ATTRIBUTE,
+  SEASON_EVE_KEY,
   SEASON_OPT_OUT_KEY,
+  SEASON_PAUSED_ATTRIBUTE,
+  SEASON_PAUSE_KEY,
+  SEASON_PHASE_ATTRIBUTE,
   SEASON_PREVIEW_KEY,
+  DAYPART_RECHECK_MS,
   activeSeason,
   buildSeasonScript,
   christmas2026,
@@ -55,6 +62,7 @@ function runScript({
   now,
   theme = christmas2026,
   search = "",
+  pathname = "/",
   local = new Map<string, string>(),
   session = new Map<string, string>(),
   reducedMotion,
@@ -63,21 +71,23 @@ function runScript({
   now: string;
   theme?: SeasonalTheme;
   search?: string;
+  pathname?: string;
   local?: Storage;
   session?: Storage;
   reducedMotion?: boolean;
   saveData?: boolean;
 }) {
   const attributes = new Map<string, string>();
-  const fixed = new Date(now).getTime();
+  const clock = { now: new Date(now).getTime() };
+  const intervals: { fn: () => void; ms: number }[] = [];
   class FixedDate extends Date {
     constructor(...args: unknown[]) {
-      if (args.length === 0) super(fixed);
+      if (args.length === 0) super(clock.now);
       else super(...(args as [string]));
     }
   }
   const window: Record<string, unknown> = {
-    location: { search },
+    location: { search, pathname },
   };
   if (reducedMotion !== undefined) {
     window.matchMedia = (query: string) => ({
@@ -100,6 +110,7 @@ function runScript({
   const document = {
     documentElement: {
       setAttribute: (name: string, value: string) => void attributes.set(name, value),
+      getAttribute: (name: string) => attributes.get(name) ?? null,
     },
   };
 
@@ -110,15 +121,33 @@ function runScript({
     Date: FixedDate,
     Intl,
     URLSearchParams,
+    setInterval: (fn: () => void, ms: number) => void intervals.push({ fn, ms }),
   });
 
   return {
     season: attributes.get(SEASON_ATTRIBUTE) ?? null,
     calm: attributes.has(SEASON_CALM_ATTRIBUTE),
+    phase: attributes.get(SEASON_PHASE_ATTRIBUTE) ?? null,
+    daypart: attributes.get(SEASON_DAYPART_ATTRIBUTE) ?? null,
+    paused: attributes.has(SEASON_PAUSED_ATTRIBUTE),
+    eve: attributes.has(SEASON_EVE_ATTRIBUTE),
+    intervals,
+    /** Moves the fake clock and fires the re-check timers. */
+    tick(to: string) {
+      clock.now = new Date(to).getTime();
+      for (const interval of intervals) interval.fn();
+      return {
+        phase: attributes.get(SEASON_PHASE_ATTRIBUTE) ?? null,
+        daypart: attributes.get(SEASON_DAYPART_ATTRIBUTE) ?? null,
+      };
+    },
     local,
     session,
   };
 }
+
+/** A Pacific Standard Time (UTC-8) instant, as the practice's clock reads it. */
+const pst = (day: string, time: string) => `${day}T${time}:00-08:00`;
 
 describe("buildSeasonScript", () => {
   it("turns Christmas on only from Nov 27 through Dec 31, Pacific time", () => {
@@ -198,11 +227,111 @@ describe("buildSeasonScript", () => {
   });
 });
 
+describe("December arc (phase and daypart)", () => {
+  it("moves advent → eve → newyear at local midnight on Dec 24 and Dec 26", () => {
+    const at = (day: string, time: string) => runScript({ now: pst(day, time) }).phase;
+    assert.equal(at("2026-11-27", "00:00"), "advent");
+    assert.equal(at("2026-12-23", "23:59"), "advent");
+    assert.equal(at("2026-12-24", "00:00"), "eve");
+    assert.equal(at("2026-12-25", "23:59"), "eve");
+    assert.equal(at("2026-12-26", "00:00"), "newyear");
+    assert.equal(at("2026-12-31", "23:59"), "newyear");
+  });
+
+  it("switches everything off at local midnight on Jan 1", () => {
+    const last = runScript({ now: pst("2026-12-31", "23:59") });
+    assert.equal(last.season, "christmas");
+    const jan1 = runScript({ now: pst("2027-01-01", "00:00") });
+    assert.deepEqual([jan1.season, jan1.phase, jan1.daypart], [null, null, null]);
+  });
+
+  it("follows Roseville's sunset: dusk from 30 minutes before to 30 after", () => {
+    // Dec 1-7 sunset is 16:45, sunrise 07:06.
+    const at = (time: string) => runScript({ now: pst("2026-12-03", time) }).daypart;
+    assert.equal(at("07:05"), "night");
+    assert.equal(at("07:06"), "day");
+    assert.equal(at("12:00"), "day");
+    assert.equal(at("16:14"), "day");
+    assert.equal(at("16:15"), "dusk");
+    assert.equal(at("16:45"), "dusk");
+    assert.equal(at("17:14"), "dusk");
+    assert.equal(at("17:15"), "night");
+    assert.equal(at("23:59"), "night");
+    assert.equal(at("00:00"), "night");
+  });
+
+  it("uses each week's sunset (later by New Year's Eve)", () => {
+    // Dec 29-31 sunset is 16:53, so 16:22 is still day and 17:22 still dusk.
+    const at = (time: string) => runScript({ now: pst("2026-12-31", time) }).daypart;
+    assert.equal(at("16:22"), "day");
+    assert.equal(at("16:23"), "dusk");
+    assert.equal(at("17:22"), "dusk");
+    assert.equal(at("17:23"), "night");
+  });
+
+  it("re-checks the daypart every 10 minutes while the tab is open", () => {
+    const run = runScript({ now: pst("2026-12-10", "16:10") });
+    assert.equal(run.daypart, "day");
+    assert.deepEqual(
+      run.intervals.map((interval) => interval.ms),
+      [DAYPART_RECHECK_MS],
+    );
+    assert.equal(run.tick(pst("2026-12-10", "16:20")).daypart, "dusk");
+    assert.equal(run.tick(pst("2026-12-10", "17:20")).daypart, "night");
+    assert.equal(run.tick(pst("2026-12-24", "00:00")).phase, "eve");
+  });
+
+  it("previews ?phase= and ?daypart= only while the season is on", () => {
+    const eve = runScript({
+      now: pst("2026-12-03", "12:00"),
+      search: "?season=christmas&phase=eve&daypart=night",
+    });
+    assert.deepEqual([eve.phase, eve.daypart, eve.intervals.length], ["eve", "night", 0]);
+    const newYear = runScript({ now: pst("2026-12-03", "12:00"), search: "?phase=newyear&daypart=dusk" });
+    assert.deepEqual([newYear.phase, newYear.daypart], ["newyear", "dusk"]);
+    const bogus = runScript({ now: pst("2026-12-03", "12:00"), search: "?phase=summer&daypart=noon" });
+    assert.deepEqual([bogus.phase, bogus.daypart], ["advent", "day"]);
+    const off = runScript({ now: pst("2026-12-03", "12:00"), search: "?season=off&phase=eve" });
+    assert.deepEqual([off.season, off.phase], [null, null]);
+    const outOfSeason = runScript({ now: pst("2027-02-01", "12:00"), search: "?phase=eve&daypart=night" });
+    assert.deepEqual([outOfSeason.phase, outOfSeason.daypart], [null, null]);
+  });
+
+  it("plays the Christmas Eve moment once per session, on the homepage, with motion", () => {
+    const session = new Map<string, string>();
+    const now = pst("2026-12-24", "18:00");
+    assert.equal(runScript({ now, pathname: "/reviews/", session }).eve, false);
+    assert.equal(runScript({ now, session }).eve, true);
+    assert.equal(session.get(SEASON_EVE_KEY), "1");
+    assert.equal(runScript({ now, session }).eve, false);
+    assert.equal(runScript({ now, reducedMotion: true }).eve, false);
+    assert.equal(runScript({ now: pst("2026-12-23", "18:00") }).eve, false);
+  });
+
+  it("remembers the pause control and skips the Eve moment while paused", () => {
+    const local = new Map([[SEASON_PAUSE_KEY, "1"]]);
+    const paused = runScript({ now: pst("2026-12-24", "18:00"), local });
+    assert.deepEqual([paused.paused, paused.eve], [true, false]);
+    assert.equal(runScript({ now: pst("2026-12-24", "18:00") }).paused, false);
+    assert.equal(runScript({ now: JAN_1_MIDNIGHT, local }).paused, false);
+  });
+
+  it("sets no arc for themes without one (the Halloween history)", () => {
+    const run = runScript({ now: pst("2026-12-03", "12:00"), theme: halloween2026 });
+    assert.equal(run.season, null);
+    assert.equal(runScript({ now: OCT_1_MIDNIGHT, theme: halloween2026 }).phase, null);
+  });
+});
+
 describe("seasonal assets", () => {
   it("ship every file the active season references", () => {
     assert.equal(activeSeason, christmas2026);
     assert.ok(activeSeason.startsOn <= activeSeason.endsOn);
-    const files = [activeSeason.icon];
+    const files = [
+      activeSeason.icon,
+      "/seasonal/christmas-2026/petal.svg",
+      "/seasonal/christmas-2026/petal-soft.svg",
+    ];
     for (const file of files) {
       assert.ok(existsSync(new URL(`../../public${file}`, import.meta.url)), `${file} is missing`);
     }

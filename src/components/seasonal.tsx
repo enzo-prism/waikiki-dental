@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PlumeriaFlurry, SeasonPlay } from "@/components/seasonal-client";
+import { SeasonPlay } from "@/components/seasonal-client";
 import { activeSeason, buildSeasonScript } from "@/lib/seasonal";
 import { artwork, doctorPortrait, teamStory } from "@/lib/site";
 
@@ -228,118 +228,126 @@ const wireBulbs = [
   delay: f(0.3 + i * 0.14),
 }));
 
-/* The palm: a quadratic trunk from the bottom-right corner to its crown. */
-const CROWN = { x: 88, y: 13 };
-const BASE = { x: 101, y: 104 };
-const TRUNK_CTRL = { x: 103, y: 52 };
+type Pt = { x: number; y: number };
 
-function trunkPoint(t: number) {
+/**
+ * A palm, in scene units. The trunk is a quadratic curve from `base` (off
+ * the bottom or side of the frame) to the crown. The desktop palm grows from
+ * the beach; the phone palm leans in from the right edge.
+ */
+type PalmSpec = {
+  id: string;
+  crown: Pt;
+  base: Pt;
+  ctrl: Pt;
+  /** Trunk half-width at the base; it tapers to half of this at the crown. */
+  width: number;
+  /** Fade the trunk out toward the beach (desktop). */
+  fade: boolean;
+  fronds: Frond[];
+  baubles: { frond: number; color: string; shine: string; drop: number }[];
+  trunkBulbs: number;
+};
+
+type Frond = { angle: number; length: number; droop: number };
+
+function trunkPoint(P: PalmSpec, t: number) {
   const u = 1 - t;
   return {
-    x: u * u * BASE.x + 2 * u * t * TRUNK_CTRL.x + t * t * CROWN.x,
-    y: u * u * BASE.y + 2 * u * t * TRUNK_CTRL.y + t * t * CROWN.y,
+    x: u * u * P.base.x + 2 * u * t * P.ctrl.x + t * t * P.crown.x,
+    y: u * u * P.base.y + 2 * u * t * P.ctrl.y + t * t * P.crown.y,
   };
 }
-function trunkNormal(t: number) {
-  const dx = 2 * (1 - t) * (TRUNK_CTRL.x - BASE.x) + 2 * t * (CROWN.x - TRUNK_CTRL.x);
-  const dy = 2 * (1 - t) * (TRUNK_CTRL.y - BASE.y) + 2 * t * (CROWN.y - TRUNK_CTRL.y);
+function trunkNormal(P: PalmSpec, t: number) {
+  const dx = 2 * (1 - t) * (P.ctrl.x - P.base.x) + 2 * t * (P.crown.x - P.ctrl.x);
+  const dy = 2 * (1 - t) * (P.ctrl.y - P.base.y) + 2 * t * (P.crown.y - P.ctrl.y);
   const length = Math.hypot(dx, dy);
   return { x: -dy / length, y: dx / length };
 }
-const trunkWidth = (t: number) => 2.6 - 1.3 * t;
+const trunkWidth = (P: PalmSpec, t: number) => P.width * (1 - 0.5 * t);
 
-function trunkShape() {
+function trunkShape(P: PalmSpec) {
   const left: string[] = [];
   const right: string[] = [];
   for (let i = 0; i <= 20; i++) {
     const t = i / 20;
-    const p = trunkPoint(t);
-    const n = trunkNormal(t);
-    const w = trunkWidth(t);
+    const p = trunkPoint(P, t);
+    const n = trunkNormal(P, t);
+    const w = trunkWidth(P, t);
     left.push(`${f(p.x + n.x * w)} ${f(p.y + n.y * w)}`);
     right.unshift(`${f(p.x - n.x * w)} ${f(p.y - n.y * w)}`);
   }
   return `M${left.join(" L")} L${right.join(" L")}Z`;
 }
 
-function trunkRings() {
+function trunkRings(P: PalmSpec) {
   return Array.from({ length: 16 }, (_, i) => {
     const t = 0.04 + i * 0.058;
-    const p = trunkPoint(t);
-    const n = trunkNormal(t);
-    const w = trunkWidth(t) * 0.96;
+    const p = trunkPoint(P, t);
+    const n = trunkNormal(P, t);
+    const w = trunkWidth(P, t) * 0.96;
     return `M${f(p.x + n.x * w)} ${f(p.y + n.y * w)} Q${f(p.x + 0.4)} ${f(p.y + 1.2)} ${f(p.x - n.x * w)} ${f(p.y - n.y * w)}`;
   }).join(" ");
 }
 
 /** Lights wound around the trunk: alternate sides, bottom to top. */
-const trunkBulbs = Array.from({ length: 9 }, (_, i) => {
-  const t = 0.16 + i * 0.088;
-  const p = trunkPoint(t);
-  const n = trunkNormal(t);
-  const w = trunkWidth(t) * 0.9 * (i % 2 === 0 ? 1 : -1);
-  return {
-    x: f(p.x + n.x * w),
-    y: f(p.y + n.y * w),
-    color: bulbColors[(i + 2) % bulbColors.length],
-    delay: f(1.25 + i * 0.13),
-  };
-});
+function trunkBulbs(P: PalmSpec) {
+  return Array.from({ length: P.trunkBulbs }, (_, i) => {
+    const t = 0.16 + i * 0.088;
+    const p = trunkPoint(P, t);
+    const n = trunkNormal(P, t);
+    const w = trunkWidth(P, t) * 0.9 * (i % 2 === 0 ? 1 : -1);
+    return {
+      x: f(p.x + n.x * w),
+      y: f(p.y + n.y * w),
+      color: bulbColors[(i + 2) % bulbColors.length],
+      delay: f(1.25 + i * 0.13),
+    };
+  });
+}
 
-function trunkWrap() {
+function trunkWrap(P: PalmSpec) {
   const points = Array.from({ length: 61 }, (_, i) => {
     const t = 0.13 + (i / 60) * 0.76;
-    const p = trunkPoint(t);
-    const n = trunkNormal(t);
+    const p = trunkPoint(P, t);
+    const n = trunkNormal(P, t);
     const phase = Math.cos(((t - 0.16) / 0.088) * Math.PI);
-    const w = trunkWidth(t) * 0.9 * phase;
+    const w = trunkWidth(P, t) * 0.9 * phase;
     return `${f(p.x + n.x * w)} ${f(p.y + n.y * w)}`;
   });
   return `M${points.join(" L")}`;
 }
 
-type Frond = { angle: number; length: number; droop: number };
-
-/** Fronds radiate from the crown; angles in degrees (0 = right, -90 = up). */
-const fronds: Frond[] = [
-  { angle: -158, length: 21, droop: 8 },
-  { angle: -128, length: 17, droop: 5 },
-  { angle: -92, length: 12, droop: 3 },
-  { angle: -52, length: 15, droop: 5 },
-  { angle: -14, length: 17, droop: 8 },
-  { angle: 168, length: 22, droop: 12 },
-  { angle: 138, length: 16, droop: 10 },
-  { angle: 52, length: 13, droop: 8 },
-];
-
-function frondGeometry(frond: Frond) {
+function frondGeometry(crown: Pt, frond: Frond) {
   const a = (frond.angle * Math.PI) / 180;
   const dir = { x: Math.cos(a), y: Math.sin(a) };
   const tip = {
-    x: CROWN.x + dir.x * frond.length,
-    y: CROWN.y + dir.y * frond.length + frond.droop,
+    x: crown.x + dir.x * frond.length,
+    y: crown.y + dir.y * frond.length + frond.droop,
   };
   const ctrl = {
-    x: CROWN.x + dir.x * frond.length * 0.55,
-    y: CROWN.y + dir.y * frond.length * 0.55 - frond.droop * 0.35,
+    x: crown.x + dir.x * frond.length * 0.55,
+    y: crown.y + dir.y * frond.length * 0.55 - frond.droop * 0.35,
   };
   const at = (t: number) => {
     const u = 1 - t;
     return {
-      x: u * u * CROWN.x + 2 * u * t * ctrl.x + t * t * tip.x,
-      y: u * u * CROWN.y + 2 * u * t * ctrl.y + t * t * tip.y,
+      x: u * u * crown.x + 2 * u * t * ctrl.x + t * t * tip.x,
+      y: u * u * crown.y + 2 * u * t * ctrl.y + t * t * tip.y,
     };
   };
   const tangent = (t: number) => {
-    const dx = 2 * (1 - t) * (ctrl.x - CROWN.x) + 2 * t * (tip.x - ctrl.x);
-    const dy = 2 * (1 - t) * (ctrl.y - CROWN.y) + 2 * t * (tip.y - ctrl.y);
+    const dx = 2 * (1 - t) * (ctrl.x - crown.x) + 2 * t * (tip.x - ctrl.x);
+    const dy = 2 * (1 - t) * (ctrl.y - crown.y) + 2 * t * (tip.y - ctrl.y);
     const l = Math.hypot(dx, dy);
     return { x: dx / l, y: dy / l };
   };
-  const dark: string[] = [];
-  const light: string[] = [];
-  let k = 0;
-  for (let t = 0.12; t <= 0.98; t += 0.055, k++) {
+  // Three greens: leaflets that turn up catch the moonlight (upper left),
+  // the ones that hang down sit in shadow, and the lit ones get a bright edge.
+  const lit: string[] = [];
+  const shade: string[] = [];
+  const edge: string[] = [];
+  for (let t = 0.12; t <= 0.98; t += 0.055) {
     const p = at(t);
     const d = tangent(t);
     const len = frond.length * 0.3 * (1 - 0.62 * t);
@@ -350,119 +358,280 @@ function frondGeometry(frond: Frond) {
       const vy = d.x * Math.sin(r) + d.y * Math.cos(r) + 0.35;
       const l = Math.hypot(vx, vy);
       const end = { x: p.x + (vx / l) * len, y: p.y + (vy / l) * len };
-      ((k + (side > 0 ? 1 : 0)) % 2 ? dark : light).push(
-        `M${f(p.x)} ${f(p.y)}L${f(end.x)} ${f(end.y)}`,
-      );
+      const segment = `M${f(p.x)} ${f(p.y)}L${f(end.x)} ${f(end.y)}`;
+      const facesLight = vy / l < 0.2 && vx / l < 0.55;
+      (facesLight ? lit : shade).push(segment);
+      if (facesLight) {
+        const mid = { x: (p.x + end.x) / 2, y: (p.y + end.y) / 2 };
+        edge.push(`M${f(p.x)} ${f(p.y - 0.12)}L${f(mid.x)} ${f(mid.y - 0.12)}`);
+      }
     }
   }
   return {
-    spine: `M${CROWN.x} ${CROWN.y}Q${f(ctrl.x)} ${f(ctrl.y)} ${f(tip.x)} ${f(tip.y)}`,
-    dark: dark.join(""),
-    light: light.join(""),
+    spine: `M${crown.x} ${crown.y}Q${f(ctrl.x)} ${f(ctrl.y)} ${f(tip.x)} ${f(tip.y)}`,
+    lit: lit.join(""),
+    shade: shade.join(""),
+    edge: edge.join(""),
     tip,
   };
 }
 
-const frondShapes = fronds.map(frondGeometry);
+/** The desktop palm: grows from the beach in the bottom-right corner. */
+const desktopPalm: PalmSpec = {
+  id: "d",
+  crown: { x: 88, y: 13 },
+  base: { x: 101, y: 104 },
+  ctrl: { x: 103, y: 52 },
+  width: 2.6,
+  fade: true,
+  fronds: [
+    { angle: -158, length: 21, droop: 8 },
+    { angle: -128, length: 17, droop: 5 },
+    { angle: -92, length: 12, droop: 3 },
+    { angle: -52, length: 15, droop: 5 },
+    { angle: -14, length: 17, droop: 8 },
+    { angle: 168, length: 22, droop: 12 },
+    { angle: 138, length: 16, droop: 10 },
+    { angle: 52, length: 13, droop: 8 },
+  ],
+  baubles: [
+    { frond: 3, color: "#e0a93a", shine: "#fff1c4", drop: 3.5 },
+    { frond: 4, color: "#c8323f", shine: "#ffb3a6", drop: 4.5 },
+    { frond: 7, color: "#2f7d5b", shine: "#b9f0d2", drop: 4 },
+  ],
+  trunkBulbs: 9,
+};
 
-/** Baubles hanging from three frond tips. */
-const baubles = [
-  { frond: 3, color: "#e0a93a", shine: "#ffe7a6", drop: 3.5 },
-  { frond: 4, color: "#c8323f", shine: "#ff8a7a", drop: 4.5 },
-  { frond: 7, color: "#2f7d5b", shine: "#8fe0b6", drop: 4 },
-].map((bauble, i) => {
-  const tip = frondShapes[bauble.frond].tip;
-  return { ...bauble, x: f(tip.x - 0.6), y: f(tip.y + 0.4), delay: f(2.2 + i * 0.18) };
-});
+/**
+ * The phone palm leans in from the right edge, so its crown, star and
+ * baubles sit in the hero's empty top-right corner, clear of the text.
+ * Its scene units are shown through PHONE_VIEW (x, y, width, height).
+ */
+const phonePalm: PalmSpec = {
+  id: "m",
+  crown: { x: 76, y: 15 },
+  base: { x: 116, y: 50 },
+  ctrl: { x: 104, y: 19 },
+  width: 3.2,
+  fade: false,
+  fronds: [
+    { angle: 176, length: 24, droop: 6 },
+    { angle: 150, length: 16, droop: 4 },
+    { angle: -166, length: 22, droop: 5 },
+    { angle: -136, length: 18, droop: 4 },
+    { angle: -104, length: 16, droop: 3 },
+    { angle: -72, length: 16, droop: 3 },
+    { angle: -40, length: 17, droop: 5 },
+    { angle: -8, length: 18, droop: 6 },
+    { angle: 26, length: 14, droop: 5 },
+    { angle: 122, length: 10, droop: 2 },
+  ],
+  baubles: [
+    { frond: 2, color: "#c8323f", shine: "#ffb3a6", drop: 2.2 },
+    { frond: 3, color: "#e0a93a", shine: "#fff1c4", drop: 1.4 },
+    { frond: 7, color: "#2f7d5b", shine: "#b9f0d2", drop: 2.4 },
+  ],
+  trunkBulbs: 5,
+};
+const PHONE_VIEW = { x: 40, y: -6, w: 64, h: 48 };
 
-function PalmTree() {
+function placedBaubles(P: PalmSpec) {
+  const tips = P.fronds.map((frond) => frondGeometry(P.crown, frond).tip);
+  return P.baubles.map((bauble, i) => ({
+    ...bauble,
+    x: f(tips[bauble.frond].x - 0.6),
+    y: f(tips[bauble.frond].y + 0.4),
+    delay: f(2.2 + i * 0.18),
+  }));
+}
+
+/**
+ * The palm, lit like the scene: moonlight from the upper left, the sunset
+ * (and the lights) warming it from the lower right.
+ */
+function PalmTree({ palm, viewBox = "0 0 100 100" }: { palm: PalmSpec; viewBox?: string }) {
+  const id = (name: string) => `wd-${palm.id}-${name}`;
+  const fronds = palm.fronds.map((frond) => frondGeometry(palm.crown, frond));
+  const baubles = placedBaubles(palm);
+  const { crown } = palm;
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 100 100"
+      viewBox={viewBox}
       className="wd-palm pointer-events-none absolute inset-0 size-full overflow-visible"
     >
       <defs>
-        <linearGradient id="wd-trunk" x1="0" x2="1">
-          <stop offset="0" stopColor="#4d3322" />
-          <stop offset="0.55" stopColor="#7a5436" />
-          <stop offset="1" stopColor="#5b3d28" />
+        <linearGradient id={id("trunk")} x1="0" x2="1">
+          <stop offset="0" stopColor="#6a4a30" />
+          <stop offset="0.45" stopColor="#7a5436" />
+          <stop offset="1" stopColor="#3f2a1c" />
         </linearGradient>
         {baubles.map((bauble) => (
-          <radialGradient key={bauble.frond} id={`wd-bauble-${bauble.frond}`} cx="0.36" cy="0.32" r="0.75">
+          <radialGradient key={bauble.frond} id={id(`bauble-${bauble.frond}`)} cx="0.34" cy="0.3" r="0.78">
             <stop offset="0" stopColor={bauble.shine} />
-            <stop offset="0.55" stopColor={bauble.color} />
-            <stop offset="1" stopColor="#14243d" stopOpacity="0.9" />
+            <stop offset="0.42" stopColor={bauble.color} />
+            <stop offset="0.86" stopColor="#14243d" stopOpacity="0.92" />
+            <stop offset="1" stopColor="#0a1226" />
           </radialGradient>
         ))}
-        {/* The trunk fades out toward the beach so the palm reads as foreground. */}
-        <linearGradient id="wd-trunk-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.86" stopColor="#fff" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        <linearGradient id={id("cap")} x1="0" x2="1">
+          <stop offset="0" stopColor="#fff0c2" />
+          <stop offset="0.5" stopColor="#d6b271" />
+          <stop offset="1" stopColor="#8a6a34" />
         </linearGradient>
-        <mask id="wd-trunk-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="125">
-          <rect x="-20" y="0" width="140" height="101" fill="url(#wd-trunk-fade)" />
-          <rect x="-20" y="-20" width="140" height="20" fill="#fff" />
-        </mask>
+        {palm.fade ? (
+          <>
+            {/* The trunk fades out toward the beach so the palm reads as foreground. */}
+            <linearGradient id={id("trunk-fade")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0.86" stopColor="#fff" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <mask id={id("trunk-mask")} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="125">
+              <rect x="-20" y="0" width="140" height="101" fill={`url(#${id("trunk-fade")})`} />
+              <rect x="-20" y="-20" width="140" height="20" fill="#fff" />
+            </mask>
+          </>
+        ) : null}
       </defs>
-      <g mask="url(#wd-trunk-mask)">
-        <path d={trunkShape()} fill="url(#wd-trunk)" />
-        <path d={trunkRings()} fill="none" stroke="#3b2618" strokeWidth="0.4" strokeLinecap="round" opacity="0.8" />
-        <path d={trunkWrap()} fill="none" stroke="var(--wd-xmas-wire)" strokeWidth="0.35" />
+      <g mask={palm.fade ? `url(#${id("trunk-mask")})` : undefined}>
+        <path d={trunkShape(palm)} fill={`url(#${id("trunk")})`} />
+        <path d={trunkRings(palm)} fill="none" stroke="#2e1d12" strokeWidth="0.4" strokeLinecap="round" opacity="0.8" />
+        <path d={trunkWrap(palm)} fill="none" stroke="var(--wd-wire, var(--wd-xmas-wire))" strokeWidth="0.35" />
       </g>
-      <g fill="none" strokeLinecap="round">
-        {frondShapes.map((shape, i) => (
+      <g
+        className="wd-fronds"
+        fill="none"
+        strokeLinecap="round"
+        style={{ transformOrigin: `${crown.x}px ${crown.y}px` }}
+      >
+        {fronds.map((shape, i) => (
           <g key={i}>
-            <path d={shape.dark} stroke="#1d5a43" strokeWidth="0.95" />
-            <path d={shape.light} stroke="#2f7d5b" strokeWidth="0.85" />
-            <path d={shape.spine} stroke="#24694e" strokeWidth="0.7" />
+            <path d={shape.shade} stroke="#174a37" strokeWidth="0.95" />
+            <path d={shape.lit} stroke="#2f7d5b" strokeWidth="0.85" />
+            <path d={shape.edge} stroke="#6fbf8f" strokeWidth="0.32" opacity="0.85" />
+            <path d={shape.spine} stroke="#1f5e45" strokeWidth="0.7" />
           </g>
         ))}
       </g>
       <g fill="#5b3d28">
-        <circle cx={CROWN.x - 1.6} cy={CROWN.y + 2.2} r="1.7" />
-        <circle cx={CROWN.x + 1.4} cy={CROWN.y + 2.6} r="1.6" />
-        <circle cx={CROWN.x - 0.1} cy={CROWN.y + 3.9} r="1.5" />
+        <circle cx={crown.x - 1.6} cy={crown.y + 2.2} r="1.7" />
+        <circle cx={crown.x + 1.4} cy={crown.y + 2.6} r="1.6" />
+        <circle cx={crown.x - 0.1} cy={crown.y + 3.9} r="1.5" />
       </g>
-      {baubles.map((bauble) => (
-        <g
-          key={bauble.frond}
-          className="wd-bauble"
-          style={
-            {
-              "--delay": `${bauble.delay}s`,
-              transformOrigin: `${bauble.x}px ${bauble.y}px`,
-            } as React.CSSProperties
-          }
-        >
-          <path d={`M${bauble.x} ${bauble.y}v${bauble.drop}`} stroke="#d6b271" strokeWidth="0.3" />
-          <rect
-            x={bauble.x - 0.75}
-            y={bauble.y + bauble.drop - 0.4}
-            width="1.5"
-            height="1.1"
-            rx="0.3"
-            fill="#d6b271"
-          />
-          <circle cx={bauble.x} cy={bauble.y + bauble.drop + 2.3} r="2.3" fill={`url(#wd-bauble-${bauble.frond})`} />
-        </g>
-      ))}
+      <g fill="#8a6446" opacity="0.7">
+        <circle cx={crown.x - 2.1} cy={crown.y + 1.7} r="0.55" />
+        <circle cx={crown.x + 0.9} cy={crown.y + 2.1} r="0.5" />
+      </g>
+      {baubles.map((bauble) => {
+        const cy = bauble.y + bauble.drop + 2.3;
+        return (
+          <g
+            key={bauble.frond}
+            className="wd-bauble"
+            style={
+              {
+                "--delay": `${bauble.delay}s`,
+                transformOrigin: `${bauble.x}px ${bauble.y}px`,
+              } as React.CSSProperties
+            }
+          >
+            <path d={`M${bauble.x} ${bauble.y}v${bauble.drop}`} stroke="#d6b271" strokeWidth="0.3" />
+            <rect
+              x={bauble.x - 0.75}
+              y={bauble.y + bauble.drop - 0.4}
+              width="1.5"
+              height="1.1"
+              rx="0.3"
+              fill={`url(#${id("cap")})`}
+            />
+            <circle cx={bauble.x} cy={cy} r="2.3" fill={`url(#${id(`bauble-${bauble.frond}`)})`} />
+            {/* rim light: the sunset catching the lower-right edge */}
+            <path
+              d={`M${f(bauble.x + 1.92)} ${f(cy - 0.34)}A1.95 1.95 0 0 1 ${f(bauble.x - 0.34)} ${f(cy + 1.92)}`}
+              fill="none"
+              stroke="#ffb08a"
+              strokeWidth="0.32"
+              strokeLinecap="round"
+              opacity="0.75"
+            />
+            {/* the sky reflected across the middle, then the specular hotspot */}
+            <ellipse cx={bauble.x + 0.2} cy={cy + 0.5} rx="1.7" ry="0.32" fill="#9cc7ff" opacity="0.18" />
+            <ellipse
+              cx={bauble.x - 0.85}
+              cy={cy - 0.95}
+              rx="0.62"
+              ry="0.4"
+              fill="#fff"
+              opacity="0.92"
+              transform={`rotate(-35 ${bauble.x - 0.85} ${cy - 0.95})`}
+            />
+          </g>
+        );
+      })}
     </svg>
   );
 }
 
+/** The star on top of a palm: a gold-foil star with one highlight sweep. */
+function TreeStar({ id, left, top }: { id: string; left: string; top: string }) {
+  const star = "M20 2.5l5.1 11.3 12.3 1.3-9.2 8.3 2.6 12.1L20 29.3 9.2 35.5l2.6-12.1-9.2-8.3 12.3-1.3Z";
+  return (
+    <span aria-hidden="true" className="wd-star pointer-events-none" style={{ left, top }}>
+      <span className="wd-star-glow" />
+      <span className="wd-star-rays" />
+      <svg viewBox="0 0 40 40" className="wd-star-shape">
+        <defs>
+          <linearGradient id={`wd-${id}-star-fill`} x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0" stopColor="#fff6d2" />
+            <stop offset="0.45" stopColor="#ffd56a" />
+            <stop offset="1" stopColor="#d2902c" />
+          </linearGradient>
+          <linearGradient id={`wd-${id}-star-sheen`} x1="0" x2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id={`wd-${id}-star-core`}>
+            <stop offset="0" stopColor="#fffbe8" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#fff3c4" stopOpacity="0" />
+          </radialGradient>
+          <clipPath id={`wd-${id}-star-clip`}>
+            <path d={star} />
+          </clipPath>
+        </defs>
+        <path d={star} fill={`url(#wd-${id}-star-fill)`} stroke="#fff6d2" strokeWidth="1" strokeLinejoin="round" />
+        <g clipPath={`url(#wd-${id}-star-clip)`}>
+          <rect className="wd-star-sheen" x="-18" y="-6" width="12" height="52" fill={`url(#wd-${id}-star-sheen)`} />
+        </g>
+        <circle cx="20" cy="19" r="6" fill={`url(#wd-${id}-star-core)`} />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * A string-light bulb: a socket, a glass with a hot core, and a pre-rendered
+ * additive halo (no live blur). `--u` (set by the parent) is one scene unit.
+ * With `poke`, a 34px invisible hit area lets a tap pluck the strand.
+ */
 function Bulb({
   x,
   y,
   color,
   delay,
+  index = 0,
+  unit = "%",
   className = "",
+  poke = false,
 }: {
   x: number;
   y: number;
   color: string;
   delay: number;
+  index?: number;
+  unit?: "%" | "px";
   className?: string;
+  poke?: boolean;
 }) {
   return (
     <span
@@ -471,13 +640,15 @@ function Bulb({
       style={
         {
           left: `${x}%`,
-          top: `${y}%`,
+          top: `${y}${unit}`,
           "--bulb": color,
           "--delay": `${delay}s`,
+          "--i": index,
         } as React.CSSProperties
       }
     >
       <span />
+      {poke ? <i className="wd-hit" data-wd-poke="bulb" /> : null}
     </span>
   );
 }
@@ -486,71 +657,65 @@ const teamPin = { x: 30, y: wireY(swags[0], 30) };
 const doctorPin = { x: 70, y: wireY(swags[1], 70) };
 /** The doctor's Polaroid hangs lower, on a short twine. */
 const doctorTop = 33;
+const desktopTrunkBulbs = trunkBulbs(desktopPalm);
+
+/**
+ * Coloured light from the nearest bulbs, pooled on each Polaroid (screen
+ * blend; its strength follows the daypart).
+ */
+const teamPool =
+  "radial-gradient(34% 26% at 30% 0%, rgb(95 211 154 / 0.85), transparent 72%), radial-gradient(30% 24% at 67% 0%, rgb(255 241 207 / 0.9), transparent 72%), radial-gradient(28% 22% at 80% 0%, rgb(124 192 255 / 0.85), transparent 72%)";
+const doctorPool =
+  "radial-gradient(44% 22% at 22% 0%, rgb(255 90 78 / 0.55), transparent 72%), radial-gradient(40% 20% at 70% 0%, rgb(255 210 122 / 0.6), transparent 72%)";
 
 export function ChristmasHeroScene() {
   return (
-    <div className="wd-season-only wd-scene relative aspect-square w-full">
-      <PalmTree />
-
-      {/* the star on top of the palm */}
-      <span
+    <div className="wd-season-only wd-scene relative aspect-square w-full" data-wd-crown-host="">
+      <PalmTree palm={desktopPalm} />
+      <TreeStar id="d" left={`${desktopPalm.crown.x}%`} top={`${desktopPalm.crown.y - 6.5}%`} />
+      {/* tap the crown: the star flares, the fronds rustle, the baubles swing */}
+      <i
         aria-hidden="true"
-        className="wd-star pointer-events-none"
-        style={{ left: `${CROWN.x}%`, top: `${CROWN.y - 6.5}%` }}
-      >
-        <span className="wd-star-glow" />
-        <span className="wd-star-rays" />
-        <svg viewBox="0 0 40 40" className="wd-star-shape">
-          <defs>
-            <linearGradient id="wd-star-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#fff6d2" />
-              <stop offset="0.5" stopColor="#ffd56a" />
-              <stop offset="1" stopColor="#e7a93a" />
-            </linearGradient>
-          </defs>
+        className="wd-hit wd-hit-crown"
+        data-wd-poke="crown"
+        style={{ left: `${desktopPalm.crown.x}%`, top: `${desktopPalm.crown.y - 2}%` }}
+      />
+
+      <div className="pointer-events-none absolute inset-0" data-wd-strand="">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 size-full overflow-visible"
+        >
           <path
-            d="M20 2.5l5.1 11.3 12.3 1.3-9.2 8.3 2.6 12.1L20 29.3 9.2 35.5l2.6-12.1-9.2-8.3 12.3-1.3Z"
-            fill="url(#wd-star-fill)"
-            stroke="#fff6d2"
-            strokeWidth="1"
-            strokeLinejoin="round"
+            d={`${wirePath()} M${doctorPin.x} ${f(doctorPin.y)} V${doctorTop}`}
+            fill="none"
+            stroke="var(--wd-wire)"
+            strokeWidth="1.6"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
-      </span>
-
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 size-full overflow-visible"
-      >
-        <path
-          d={`${wirePath()} M${doctorPin.x} ${f(doctorPin.y)} V${doctorTop}`}
-          fill="none"
-          stroke="var(--wd-xmas-wire)"
-          strokeWidth="1.6"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-      {wireBulbs.map((bulb) => (
-        <Bulb key={`w${bulb.x}`} {...bulb} y={bulb.y - 0.6} />
-      ))}
-      {trunkBulbs.map((bulb) => (
-        <Bulb key={`t${bulb.y}`} {...bulb} y={bulb.y - 1.4} className="wd-bulb-sm" />
+        {wireBulbs.map((bulb, i) => (
+          <Bulb key={`w${bulb.x}`} {...bulb} index={i} y={bulb.y - 0.6} poke />
+        ))}
+      </div>
+      {desktopTrunkBulbs.map((bulb, i) => (
+        <Bulb key={`t${bulb.y}`} {...bulb} index={wireBulbs.length + i} y={bulb.y - 1.4} className="wd-bulb-sm" />
       ))}
 
-      <PlumeriaFlurry />
-
-      <SantaTooth className="wd-santa pointer-events-none absolute left-[-4%] top-[44%] w-[14%] -rotate-[9deg] drop-shadow-[0_8px_16px_rgb(3_8_22/0.5)]" />
+      <SantaTooth className="wd-santa absolute left-[-4%] top-[44%] w-[14%] -rotate-[9deg] drop-shadow-[0.6cqw_1.3cqw_1.6cqw_rgb(3_8_22/0.5)]" />
 
       <figure
         className="wd-polaroid p-[2cqw] pb-0"
+        data-wd-poke="self"
         style={
           {
             left: `${teamPin.x - 27}%`,
             top: `${teamPin.y}%`,
             width: "54%",
             "--tilt": "-3.5deg",
+            "--pool": teamPool,
           } as React.CSSProperties
         }
       >
@@ -572,6 +737,7 @@ export function ChristmasHeroScene() {
       {doctorPortrait ? (
         <figure
           className="wd-polaroid p-[1.8cqw] pb-0"
+          data-wd-poke="self"
           style={
             {
               left: `${doctorPin.x - 18}%`,
@@ -579,6 +745,7 @@ export function ChristmasHeroScene() {
               width: "36%",
               "--tilt": "4deg",
               "--delay": "0.25s",
+              "--pool": doctorPool,
             } as React.CSSProperties
           }
         >
@@ -598,10 +765,223 @@ export function ChristmasHeroScene() {
         </figure>
       ) : null}
 
-      <PlumeriaGift className="wd-gift pointer-events-none absolute left-[83%] top-[69%] w-[15%] rotate-[8deg] drop-shadow-[0_10px_18px_rgb(3_8_22/0.55)]" />
+      <PlumeriaGift className="wd-gift absolute left-[83%] top-[69%] w-[15%] rotate-[8deg] drop-shadow-[0.7cqw_1.5cqw_1.8cqw_rgb(3_8_22/0.55)]" />
+      {/* tap targets for the stickers (the SVGs themselves stay inert) */}
+      <i aria-hidden="true" className="wd-hit wd-hit-sticker" data-wd-poke="santa" style={{ left: "3%", top: "52%" }} />
+      <i aria-hidden="true" className="wd-hit wd-hit-sticker" data-wd-poke="gift" style={{ left: "90.5%", top: "76%" }} />
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ *
+ * Phone first screen (below lg): a string of lights along the top edge of
+ * the hero, plugged into the pause control and tied off at a palm that
+ * leans in from the right edge with its star, baubles and wound lights.
+ * Everything sits in the hero's top padding and empty top-right corner,
+ * so it never covers text or controls and never shifts layout.
+ * ------------------------------------------------------------------ */
+
+/** Phone strand: x in % of the strand box, y in px (the box is 64px tall). */
+const phoneSwags: Swag[] = [
+  { x0: 0, y0: 27, x1: 38, y1: 5, sag: 15 },
+  { x0: 38, y0: 5, x1: 100, y1: 46, sag: 4 },
+];
+const phoneStrandBulbs = [
+  [0, 9],
+  [0, 20],
+  [0, 30],
+  [1, 46],
+  [1, 56],
+  [1, 66],
+  [1, 78],
+  [1, 90],
+].map(([swag, x], i) => ({
+  x,
+  y: f(wireY(phoneSwags[swag], x) - 3),
+  color: bulbColors[(i + 1) % bulbColors.length],
+  delay: f(0.25 + i * 0.13),
+}));
+
+/** Scene units → % of the phone canopy box. */
+const phoneX = (x: number) => f(((x - PHONE_VIEW.x) / PHONE_VIEW.w) * 100);
+const phoneY = (y: number) => f(((y - PHONE_VIEW.y) / PHONE_VIEW.h) * 100);
+const phoneTrunkBulbs = trunkBulbs(phonePalm).filter((bulb) => bulb.x < PHONE_VIEW.x + PHONE_VIEW.w - 1);
+
+export function PhoneHeroCanopy() {
+  const wire = phoneSwags
+    .map((swag) => {
+      const points = Array.from({ length: 25 }, (_, i) => {
+        const x = swag.x0 + ((swag.x1 - swag.x0) * i) / 24;
+        return `${f(x)} ${f(wireY(swag, x))}`;
+      });
+      return `M${points.join(" L")}`;
+    })
+    .join(" ");
+  return (
+    <div className="wd-season-only wd-canopy pointer-events-none absolute inset-x-0 top-0 z-[1] lg:hidden">
+      <span aria-hidden="true" className="wd-canopy-pool" />
+      <div className="wd-strand" data-wd-strand="">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 64"
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full overflow-visible"
+        >
+          <path d={wire} fill="none" stroke="var(--wd-xmas-wire-light)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        </svg>
+        {phoneStrandBulbs.map((bulb, i) => (
+          <Bulb key={bulb.x} {...bulb} index={i} unit="px" poke />
+        ))}
+      </div>
+      <div className="wd-canopy-palm" data-wd-crown-host="">
+        <PalmTree
+          palm={phonePalm}
+          viewBox={`${PHONE_VIEW.x} ${PHONE_VIEW.y} ${PHONE_VIEW.w} ${PHONE_VIEW.h}`}
+        />
+        {phoneTrunkBulbs.map((bulb, i) => (
+          <Bulb
+            key={bulb.y}
+            {...bulb}
+            x={phoneX(bulb.x)}
+            y={phoneY(bulb.y - 1.4)}
+            index={phoneStrandBulbs.length + i}
+            className="wd-bulb-sm"
+          />
+        ))}
+        <TreeStar id="m" left={`${phoneX(phonePalm.crown.x)}%`} top={`${phoneY(phonePalm.crown.y - 6.5)}%`} />
+        <i
+          aria-hidden="true"
+          className="wd-hit wd-hit-crown"
+          data-wd-poke="crown"
+          style={{ left: `${phoneX(phonePalm.crown.x)}%`, top: `${phoneY(phonePalm.crown.y)}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Hero sky pieces: the moon (dusk and night) and, on Christmas Eve, a
+ * sleigh that crosses in front of it once per session.
+ * ------------------------------------------------------------------ */
+
+export function HeroSky() {
+  return (
+    <div aria-hidden="true" className="wd-season-only wd-sky pointer-events-none absolute inset-0">
+      <span className="wd-moon">
+        <span className="wd-moon-halo" />
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <radialGradient id="wd-moon-fill" cx="0.38" cy="0.34" r="0.7">
+              <stop offset="0" stopColor="#fffbea" />
+              <stop offset="0.7" stopColor="#f3e6c2" />
+              <stop offset="1" stopColor="#d9c79c" />
+            </radialGradient>
+            <mask id="wd-moon-crescent">
+              <rect width="64" height="64" fill="#fff" />
+              <circle cx="42" cy="25" r="19" fill="#000" />
+            </mask>
+          </defs>
+          <circle cx="32" cy="32" r="22" fill="url(#wd-moon-fill)" mask="url(#wd-moon-crescent)" />
+        </svg>
+      </span>
+      <span className="wd-sleigh">
+        <span className="wd-sleigh-bob">
+          <svg viewBox="0 0 220 60">
+            <defs>
+              <linearGradient id="wd-sleigh-trail" x1="0" x2="1">
+                <stop offset="0" stopColor="#ffd56a" stopOpacity="0" />
+                <stop offset="1" stopColor="#ffd56a" stopOpacity="0.85" />
+              </linearGradient>
+            </defs>
+            <path d="M0 46C40 42 70 34 96 36" fill="none" stroke="url(#wd-sleigh-trail)" strokeWidth="1.6" strokeLinecap="round" />
+            <g fill="#0a1226" stroke="#ffe7a6" strokeWidth="0.7" strokeOpacity="0.6" strokeLinejoin="round">
+              {/* sleigh, runner and Santa */}
+              <path d="M96 32h28c2 0 3 2 2 4l-3 6h-19c-4 0-7-4-8-10Z" />
+              <path d="M98 46h28c3 0 5-2 6-5" fill="none" />
+              <path d="M108 32v-7c0-3 2-5 5-5s5 2 5 5v7Z" />
+              <circle cx="113" cy="17" r="3.6" />
+              <path d="M110 15l5-6 4 4Z" />
+              {/* the reins and three leaping reindeer */}
+              <path d="M126 34L196 22" fill="none" strokeOpacity="0.45" />
+              {[0, 1, 2].map((i) => {
+                const x = 142 + i * 24;
+                const y = 34 - i * 4;
+                return (
+                  <g key={i}>
+                    <path
+                      d={`M${x} ${y}c3-3 11-3 15 0l3-5 3 1-3 6c0 2-1 4-4 5l4 5-2 1-5-5h-6l-4 4-2-1 3-5c-2-1-2-3-2-6Z`}
+                    />
+                    <path d={`M${x + 18} ${y - 4}l-1-5m2 4l3-4`} fill="none" />
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** The greeting chip above the hero eyebrow. Its line follows the December
+ *  arc (set before first paint, so it never shifts): Mele Kalikimaka, then
+ *  Merry Christmas on the 24th and 25th, then a New Year greeting. The
+ *  greeting is set in the display serif with one gold-foil sheen. */
+export function SeasonGreetingChip({ children }: { children?: React.ReactNode }) {
+  return (
+    <div className="wd-season-only relative mb-6">
+      {children}
+      <p className="wd-chip inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/[0.07] py-1.5 pl-2 pr-4 text-[13px] font-medium text-cream/90">
+        <PoinsettiaGlyph className="wd-chip-glyph size-5 shrink-0" />
+        <span className="wd-greet wd-greet-advent">
+          <span className="wd-foil" data-text="Mele Kalikimaka">
+            Mele Kalikimaka
+          </span>
+          <span className="hidden sm:inline"> · calm, gentle care all season</span>
+        </span>
+        <span className="wd-greet wd-greet-eve">
+          <span className="wd-foil" data-text="Merry Christmas">
+            Merry Christmas
+          </span>
+          <span className="hidden sm:inline"> · Mele Kalikimaka from all of us</span>
+        </span>
+        <span className="wd-greet wd-greet-newyear">
+          <span className="wd-foil sm:hidden" data-text="Happy New Year">
+            Happy New Year
+          </span>
+          <span className="wd-foil hidden sm:inline" data-text="Hauʻoli Makahiki Hou">
+            Hauʻoli Makahiki Hou
+          </span>
+          <span className="hidden sm:inline"> · Happy New Year from Waikiki Dental</span>
+        </span>
+      </p>
+    </div>
+  );
+}
+
+/** [x, width, height] of the hotel towers along the beach. */
+const hotels = [
+  [430, 16, 12],
+  [450, 12, 20],
+  [466, 20, 16],
+  [492, 14, 27],
+  [510, 22, 19],
+  [538, 12, 31],
+  [556, 18, 22],
+  [580, 14, 15],
+  [600, 24, 25],
+  [630, 12, 18],
+  [648, 18, 12],
+] as const;
+const hotelWindows = hotels.flatMap(([x, w, h], b) =>
+  Array.from({ length: Math.floor((h - 1) / 3.2) * Math.floor((w - 2) / 3.6) }, (_, i) => {
+    const cols = Math.floor((w - 2) / 3.6);
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    return [x + 1.8 + col * 3.6, 92 - h + 2 + row * 3.2, (b * 7 + i * 13) % 7] as const;
+  }).filter(([, , lit]) => lit > 2),
+);
 
 /** Diamond Head and the evening Pacific at the foot of the twilight hero,
  *  settling into the navy of the reviews band. */
@@ -626,6 +1006,10 @@ export function HeroShoreline() {
       className="wd-season-only wd-shore pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(64px,9vw,140px)] w-full"
     >
       <defs>
+        <radialGradient id="wd-city-glow">
+          <stop offset="0" stopColor="#ffb98a" stopOpacity="0.32" />
+          <stop offset="1" stopColor="#ffb98a" stopOpacity="0" />
+        </radialGradient>
         <linearGradient id="wd-diamond-head" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3a2f63" />
           <stop offset="1" stopColor="#1c1f4c" />
@@ -644,6 +1028,19 @@ export function HeroShoreline() {
         strokeLinecap="round"
         opacity="0.45"
       />
+      {/* Waikiki's hotels at the foot of the crater: their windows glow up
+          at dusk and night (opacity follows the daypart). */}
+      <ellipse className="wd-windows" cx="540" cy="90" rx="150" ry="16" fill="url(#wd-city-glow)" />
+      <g fill="#22204f" opacity="0.92">
+        {hotels.map(([x, w, h]) => (
+          <rect key={x} x={x} y={92 - h} width={w} height={h + 4} rx="0.6" />
+        ))}
+      </g>
+      <g className="wd-windows" fill="#ffd89a">
+        {hotelWindows.map(([x, y], i) => (
+          <rect key={i} x={x} y={y} width="1.6" height="1.2" opacity={0.45 + ((i * 37) % 50) / 100} />
+        ))}
+      </g>
       <path d="M0 140V88c240-10 480-8 720-2s480 4 720-6v60Z" className="fill-deep" />
       <path d="M0 140V104c260-8 520-4 760 2s440 2 680-8v42Z" fill="#0d2648" opacity="0.8" />
       <g className="wd-glints">
@@ -694,10 +1091,17 @@ export function SeasonalFooterGreeting() {
         <span aria-hidden="true" className="wd-greeting-sparkles pointer-events-none absolute inset-0" />
         <PoinsettiaGlyph className="relative size-7 shrink-0" />
         <p className="relative font-serif text-xl italic text-gold-soft sm:text-2xl">
-          Mele Kalikimaka &amp; Hauʻoli Makahiki Hou
+          <span className="wd-foil" data-text="Mele Kalikimaka & Hauʻoli Makahiki Hou">
+            Mele Kalikimaka &amp; Hauʻoli Makahiki Hou
+          </span>
         </p>
         <p className="relative text-sm text-cream/70">
-          Warm holiday wishes from Dr. Mike and the Waikiki Dental team.
+          <span className="wd-greet wd-greet-advent wd-greet-eve">
+            Warm holiday wishes from Dr. Mike and the Waikiki Dental team.
+          </span>
+          <span className="wd-greet wd-greet-newyear">
+            Happy New Year from Dr. Mike and the Waikiki Dental team.
+          </span>
         </p>
       </SeasonPlay>
     </div>
@@ -745,6 +1149,7 @@ export function TeamGarland() {
   return (
     <SeasonPlay
       ariaHidden
+      strand
       className="wd-season-only wd-garland pointer-events-none absolute inset-x-[-2%] top-[-2.5%] z-10 aspect-[100/30]"
     >
       <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
@@ -762,8 +1167,8 @@ export function TeamGarland() {
         {flower(6, 8, "#e65a4f", 0)}
         {flower(94, 8, "#fffaf0", 20)}
       </svg>
-      {bulbs.map((bulb) => (
-        <Bulb key={bulb.x} {...bulb} y={(bulb.y / 30) * 100 - 2} className="wd-bulb-garland" />
+      {bulbs.map((bulb, i) => (
+        <Bulb key={bulb.x} {...bulb} index={i} y={f((bulb.y / 30) * 100 - 2)} className="wd-bulb-garland" poke />
       ))}
     </SeasonPlay>
   );
