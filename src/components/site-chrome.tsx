@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { emergency, hours, navItems, scheduleHref, site } from "@/lib/site";
 import { BrandLogo, Hibiscus } from "./brand";
+import { SeasonalFooterGreeting } from "./seasonal";
 import { DesktopNav, MobileMenu } from "./site-nav";
 
 export function SiteHeader() {
@@ -52,6 +53,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-deep text-cream/75">
+      <SeasonalFooterGreeting />
       <section className="wrap-wide grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_0.9fr]">
         <div>
           <Link

@@ -10,6 +10,7 @@ import {
   ServicesHubPage,
   TestimonialsPage,
 } from "@/components/page-templates";
+import { SeasonQuiet } from "@/components/seasonal";
 import { createPageMetadata } from "@/lib/metadata";
 import {
   findService,
@@ -65,6 +66,9 @@ const staticPages: Record<
   },
 };
 
+// The seasonal layer stays out of the way on these (see AGENTS.md).
+const quietServices = new Set(["iv-sedation", "dental-emergencies"]);
+
 // Routes that have their own dedicated folder (e.g. /request-appointment/)
 // must be excluded here so the catch-all doesn't claim the same path.
 const reservedRoutes = new Set(["request-appointment"]);
@@ -111,11 +115,23 @@ export default async function SlugPage({ params }: Props) {
   if (slug === "waikiki-dental-roseville") return <OfficePage />;
   if (slug === "new-patients") return <NewPatientsPage />;
   if (slug === "patient-testimonials") return <TestimonialsPage />;
-  if (slug === "contact-waikiki-dental") return <ContactPage />;
+  if (slug === "contact-waikiki-dental")
+    return (
+      <>
+        <SeasonQuiet />
+        <ContactPage />
+      </>
+    );
   if (slug === "orthodontics") return <OrthodonticsPage />;
 
   const service = findService(slug);
-  if (service) return <ServicePage service={service} />;
+  if (service)
+    return (
+      <>
+        {quietServices.has(slug) ? <SeasonQuiet /> : null}
+        <ServicePage service={service} />
+      </>
+    );
 
   notFound();
 }

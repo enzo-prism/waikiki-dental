@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { createPageMetadata } from "@/lib/metadata";
+import { SeasonQuiet } from "@/components/seasonal";
 
 const baseMetadata = createPageMetadata({
   title: "Notice of Privacy Practices",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function PrivacyPracticesPage() {
   return (
     <section className="bg-cream py-20 sm:py-28">
+      <SeasonQuiet />
       <div className="wrap">
         <div className="rounded-[2rem] border border-deep/10 bg-white p-7 shadow-sm sm:p-10">
           <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-700">

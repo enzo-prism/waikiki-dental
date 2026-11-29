@@ -5,6 +5,7 @@ import { AppointmentOfficeContact } from "@/components/appointment-office-contac
 import { JarvisBookingTracker } from "@/components/jarvis-booking-tracker";
 import { JsonLd } from "@/components/page-templates";
 import { createPageMetadata } from "@/lib/metadata";
+import { SeasonQuiet } from "@/components/seasonal";
 
 const description =
   "Schedule your dental visit online at Waikiki Dental in Roseville, CA, or call, text, or email our front desk directly.";
@@ -23,6 +24,7 @@ export default function RequestAppointmentPage() {
     <>
       <JsonLd />
       <JarvisBookingTracker />
+      <SeasonQuiet />
       <section className="overflow-x-clip bg-surface-alt">
         <h1 className="sr-only">Request a dental appointment</h1>
         <section id={sedationContactId} tabIndex={-1} aria-labelledby="consultation-heading" className="wrap-wide hidden scroll-mt-24 py-10 target:block">

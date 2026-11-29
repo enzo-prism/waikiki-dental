@@ -4,7 +4,7 @@
  *
  * Pages are prerendered, so the season is decided in the browser by a
  * tiny <head> script (`buildSeasonScript`) that sets
- * <html data-wd-season="halloween"> before first paint. Decorations switch
+ * <html data-wd-season="christmas"> before first paint. Decorations switch
  * on and off on the practice's local calendar day without a redeploy, and
  * every seasonal style is keyed off that attribute.
  *
@@ -12,15 +12,21 @@
  * ------------------------------------------------------------------ */
 
 export const SEASON_ATTRIBUTE = "data-wd-season";
+/**
+ * Set beside the season attribute (before first paint) for visitors who ask
+ * for reduced motion or Save-Data, so seasonal CSS shows every piece in its
+ * finished state without animating it.
+ */
+export const SEASON_CALM_ATTRIBUTE = "data-wd-season-calm";
 
-/** `?season=halloween` previews, `?season=off` opts out, `?season=auto` resets. */
+/** `?season=christmas` previews, `?season=off` opts out, `?season=auto` resets. */
 export const SEASON_QUERY_PARAM = "season";
 /** localStorage: "off" keeps decorations off in this browser. */
 export const SEASON_OPT_OUT_KEY = "wd-season";
 /** sessionStorage: "1" forces the season on for this tab (previews/QA). */
 export const SEASON_PREVIEW_KEY = "wd-season-preview";
 
-export type SeasonName = "halloween";
+export type SeasonName = "halloween" | "christmas";
 
 export type SeasonalTheme = {
   id: string;
@@ -33,6 +39,7 @@ export type SeasonalTheme = {
   icon: string;
 };
 
+/** History: October 2026. Its art lives in git history and public/seasonal. */
 export const halloween2026: SeasonalTheme = {
   id: "halloween-2026",
   name: "halloween",
@@ -42,12 +49,26 @@ export const halloween2026: SeasonalTheme = {
   icon: "/seasonal/halloween-2026/icon.svg",
 };
 
-/** The season this build knows about, or null to ship no seasonal script. */
-export const activeSeason: SeasonalTheme | null = halloween2026;
+/**
+ * "Mele Kalikimaka": the day after Thanksgiving through New Year's Eve on
+ * the practice's calendar. The office is in Roseville, CA, so the season
+ * follows Pacific time even though the brand is Hawaiian.
+ */
+export const christmas2026: SeasonalTheme = {
+  id: "christmas-2026",
+  name: "christmas",
+  startsOn: "2026-11-27",
+  endsOn: "2026-12-31",
+  timeZone: "America/Los_Angeles",
+  icon: "/seasonal/christmas-2026/icon.svg",
+};
 
-/** sessionStorage key: the homepage bat fly-by has played this session. */
-export function batFlightStorageKey(theme: SeasonalTheme) {
-  return `wd-season-bats:${theme.id}`;
+/** The season this build knows about, or null to ship no seasonal script. */
+export const activeSeason: SeasonalTheme | null = christmas2026;
+
+/** sessionStorage key: the homepage plumeria flurry has played this session. */
+export function petalFlurryStorageKey(theme: SeasonalTheme) {
+  return `wd-season-petals:${theme.id}`;
 }
 
 /** YYYY-MM-DD for `now` on the theme's local calendar. */
@@ -80,6 +101,7 @@ export function readActiveSeason(): string | null {
 export function buildSeasonScript(theme: SeasonalTheme) {
   const config = JSON.stringify({
     attribute: SEASON_ATTRIBUTE,
+    calm: SEASON_CALM_ATTRIBUTE,
     name: theme.name,
     startsOn: theme.startsOn,
     endsOn: theme.endsOn,
@@ -105,5 +127,6 @@ if(!on){var t=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",da
 on=/^\\d{4}-\\d{2}-\\d{2}$/.test(t)&&t>=c.startsOn&&t<=c.endsOn}
 if(!on)return;
 d.setAttribute(c.attribute,c.name);
+try{var n=navigator.connection;if((n&&n.saveData)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)d.setAttribute(c.calm,"")}catch(e){}
 }catch(e){}})(${config});`;
 }

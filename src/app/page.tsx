@@ -10,7 +10,7 @@ import {
   VisitPanel,
 } from "@/components/sections";
 import { JsonLd } from "@/components/page-templates";
-import { HalloweenHeroScene, HeroHills, PumpkinGlyph } from "@/components/seasonal";
+import { ChristmasHeroScene, HeroShoreline, PoinsettiaGlyph } from "@/components/seasonal";
 import { WaveUnderline } from "@/components/waves";
 import {
   artwork,
@@ -29,13 +29,13 @@ export default function Home() {
       <JsonLd />
 
       <section className="wd-hero-night relative overflow-hidden bg-background">
-        <HeroHills />
+        <HeroShoreline />
         <div className="wrap-wide relative grid items-center gap-12 pb-20 pt-14 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24 lg:pt-20">
           <div>
             <div className="wd-season-only mb-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/[0.07] py-1.5 pl-2 pr-4 text-[13px] font-medium text-cream/90">
-                <PumpkinGlyph className="size-5 shrink-0" />
-                Happy Halloween · calm, gentle care all season
+                <PoinsettiaGlyph className="size-5 shrink-0" />
+                Mele Kalikimaka · calm, gentle care all season
               </p>
             </div>
             <span className="inline-flex max-w-full flex-nowrap items-center gap-2.5 font-sans text-[10px] font-semibold uppercase leading-[1.45] tracking-[0.12em] text-ocean-600 season:text-gold-soft sm:text-[11px] sm:tracking-[0.24em]">
@@ -99,7 +99,7 @@ export default function Home() {
                 controlClassName="right-4 top-4"
               />
             </div>
-            <HalloweenHeroScene />
+            <ChristmasHeroScene />
 
             <Link
               href="/michael-narodovich-dmd/"

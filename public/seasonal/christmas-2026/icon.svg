@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Waikiki Dental · December 2026: a poinsettia with a gold star. -->
+  <rect width="64" height="64" rx="15" fill="#0b2140"/>
+  <g fill="#2f7d5b">
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z" transform="rotate(24 32 34)"/>
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z" transform="rotate(204 32 34)"/>
+  </g>
+  <g fill="#d63a3f">
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z"/>
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z" transform="rotate(72 32 34)"/>
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z" transform="rotate(144 32 34)"/>
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z" transform="rotate(216 32 34)"/>
+    <path d="M32 34C27.6 24 28.8 13.4 32 3.4 35.2 13.4 36.4 24 32 34Z" transform="rotate(288 32 34)"/>
+  </g>
+  <g fill="#f07a66">
+    <path d="M32 34C29 27 29.8 20 32 13 34.2 20 35 27 32 34Z" transform="rotate(36 32 34)"/>
+    <path d="M32 34C29 27 29.8 20 32 13 34.2 20 35 27 32 34Z" transform="rotate(108 32 34)"/>
+    <path d="M32 34C29 27 29.8 20 32 13 34.2 20 35 27 32 34Z" transform="rotate(180 32 34)"/>
+    <path d="M32 34C29 27 29.8 20 32 13 34.2 20 35 27 32 34Z" transform="rotate(252 32 34)"/>
+    <path d="M32 34C29 27 29.8 20 32 13 34.2 20 35 27 32 34Z" transform="rotate(324 32 34)"/>
+  </g>
+  <circle cx="32" cy="34" r="5" fill="#ffd36b"/>
+  <circle cx="30.6" cy="32.6" r="1.4" fill="#fff6dc"/>
+  <path d="M52 6l1.9 4.3 4.6.5-3.5 3.1 1 4.6-4-2.4-4 2.4 1-4.6-3.5-3.1 4.6-.5Z" fill="#ffd56a"/>
+</svg>

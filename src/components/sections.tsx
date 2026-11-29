@@ -27,6 +27,7 @@ import {
 } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 import { DoctorPortrait, Hibiscus } from "./brand";
+import { TeamGarland } from "./seasonal";
 
 export function Eyebrow({
   children,
@@ -350,6 +351,7 @@ export function TeamWelcome() {
     <section className="bg-surface-alt py-20 sm:py-24">
       <div className="wrap grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16">
         <div className="relative mx-auto w-full max-w-[620px] lg:mx-0">
+          <TeamGarland />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-cream shadow-soft-lg sm:aspect-[7/8]">
             <Image
               src={teamStory.groupImage}
