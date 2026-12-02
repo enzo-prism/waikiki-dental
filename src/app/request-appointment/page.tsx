@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { SeasonQuiet } from "@/components/seasonal";
 
 const description =
-  "Schedule your dental visit online at Waikiki Dental in Roseville, CA, or call, text, or email our front desk directly.";
+  "Book a routine dental visit online at Waikiki Dental in Roseville. For an IV sedation consultation, call or text our front desk at (916) 772-6248.";
 
 const jarvisScheduleSrc =
   "https://schedule.jarvisanalytics.com/frame?eoid=9251&elid=9000000000335";
@@ -28,7 +28,7 @@ export default function RequestAppointmentPage() {
       <SeasonQuiet />
       <section className="overflow-x-clip bg-surface-alt">
         <h1 className="sr-only">Request a dental appointment</h1>
-        <section id={sedationContactId} tabIndex={-1} aria-labelledby="consultation-heading" className="wrap-wide hidden scroll-mt-24 py-10 target:block">
+        <section id={sedationContactId} tabIndex={-1} aria-labelledby="consultation-heading" className="peer wrap-wide hidden scroll-mt-24 py-10 target:block">
           <h2 id="consultation-heading" className="font-serif text-3xl text-ink">Arrange an IV sedation consultation</h2>
           <p className="mt-4 max-w-xl leading-7 text-ink-muted">
             Call or text our Roseville front desk and let us know you would like
@@ -38,6 +38,12 @@ export default function RequestAppointmentPage() {
           <div className="mt-6 flex flex-wrap gap-3"><SedationContactActions /></div>
           <a href="#routine-booking" className="mt-5 inline-block underline underline-offset-4">Book a routine visit online</a>
         </section>
+        <p className="wrap-wide pt-6 text-ink-muted peer-target:hidden">
+          Booking an IV sedation consultation?{" "}
+          <a href={`#${sedationContactId}`} className="font-semibold text-ocean-700 underline underline-offset-4">
+            Call or text the front desk
+          </a>. Use the online scheduler below for routine visits.
+        </p>
         <div id="routine-booking" className="wrap-wide scroll-mt-24 grid gap-8 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-start lg:gap-10 lg:py-20">
           <iframe
             data-jarvis-scheduler

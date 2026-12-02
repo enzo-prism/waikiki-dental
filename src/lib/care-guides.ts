@@ -57,7 +57,7 @@ export const careGuides: Record<string, CareGuide> = {
   "iv-sedation": {
     consultation: {
       question: "What happens when I call about IV sedation?",
-      answer: "Call or text Waikiki Dental at (916) 772-6248 and ask the Roseville front desk for an IV sedation consultation. The team will check appointment times. Before you book, ask whether there is a consultation fee and what it covers. At the visit, Dr. Narodovich reviews your health history and the dental work you need. You can ask who would administer and monitor sedation for your procedure.",
+      answer: "Call or text Waikiki Dental at (916) 772-6248 and ask the Roseville front desk for an IV sedation consultation. The front desk schedules these consultations directly. The online scheduler is for routine visits. Before you book, ask whether there is a consultation fee and what it covers. At the visit, Dr. Narodovich reviews your health history and the dental work you need. You can ask who would administer and monitor sedation for your procedure.",
     },
     professionalRecord: {
       href: "https://search.dca.ca.gov/profile/440/4417/44/MS",
@@ -118,7 +118,7 @@ export const careGuides: Record<string, CareGuide> = {
   "roseville-dental-implants": {
     consultation: {
       question: "Which dental implant visits take place in Roseville?",
-      answer: "Start at Waikiki Dental on Pleasant Grove Boulevard for an implant consultation. We examine the space, review your imaging and discuss ways to replace the tooth. Before you agree to treatment, ask who will place the implant, who will fit the final crown and where each appointment will take place. If your plan involves a surgical specialist, ask which records go with the referral and when to return to Waikiki Dental.",
+      answer: "Your implant consultation takes place at Waikiki Dental on Pleasant Grove Boulevard in Roseville. The clinician and location for surgical placement depend on your treatment plan. Before scheduling surgery, confirm who will place the implant, where that visit will happen and who will fit the final crown. If a specialist takes part in your care, our team will explain the referral and when to return to Waikiki Dental.",
     },
     sections: [
       {

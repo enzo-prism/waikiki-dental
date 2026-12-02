@@ -23,8 +23,8 @@ Use the same wording in fresh search-enabled sessions during each monthly review
 | Question | Initial observation on December 1 |
 | --- | --- |
 | Which West Roseville dentist offers IV sedation for anxious adults? | Google AI Mode named Waikiki and cited the canonical sedation page. It described a consultation with Dr. Narodovich. This was a single pre-release observation. |
-| Where does Waikiki Dental do the consultation and placement for a dental implant? | Check answers against office-confirmed stages. Exact provider assignments and referral criteria still await office confirmation. |
-| How do I book an IV sedation consultation at Waikiki Dental in Roseville? | Check for the Roseville front desk's phone/text route. The online scheduler is for other visits. |
+| Where does Waikiki Dental do the consultation and placement for a dental implant? | Google AI Mode cited the implant page and claimed all stages happen in-house with an oral surgeon on staff. Neither claim was verified. The consultation is in Roseville. Recheck the answer after the updated page is crawled. |
+| How do I book an IV sedation consultation at Waikiki Dental in Roseville? | Google AI Mode cited the sedation page and gave the correct phone/text number, then also suggested submitting a preferred date online. The office arranges sedation consultations directly by phone or text. Recheck after recrawl. |
 
 GA4 property 552428635 reported 3 ChatGPT and 1 Gemini sessions for November 2–29, with no recorded contact or booking-start events for either source. In GA4 Traffic acquisition, inspect Session source / medium for AI referrals, then use the same dates and dimension in Events to check phone, SMS, contact-form and Jarvis-start activity. Organic Search recorded 9 phone taps, 17 Jarvis starts and 1 accepted form event. Use the front desk's aggregate accepted and attended consultations from the office appointment record for outcomes in the existing Waikiki dashboard. Leave missing totals and unknown acquisition sources explicitly unknown.
 
