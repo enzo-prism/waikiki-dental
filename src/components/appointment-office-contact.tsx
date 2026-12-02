@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail, MessageSquare, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 
 export function AppointmentOfficeContact() {
@@ -12,7 +12,11 @@ export function AppointmentOfficeContact() {
       <div className="mt-6 flex flex-col gap-3">
         <a href={site.phoneHref} className="btn btn-outline w-full">
           <Phone className="size-4" aria-hidden="true" />
-          {site.phone}
+          Call {site.phone}
+        </a>
+        <a href={site.smsHref} className="btn btn-outline w-full">
+          <MessageSquare className="size-4" aria-hidden="true" />
+          Text the office
         </a>
         <a href={site.emailHref} className="btn btn-outline w-full">
           <Mail className="size-4" aria-hidden="true" />

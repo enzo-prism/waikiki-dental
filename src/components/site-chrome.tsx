@@ -23,7 +23,7 @@ export function SiteHeader() {
           className="flex min-w-0 shrink-0 items-center"
           aria-label="Waikiki Dental — home"
         >
-          <BrandLogo priority className="h-8 w-auto sm:h-9" />
+          <BrandLogo priority className="h-8 w-auto sm:h-9 lg:h-8 xl:h-9" />
         </Link>
 
         <DesktopNav />
@@ -38,7 +38,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href={scheduleHref}
-            className="hidden btn btn-sunset btn-sm lg:inline-flex"
+            className="hidden btn btn-sunset btn-sm whitespace-nowrap lg:inline-flex"
           >
             <CalendarCheck className="size-4" aria-hidden="true" />
             Request Appointment

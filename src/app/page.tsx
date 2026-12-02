@@ -1,6 +1,7 @@
+import { OfficeContactLinks } from "@/components/office-contact-links";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck, Phone, Star } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Star } from "lucide-react";
 import { AmbientVideo } from "@/components/ambient-video";
 import {
   DoctorSpotlight,
@@ -27,7 +28,6 @@ import {
   heroFacts,
   reviewStats,
   scheduleHref,
-  site,
 } from "@/lib/site";
 
 export default function Home() {
@@ -79,13 +79,7 @@ export default function Home() {
                 <CalendarCheck className="size-4" aria-hidden="true" />
                 Request Appointment
               </Link>
-              <a
-                href={site.phoneHref}
-                className="btn btn-outline season:border-cream/40 season:text-cream season:hover:border-cream season:hover:bg-cream/10"
-                aria-label={`Call or text ${site.phone}`}>
-                <Phone className="size-4" aria-hidden="true" />
-                Call or text
-              </a>
+              <OfficeContactLinks className="season:border-cream/40 season:text-cream season:hover:border-cream season:hover:bg-cream/10" />
             </div>
 
             <ul className="mt-10 flex flex-col gap-2 text-sm text-ink-muted season:text-cream/75 sm:flex-row sm:flex-wrap sm:gap-x-6">

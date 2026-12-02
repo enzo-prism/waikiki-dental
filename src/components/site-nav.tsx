@@ -1,5 +1,6 @@
 "use client";
 
+import { OfficeContactLinks } from "@/components/office-contact-links";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -9,7 +10,6 @@ import {
   ChevronDown,
   HeartPulse,
   Menu,
-  Phone,
   X,
 } from "lucide-react";
 import {
@@ -18,7 +18,6 @@ import {
   navItems,
   scheduleHref,
   servicesByCategory,
-  site,
 } from "@/lib/site";
 import { Hibiscus } from "./brand";
 
@@ -38,7 +37,7 @@ function isServicesCurrent(pathname: string) {
 }
 
 function navClass(active: boolean) {
-  return `text-sm font-medium transition ${
+  return `whitespace-nowrap text-sm font-medium transition ${
     active
       ? "text-ink underline decoration-ocean-600 decoration-1 underline-offset-[10px]"
       : "text-ink/80 hover:text-ink"
@@ -53,9 +52,11 @@ function navClass(active: boolean) {
  */
 export function ServicesDropdown() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [state, setState] = useState<"closed" | "hover" | "pinned">("closed");
+  const open = state !== "closed";
   const ref = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const focusFirstLink = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const groups = servicesByCategory();
   const active = isServicesCurrent(pathname);
@@ -68,18 +69,30 @@ export function ServicesDropdown() {
   }
   function scheduleClose() {
     cancelClose();
-    closeTimer.current = setTimeout(() => setOpen(false), 140);
+    closeTimer.current = setTimeout(() => {
+      if (!ref.current?.contains(document.activeElement)) {
+        setState((current) => current === "hover" ? "closed" : current);
+      }
+    }, 140);
   }
 
   useEffect(() => {
-    function onDocClick(event: MouseEvent) {
+    if (state === "pinned" && focusFirstLink.current) {
+      focusFirstLink.current = false;
+      ref.current?.querySelector<HTMLAnchorElement>("#services-menu a")?.focus();
+    }
+  }, [state]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onDocClick(event: PointerEvent) {
       if (ref.current && !ref.current.contains(event.target as Node)) {
-        setOpen(false);
+        setState("closed");
       }
     }
     function onKey(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setOpen(false);
+      setState("closed");
       if (
         ref.current &&
         document.activeElement &&
@@ -88,35 +101,38 @@ export function ServicesDropdown() {
         toggleRef.current?.focus();
       }
     }
-    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("pointerdown", onDocClick);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("pointerdown", onDocClick);
       document.removeEventListener("keydown", onKey);
+      cancelClose();
     };
-  }, []);
+  }, [open]);
 
   return (
     <div
       ref={ref}
-      className="relative"
-      onMouseEnter={() => {
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
         cancelClose();
-        setOpen(true);
+        setState((current) => current === "closed" ? "hover" : current);
       }}
-      onMouseLeave={scheduleClose}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") scheduleClose();
+      }}
       onBlur={(event) => {
         const next = event.relatedTarget;
         if (!(next instanceof Node) || !event.currentTarget.contains(next)) {
-          setOpen(false);
+          setState("closed");
         }
       }}
     >
       <div className="flex items-center gap-0.5">
         <Link
           href="/roseville-dental-care/"
-          aria-current={active ? "page" : undefined}
-          onClick={() => setOpen(false)}
+          aria-current={isCurrent("/roseville-dental-care/", pathname) ? "page" : undefined}
+          onClick={() => setState("closed")}
           className={navClass(active)}
         >
           Services
@@ -127,7 +143,10 @@ export function ServicesDropdown() {
           aria-expanded={open}
           aria-controls="services-menu"
           aria-label="Browse services"
-          onClick={() => setOpen((value) => !value)}
+          onClick={(event) => {
+            focusFirstLink.current = event.detail === 0;
+            setState((current) => current === "pinned" ? "closed" : "pinned");
+          }}
           // 32px visual chip; the ::after extends the hit area to 44×44
           // (into the gap before the next nav item) without layout shift.
           className={`relative grid size-8 place-items-center rounded-full text-ink-soft transition after:absolute after:-inset-y-1.5 after:-left-0.5 after:-right-2.5 after:content-[''] hover:bg-ocean-50 hover:text-ink ${
@@ -144,7 +163,7 @@ export function ServicesDropdown() {
       <div
         id="services-menu"
         hidden={!open}
-        className="absolute left-0 top-[calc(100%+0.75rem)] w-[min(46rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-cream p-5 shadow-soft-lg"
+        className="absolute left-1/2 top-[calc(100%-0.5rem)] max-h-[calc(100dvh-5rem)] -translate-x-1/2 overflow-y-auto overscroll-contain w-[min(46rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-cream p-5 shadow-soft-lg"
       >
         <div className="grid grid-cols-3 gap-x-6 gap-y-5">
           {groups.map((group) => (
@@ -155,7 +174,7 @@ export function ServicesDropdown() {
                   <li key={service.slug}>
                     <Link
                       href={`/${service.slug}/`}
-                      onClick={() => setOpen(false)}
+                      onClick={() => setState("closed")}
                       aria-current={
                         isCurrent(`/${service.slug}/`, pathname)
                           ? "page"
@@ -174,7 +193,7 @@ export function ServicesDropdown() {
         <div className="mt-4 border-t border-line pt-3">
           <Link
             href="/roseville-dental-care/"
-            onClick={() => setOpen(false)}
+            onClick={() => setState("closed")}
             className="text-sm font-semibold text-ocean-700 transition hover:text-ocean-800"
           >
             View all services →
@@ -189,7 +208,7 @@ export function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <div className="hidden items-center gap-7 lg:flex">
+    <div className="hidden items-center gap-4 lg:flex xl:gap-7">
       <ServicesDropdown />
       {navItems.slice(1).map((item) => {
         const active = isCurrent(item.href, pathname);
@@ -360,10 +379,7 @@ export function MobileMenu() {
           <CalendarCheck className="size-4" aria-hidden="true" />
           Request Appointment
         </Link>
-        <a href={site.phoneHref} className="btn btn-outline">
-          <Phone className="size-4" aria-hidden="true" />
-          Call or text {site.phone}
-        </a>
+        <OfficeContactLinks />
       </div>
     </div>
   ) : null;
