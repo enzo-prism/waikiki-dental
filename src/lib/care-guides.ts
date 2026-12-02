@@ -1,15 +1,23 @@
 /** Practice facts come from site.ts. General education is linked to the ADA.
  * No medication, sedation depth, permit, fee, or individual outcome is inferred.
  */
+type CareQuestion = { question: string; answer: string };
+
 export type CareGuide = {
   /** Section heading; defaults to "Answers before you choose your care." */
   title?: string;
   sections: { heading: string; body: string }[];
-  questions: { question: string; answer: string }[];
+  consultation?: CareQuestion;
+  questions: CareQuestion[];
   links: { href: string; label: string }[];
   source: { href: string; label: string };
   professionalRecord?: { href: string; label: string; checked: string };
 };
+
+/** The consultation answer appears above the guide on flagship service pages. */
+export function visibleCareQuestions(guide: CareGuide): CareQuestion[] {
+  return guide.consultation ? [guide.consultation, ...guide.questions] : guide.questions;
+}
 
 /** Visible on /orthodontics/ and marked up as FAQPage there. */
 export const orthodonticsQuestions = [
@@ -47,6 +55,10 @@ export const orthodonticsQuestions = [
 
 export const careGuides: Record<string, CareGuide> = {
   "iv-sedation": {
+    consultation: {
+      question: "What happens when I call about IV sedation?",
+      answer: "Call or text Waikiki Dental at (916) 772-6248 and ask the Roseville front desk for an IV sedation consultation. The team will check appointment times. Before you book, ask whether there is a consultation fee and what it covers. At the visit, Dr. Narodovich reviews your health history and the dental work you need. You can ask who would administer and monitor sedation for your procedure.",
+    },
     professionalRecord: {
       href: "https://search.dca.ca.gov/profile/440/4417/44/MS",
       label: "Dr. Narodovich’s Moderate Sedation Permit #44",
@@ -91,11 +103,6 @@ export const careGuides: Record<string, CareGuide> = {
         answer:
           "Yes. Because sedation medication affects alertness and coordination, you will need a responsible adult to drive you home after a sedation appointment. We provide written preparation and recovery instructions tailored to your visit.",
       },
-      {
-        question: "How do I schedule an IV sedation consultation in Roseville?",
-        answer:
-          "Call or text our Roseville office at (916) 772-6248 and ask for an IV sedation consultation. Our front desk will check availability and help you plan your first visit.",
-      },
     ],
     links: [
       { href: "/michael-narodovich-dmd/", label: "Meet Dr. Michael Narodovich" },
@@ -109,6 +116,10 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "roseville-dental-implants": {
+    consultation: {
+      question: "Which dental implant visits take place in Roseville?",
+      answer: "Start at Waikiki Dental on Pleasant Grove Boulevard for an implant consultation. We examine the space, review your imaging and discuss ways to replace the tooth. Before you agree to treatment, ask who will place the implant, who will fit the final crown and where each appointment will take place. If your plan involves a surgical specialist, ask which records go with the referral and when to return to Waikiki Dental.",
+    },
     sections: [
       {
         heading: "Dental implants vs. dental bridges and dentures",

@@ -48,7 +48,7 @@ import { ReviewExplorer } from "./review-explorer";
 import { SeasonalNotFoundArt } from "./seasonal";
 import { EmergencyOfficeHours } from "./emergency-office-hours";
 import { SedationContactActions } from "./sedation-contact-actions";
-import { CareGuide } from "./care-guide";
+import { CareGuide, ConsultationAnswer } from "./care-guide";
 import { FaqJsonLd, FaqList } from "./faq";
 import { orthodonticsQuestions } from "@/lib/care-guides";
 
@@ -276,7 +276,7 @@ function SedationServicePage({ service }: { service: Service }) {
             <a href={sedationConsultHref} className="btn btn-sunset">Request Appointment</a>
             <SedationContactActions dark />
           </div>
-          <p className="mt-3 text-sm text-cream/80">Prefer to talk it through first? Our Roseville team arranges IV sedation consultations by phone or text.</p>
+          <p className="mt-3 text-sm text-cream/80">Our Roseville front desk arranges IV sedation consultations by phone or text.</p>
           <a href="#sedation-cost" className="mt-5 inline-block text-cream underline underline-offset-4">
             See what shapes your sedation estimate
           </a>
@@ -295,21 +295,24 @@ function SedationServicePage({ service }: { service: Service }) {
 
       <section className="bg-background py-20">
         <div className="wrap grid gap-12 lg:grid-cols-2">
-          <div id="sedation-cost" className="scroll-mt-28">
-            <h2 className="font-serif text-3xl font-medium tracking-tight text-ink">
-              How much does IV sedation cost in Roseville?
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-ink-muted">
-              Every sedation estimate reflects two parts: the dental care you
-              need and the sedation planned for those visits. During your
-              consultation, we break out the sedation fee and dental treatment
-              fees separately, along with any imaging or follow-up visits, and
-              check what your insurance covers so you know your expected cost
-              upfront.
-            </p>
-            <Link href="/roseville-dental-implants/" className="mt-4 inline-block font-semibold text-ocean-700 underline underline-offset-4">
-              Considering dental implants? Review the stages and estimate.
-            </Link>
+          <div className="space-y-10">
+            <ConsultationAnswer slug={service.slug} />
+            <div id="sedation-cost" className="scroll-mt-28">
+              <h2 className="font-serif text-3xl font-medium tracking-tight text-ink">
+                How much does IV sedation cost in Roseville?
+              </h2>
+              <p className="mt-4 text-lg leading-8 text-ink-muted">
+                Every sedation estimate reflects two parts: the dental care you
+                need and the sedation planned for those visits. During your
+                consultation, we break out the sedation fee and dental treatment
+                fees separately, along with any imaging or follow-up visits, and
+                check what your insurance covers so you know your expected cost
+                upfront.
+              </p>
+              <Link href="/roseville-dental-implants/" className="mt-4 inline-block font-semibold text-ocean-700 underline underline-offset-4">
+                Considering dental implants? Review the stages and estimate.
+              </Link>
+            </div>
           </div>
           <ul className="grid gap-4">
             {service.highlights.map((highlight) => (
@@ -381,6 +384,9 @@ function ProcessServicePage({
 
       <section className="bg-surface-alt py-20">
         <div className="wrap">
+          {service.slug === "roseville-dental-implants" && (
+            <div className="mb-10"><ConsultationAnswer slug={service.slug} /></div>
+          )}
           <h2 className="font-serif text-3xl font-medium tracking-tight text-ink">
             How your care unfolds
           </h2>

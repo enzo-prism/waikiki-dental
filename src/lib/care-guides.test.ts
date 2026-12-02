@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { careGuides, orthodonticsQuestions } from "./care-guides.ts";
+import { careGuides, orthodonticsQuestions, visibleCareQuestions } from "./care-guides.ts";
 import { mediCalNotice, newPatientQuestions, services, site } from "./site.ts";
 
 const allText = (guide: (typeof careGuides)[string]) =>
   [
     guide.title ?? "",
     ...guide.sections.flatMap(({ heading, body }) => [heading, body]),
-    ...guide.questions.flatMap(({ question, answer }) => [question, answer]),
+    ...visibleCareQuestions(guide).flatMap(({ question, answer }) => [question, answer]),
   ].join(" ");
 
 describe("care guides (visible answers + FAQPage markup)", () => {
@@ -63,7 +63,7 @@ describe("care guides (visible answers + FAQPage markup)", () => {
 
   it("keep questions unique within a page", () => {
     const pages = [
-      ...Object.values(careGuides).map((guide) => guide.questions),
+      ...Object.values(careGuides).map(visibleCareQuestions),
       newPatientQuestions,
       orthodonticsQuestions,
     ];
