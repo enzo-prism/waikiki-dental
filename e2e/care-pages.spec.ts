@@ -23,8 +23,8 @@ for (const width of [390, 1280]) {
         await expect(hero.getByRole("link", { name: /Text the office at/ })).toHaveAttribute("href", "sms:+19167726248");
         await expect(page.getByRole("link", { name: "Book a routine dental visit online" })).toHaveAttribute("href", "/request-appointment/");
         const request = width < 1024
-          ? page.locator(".fixed.inset-x-0.bottom-0").getByRole("link", { name: "Request Appointment" })
-          : hero.getByRole("link", { name: "Request Appointment" });
+          ? page.locator(".fixed.inset-x-0.bottom-0").getByRole("link", { name: "Consultation contacts" })
+          : hero.getByRole("link", { name: "Consultation contacts" });
         await request.click();
         const consult = page.getByRole("region", { name: "Arrange an IV sedation consultation" });
         await expect(consult).toBeInViewport();
@@ -33,6 +33,8 @@ for (const width of [390, 1280]) {
         await consult.getByRole("link", { name: "Book a routine visit online" }).click();
         await expect(consult).toBeHidden();
         await expect(page.locator("iframe[data-jarvis-scheduler]")).toBeInViewport();
+        await page.getByRole("link", { name: "Call or text the front desk", exact: true }).click();
+        await expect(consult).toBeInViewport();
         await page.goto(path);
       }
       await expect(page.getByRole("heading", { name: "Answers before you choose your care." })).toBeVisible();

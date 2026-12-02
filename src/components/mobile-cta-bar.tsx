@@ -49,7 +49,7 @@ export function MobileCtaBar() {
                   className="size-4 shrink-0 max-[359px]:hidden"
                   aria-hidden="true"
                 />
-                <span className="whitespace-nowrap">Request Appointment</span>
+                <span className="whitespace-nowrap">{isSedation ? "Consultation contacts" : "Request Appointment"}</span>
               </AppointmentLink>
               <a
                 href={site.phoneHref}
