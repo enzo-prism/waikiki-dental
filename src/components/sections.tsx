@@ -1,3 +1,4 @@
+import { OfficeContactLinks } from "@/components/office-contact-links";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -517,28 +518,18 @@ export function VisitPanel({
                 </span>
               </span>
             </a>
-            <a
-              href={site.phoneHref}
-              className="group flex gap-4 rounded-2xl border border-line bg-cream p-5 transition hover:border-ocean-300"
-            >
-              <Phone
-                className="mt-0.5 size-5 shrink-0 text-sunset-600"
-                aria-hidden="true"
-              />
-              <span>
-                <span className="block font-serif text-lg text-ink">
-                  {site.phone}
-                </span>
-                <span className="mt-1 block text-sm text-ink-muted">
-                  Call or text our Roseville front desk
-                </span>
-              </span>
-            </a>
+            <div className="flex items-start gap-4 rounded-2xl border border-line bg-cream p-5">
+              <Phone className="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true" />
+              <div>
+                <a href={site.phoneHref} className="block font-serif text-lg text-ink hover:underline">Call {site.phone}</a>
+                <a href={site.smsHref} className="mt-1 inline-block py-1 text-sm text-ocean-700 underline underline-offset-4">Text our Roseville front desk</a>
+              </div>
+            </div>
           </div>
 
-          <dl className="mt-6 rounded-2xl border border-line bg-cream p-5">
+          <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
             <p className="eyebrow mb-3">Office hours</p>
-            <div className="grid gap-2">
+            <dl className="grid gap-2" aria-label="Office hours">
               {hours.map(([day, time]) => {
                 const closed = time === "Closed";
                 return (
@@ -553,8 +544,8 @@ export function VisitPanel({
                   </div>
                 );
               })}
-            </div>
-          </dl>
+            </dl>
+          </div>
 
           <PaymentStrip className="mt-6" />
 
@@ -602,10 +593,7 @@ export function VisitPanel({
                 <CalendarCheck className="size-4" aria-hidden="true" />
                 Request Appointment
               </Link>
-              <a href={site.phoneHref} className="btn btn-ghost-light">
-                <Phone className="size-4" aria-hidden="true" />
-                Call or text {site.phone}
-              </a>
+              <OfficeContactLinks className="border-cream/40 text-cream hover:border-cream hover:bg-cream/10" />
             </div>
           </div>
         )}
@@ -633,10 +621,7 @@ export function BookStrip() {
             <CalendarCheck className="size-4" aria-hidden="true" />
             Request Appointment
           </Link>
-          <a href={site.phoneHref} className="btn btn-outline" aria-label={`Call or text ${site.phone}`}>
-            <Phone className="size-4" aria-hidden="true" />
-            Call or text
-          </a>
+          <OfficeContactLinks />
         </div>
       </div>
     </section>

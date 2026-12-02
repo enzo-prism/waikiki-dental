@@ -1,5 +1,6 @@
 "use client";
 
+import { OfficeContactLinks } from "@/components/office-contact-links";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarCheck, Phone } from "lucide-react";
@@ -51,17 +52,14 @@ export function MobileCtaBar() {
                 />
                 <span className="whitespace-nowrap">{isSedation ? "Consultation contacts" : "Request Appointment"}</span>
               </AppointmentLink>
-              <a
-                href={site.phoneHref}
-                className="btn btn-outline btn-sm min-h-11 min-w-0 gap-1.5 bg-cream px-3 tracking-normal"
-                aria-label={isSedation ? `Call the office at ${site.phone}` : `Call or text ${site.phone}`}
-              >
-                <Phone
-                  className="size-4 shrink-0 max-[359px]:hidden"
-                  aria-hidden="true"
-                />
-                <span className="whitespace-nowrap">{isSedation ? "Call the office" : "Call or text"}</span>
-              </a>
+              {isSedation ? (
+                <a href={site.phoneHref} className="btn btn-outline btn-sm min-h-11 min-w-0 gap-1.5 px-3 tracking-normal" aria-label={`Call the office at ${site.phone}`}>
+                  <Phone className="size-4 shrink-0 max-[359px]:hidden" aria-hidden="true" />
+                  <span className="whitespace-nowrap">Call the office</span>
+                </a>
+              ) : (
+                <OfficeContactLinks className="min-h-11 min-w-0 bg-cream px-0 text-[13px] tracking-normal" />
+              )}
             </>
           )}
         </div>

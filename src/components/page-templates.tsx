@@ -1,3 +1,4 @@
+import { OfficeContactLinks } from "@/components/office-contact-links";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -160,10 +161,7 @@ function PageHeader({
             <CalendarCheck className="size-4" aria-hidden="true" />
             Request Appointment
           </Link>
-          <a href={site.phoneHref} className="btn btn-outline" aria-label={`Call or text ${site.phone}`}>
-            <Phone className="size-4" aria-hidden="true" />
-            Call or text
-          </a>
+          <OfficeContactLinks />
         </div>
       ) : null}
     </div>
@@ -222,10 +220,7 @@ function DefaultServicePage({ service }: { service: Service }) {
                   <CalendarCheck className="size-4" aria-hidden="true" />
                   Request Appointment
                 </Link>
-                <a href={site.phoneHref} className="btn btn-outline" aria-label={`Call or text ${site.phone}`}>
-                  <Phone className="size-4" aria-hidden="true" />
-                  Call or text
-                </a>
+                <OfficeContactLinks />
               </div>
             )}
           </div>
@@ -374,10 +369,7 @@ function ProcessServicePage({
               <CalendarCheck className="size-4" aria-hidden="true" />
               {service.slug === "roseville-dental-implants" ? "Request an implant consultation" : "Request Appointment"}
             </Link>
-            <a href={site.phoneHref} className="btn btn-outline" aria-label={`Call or text ${site.phone}`}>
-              <Phone className="size-4" aria-hidden="true" />
-              Call or text
-            </a>
+            <OfficeContactLinks />
           </div>
         </div>
       </section>
