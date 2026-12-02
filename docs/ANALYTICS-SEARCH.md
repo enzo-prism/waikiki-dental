@@ -1,5 +1,35 @@
 # Analytics and search operations
 
+## December 1, 2026 search and answer-engine checks
+
+For this listing test, hold the November 24 Invisalign and crown titles and descriptions steady. On December 1 the live Invisalign title was “Roseville Invisalign: Cost & Consultation | Waikiki Dental.” The crowns title promised two visits. Google's last recorded crawls (UTC) were September 2 for Invisalign, November 6 for crowns, November 12 for implants and November 25 for sedation. These are index inspection dates. Search results can display different wording.
+
+Final Google Web Search for November 2–29 returned 82 clicks from 5,591 impressions. October 5–November 1 returned 101 from 6,247. Exact page/query rows for the November period:
+
+| Page | Query | Clicks | Impressions | Average position |
+| --- | --- | ---: | ---: | ---: |
+| Invisalign | invisalign roseville | 0 | 173 | 6.0 |
+| Crowns | dental crowns roseville | 0 | 126 | 5.9 |
+| Current sedation | sedation dentistry roseville | 0 | 68 | 35.3 |
+| Legacy sedation | sedation dentistry roseville | 0 | 99 | 6.1 |
+| Implants | roseville dental implants | 0 | 113 | 15.4 |
+
+Use Search Console URL Inspection to record the first observed crawl after a page changes. Use the Pacific reporting day for the crawl and exclude that partial day. Compare the next 28 full finalized days against the 28 days preceding it. Filter the Performance report to the exact page and query. Record clicks, impressions, CTR and average position. If position or device mix changed substantially, flag it before attributing a CTR change to copy. Keep the second listing test on hold while evaluating the first.
+
+### AI answers and patient outcomes
+
+Use the same wording in fresh search-enabled sessions during each monthly review. Record date, engine, exact question, whether Waikiki was named, the actual cited URL and any inaccurate claim. Keep one observation per engine and question.
+
+| Question | Initial observation on December 1 |
+| --- | --- |
+| Which West Roseville dentist offers IV sedation for anxious adults? | Google AI Mode named Waikiki and cited the canonical sedation page. It described a consultation with Dr. Narodovich. This was a single pre-release observation. |
+| Where does Waikiki Dental do the consultation and placement for a dental implant? | Check answers against office-confirmed stages. Exact provider assignments and referral criteria still await office confirmation. |
+| How do I book an IV sedation consultation at Waikiki Dental in Roseville? | Check for the Roseville front desk's phone/text route. The online scheduler is for other visits. |
+
+GA4 property 552428635 reported 3 ChatGPT and 1 Gemini sessions for November 2–29, with no recorded contact or booking-start events for either source. In GA4 Traffic acquisition, inspect Session source / medium for AI referrals, then use the same dates and dimension in Events to check phone, SMS, contact-form and Jarvis-start activity. Organic Search recorded 9 phone taps, 17 Jarvis starts and 1 accepted form event. Use the front desk's aggregate accepted and attended consultations from the office appointment record for outcomes in the existing Waikiki dashboard. Leave missing totals and unknown acquisition sources explicitly unknown.
+
+Google Maps publicly displayed the tagged HTTPS apex homepage on December 1. The primary booking button led to Jarvis. Maps also exposed a separate Dentrix appointment link. Confirm the office's intended booking providers before changing that secondary listing.
+
 ## November 24, 2026 Roseville organic search baseline
 
 Final Google Web Search data for October 26–November 22 recorded 83 clicks from 5,508 impressions (1.51% CTR). September 28–October 25 recorded 107 clicks from 7,422 impressions (1.44% CTR). Exact page rows for the later period:

@@ -1,4 +1,4 @@
-import { careGuides, orthodonticsQuestions } from "@/lib/care-guides";
+import { careGuides, orthodonticsQuestions, visibleCareQuestions } from "@/lib/care-guides";
 import {
   absoluteUrl,
   doctor,
@@ -37,6 +37,7 @@ function buildLlmsTxt() {
     `- Phone (call or text): ${site.phone}`,
     `- Email: ${site.email}`,
     `- Online booking: ${absoluteUrl(scheduleHref)}`,
+    "- IV sedation consultations: call or text the Roseville front desk.",
     `- Hours: ${hours.map(([day, range]) => `${day} ${range}`).join("; ")}`,
     "- Areas served: Roseville, Granite Bay, Rocklin, Lincoln",
     "- Accepting new patients: yes",
@@ -85,7 +86,7 @@ function buildLlmsTxt() {
     [absoluteUrl("/new-patients/"), newPatientQuestions],
     [absoluteUrl("/orthodontics/"), orthodonticsQuestions],
     ...Object.entries(careGuides).map(
-      ([slug, guide]) => [absoluteUrl(`/${slug}/`), guide.questions] as [string, typeof guide.questions],
+      ([slug, guide]) => [absoluteUrl(`/${slug}/`), visibleCareQuestions(guide)] as [string, typeof guide.questions],
     ),
   ];
   for (const [url, questions] of faqBlocks) {

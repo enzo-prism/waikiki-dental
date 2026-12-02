@@ -1,7 +1,19 @@
 import Link from "next/link";
-import { careGuides } from "@/lib/care-guides";
+import { careGuides, visibleCareQuestions } from "@/lib/care-guides";
 import { site } from "@/lib/site";
 import { FaqJsonLd, FaqList } from "./faq";
+
+export function ConsultationAnswer({ slug }: { slug: string }) {
+  const answer = careGuides[slug]?.consultation;
+  if (!answer) return null;
+
+  return (
+    <div id="first-visit" className="max-w-2xl scroll-mt-28">
+      <h2 className="font-serif text-2xl font-medium text-ink">{answer.question}</h2>
+      <p className="mt-3 leading-8 text-ink-muted">{answer.answer}</p>
+    </div>
+  );
+}
 
 export function CareGuide({ slug }: { slug: string }) {
   const guide = careGuides[slug];
@@ -9,7 +21,7 @@ export function CareGuide({ slug }: { slug: string }) {
 
   return (
     <section className="bg-surface-alt py-16 sm:py-24" aria-labelledby="care-guide-title">
-      <FaqJsonLd path={`/${slug}/`} questions={guide.questions} />
+      <FaqJsonLd path={`/${slug}/`} questions={visibleCareQuestions(guide)} />
       <div className="wrap max-w-4xl">
         <h2 id="care-guide-title" className="font-serif text-3xl font-medium text-ink sm:text-4xl">
           {guide.title ?? "Answers before you choose your care."}

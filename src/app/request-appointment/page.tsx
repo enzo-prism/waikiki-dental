@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SedationContactActions } from "@/components/sedation-contact-actions";
 import { sedationContactId } from "@/lib/site";
 import type { Metadata } from "next";
@@ -31,9 +32,9 @@ export default function RequestAppointmentPage() {
           <h2 id="consultation-heading" className="font-serif text-3xl text-ink">Arrange an IV sedation consultation</h2>
           <p className="mt-4 max-w-xl leading-7 text-ink-muted">
             Call or text our Roseville front desk and let us know you would like
-            an IV sedation consultation. We will answer your questions and find
-            a calm time to come in.
+            an IV sedation consultation. Ask about available times, whether the first visit has a fee and what to bring.
           </p>
+          <Link href="/iv-sedation/#first-visit" className="mt-3 inline-block underline underline-offset-4">What to expect at your sedation consultation</Link>
           <div className="mt-6 flex flex-wrap gap-3"><SedationContactActions /></div>
           <a href="#routine-booking" className="mt-5 inline-block underline underline-offset-4">Book a routine visit online</a>
         </section>

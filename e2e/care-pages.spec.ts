@@ -7,6 +7,16 @@ for (const width of [390, 1280]) {
     for (const path of ["/iv-sedation/", "/roseville-dental-implants/"]) {
       await page.goto(path);
       await expect(page.locator("main h1")).toHaveCount(1);
+      const firstVisit = page.locator("#first-visit");
+      await expect(firstVisit.getByRole("heading")).toBeVisible();
+      const questionText = await firstVisit.getByRole("heading").innerText();
+      const answerText = await firstVisit.locator("p").innerText();
+      const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+      const faq = schemas.map((schema) => JSON.parse(schema)).find((schema) => schema["@type"] === "FAQPage");
+      expect(faq.mainEntity).toContainEqual({
+        "@type": "Question", name: questionText,
+        acceptedAnswer: { "@type": "Answer", text: answerText },
+      });
       if (path === "/iv-sedation/") {
         const hero = page.locator("main section").first();
         await expect(hero.getByRole("link", { name: /Call .* for a sedation consultation/ })).toHaveAttribute("href", "tel:+19167726248");
