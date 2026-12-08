@@ -14,6 +14,51 @@ import {
 } from "lucide-react";
 import type { ComponentType } from "react";
 
+export type ServiceAreaEntity = {
+  "@type": "City" | "AdministrativeArea";
+  name: string;
+  sameAs: string;
+};
+
+/**
+ * Structured geographic entities for Schema.org `areaServed`.
+ * Explicit Wikidata links disambiguate Waikiki Dental in Roseville, CA
+ * (Placer County) from unrelated Hawaii and Australia practices.
+ */
+export const serviceAreaEntities: ServiceAreaEntity[] = [
+  {
+    "@type": "City",
+    name: "Roseville, California",
+    sameAs: "https://www.wikidata.org/wiki/Q634586",
+  },
+  {
+    "@type": "City",
+    name: "Granite Bay, California",
+    sameAs: "https://www.wikidata.org/wiki/Q2308249",
+  },
+  {
+    "@type": "City",
+    name: "Rocklin, California",
+    sameAs: "https://www.wikidata.org/wiki/Q983440",
+  },
+  {
+    "@type": "City",
+    name: "Lincoln, California",
+    sameAs: "https://www.wikidata.org/wiki/Q983451",
+  },
+  {
+    "@type": "AdministrativeArea",
+    name: "Placer County, California",
+    sameAs: "https://www.wikidata.org/wiki/Q108111",
+  },
+];
+
+export const localAreaSlugs = [
+  "granite-bay-dentist",
+  "rocklin-dentist",
+  "lincoln-dentist",
+] as const;
+
 const productionSiteUrl = "https://waikikidental.com";
 
 export function resolveSiteUrl(): string {
@@ -790,7 +835,9 @@ export const canonicalPageRoutes = [
   "patient-testimonials",
   "contact-waikiki-dental",
   "orthodontics",
+  "oral-sedation",
   "request-appointment",
+  ...localAreaSlugs,
   ...services.map((service) => service.slug),
 ];
 
@@ -801,7 +848,7 @@ export const canonicalPageRoutes = [
 export const pageRoutes = canonicalPageRoutes;
 
 /** Last substantive site update (ISO date), used for sitemap `lastModified`. */
-export const siteLastUpdated = "2026-11-24";
+export const siteLastUpdated = "2026-12-07";
 
 /* ------------------------------------------------------------------ *
  * Imagery — self-hosted in /public/media for fast, reliable LCP.
@@ -874,6 +921,8 @@ export const dentistJsonLd = {
   "@id": dentistId,
   name: `${site.name} - Roseville`,
   alternateName: site.name,
+  disambiguatingDescription:
+    "Private dental practice located at 1271 Pleasant Grove Blvd in Roseville, California (Placer County), serving Roseville, Granite Bay, Rocklin, and Lincoln, not located in Waikiki, Hawaii.",
   description: site.description,
   url: `${site.baseUrl}/`,
   image: absoluteUrl(teamStory.groupImage),
@@ -903,6 +952,8 @@ export const dentistJsonLd = {
   employee: { "@id": doctorPersonId },
   knowsAbout: [
     "Sedation Dentistry",
+    "Oral Conscious Sedation",
+    "Dental Anxiety",
     "Family Dentistry",
     "Cosmetic Dentistry",
     "Restorative Dentistry",
@@ -933,8 +984,12 @@ export const dentistJsonLd = {
         closes: to24Hour(closes),
       };
     }),
-  areaServed: ["Roseville", "Granite Bay", "Rocklin", "Lincoln"],
-  sameAs: [teamStory.socialHref, reviewStats.href],
+  areaServed: serviceAreaEntities,
+  sameAs: [
+    teamStory.socialHref,
+    reviewStats.href,
+    "https://www.yelp.com/biz/waikiki-dental-roseville",
+  ],
 };
 
 export const websiteJsonLd = {

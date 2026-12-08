@@ -1,5 +1,14 @@
 # Analytics and search operations
 
+## December 7, 2026 SEO expansion & privacy-grouping update
+
+- The November 24 Invisalign and crown search titles and descriptions remain held steady for the active December 1 listing test.
+- New routes added in the December 7 expansion follow the existing privacy boundary in `src/lib/analytics.ts` (covered by `src/lib/analytics.test.ts`):
+  - `/guides/` and `/guides/*` report as `/education`.
+  - `/granite-bay-dentist/`, `/rocklin-dentist/`, and `/lincoln-dentist/` report as `/practice`.
+  - `/oral-sedation/` reports as `/services`.
+- Sitemap expanded from 22 to 33 canonical URLs (`siteLastUpdated = "2026-12-07"`). After production deployment, re-submit `https://waikikidental.com/sitemap.xml` in Search Console (`sc-domain:waikikidental.com`) and monitor indexing for `/oral-sedation/`, `/guides/`, and the three surrounding-city pages.
+
 ## December 1, 2026 search and answer-engine checks
 
 For this listing test, hold the November 24 Invisalign and crown titles and descriptions steady. On December 1 the live Invisalign title was “Roseville Invisalign: Cost & Consultation | Waikiki Dental.” The crowns title promised two visits. Google's last recorded crawls (UTC) were September 2 for Invisalign, November 6 for crowns, November 12 for implants and November 25 for sedation. These are index inspection dates. Search results can display different wording.

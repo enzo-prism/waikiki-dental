@@ -33,7 +33,12 @@ function isCurrent(href: string, pathname: string) {
 function isServicesCurrent(pathname: string) {
   const slug = normalizePath(pathname).replace(/^\//, "");
   if (!slug) return false;
-  return slug === "roseville-dental-care" || Boolean(findService(slug));
+  return (
+    slug === "roseville-dental-care" ||
+    slug === "oral-sedation" ||
+    slug === "orthodontics" ||
+    Boolean(findService(slug))
+  );
 }
 
 function navClass(active: boolean) {

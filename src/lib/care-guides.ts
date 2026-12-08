@@ -10,8 +10,84 @@ export type CareGuide = {
   consultation?: CareQuestion;
   questions: CareQuestion[];
   links: { href: string; label: string }[];
+  relatedGuides?: { href: string; label: string }[];
   source: { href: string; label: string };
   professionalRecord?: { href: string; label: string; checked: string };
+};
+
+/**
+ * Visible on /oral-sedation/ and marked up as FAQPage there.
+ * Backed by Dr. Narodovich's verified DCA Adult Oral Conscious Sedation
+ * Certificate #1628 and Moderate Sedation Permit #44.
+ */
+export const oralSedationGuide: CareGuide = {
+  title: "Oral conscious sedation in Roseville: what to know first.",
+  consultation: {
+    question: "How do I arrange an oral conscious sedation consultation in Roseville?",
+    answer:
+      "Call or text Waikiki Dental at (916) 772-6248 and ask our Roseville front desk for a sedation consultation. Our front desk schedules sedation consultations directly so Dr. Narodovich can review your medical history, explain oral conscious sedation alongside monitored IV sedation, and confirm which option fits your care.",
+  },
+  professionalRecord: {
+    href: "https://search.dca.ca.gov/profile/440/4406/1628/OCS",
+    label: "Dr. Narodovich’s Adult Oral Conscious Sedation Certificate #1628",
+    checked: "November 6, 2026",
+  },
+  sections: [
+    {
+      heading: "Gentle pill-based relaxation for anxious Roseville adults",
+      body: "If dental fear, sensitivity, or years away from the dentist make scheduling feel overwhelming, adult oral conscious sedation offers a calm, pill-based comfort path without an IV line for eligible patients. Dr. Michael Narodovich holds active Dental Board of California Adult Oral Conscious Sedation Certificate #1628 as well as Moderate Sedation Permit #44, welcoming anxious patients from Roseville, Granite Bay, Rocklin, and Lincoln.",
+    },
+    {
+      heading: "Oral conscious sedation vs. monitored IV sedation",
+      body: "Oral conscious sedation uses prescribed medication taken by mouth ahead of your appointment so you feel deeply relaxed while remaining responsive, paired with local anesthesia so the treatment area stays numb. Monitored IV sedation delivers calming medication intravenously with real-time adjustment for deeper relaxation or longer restorative care. At your consultation, Dr. Narodovich compares both options honestly around your health history and planned treatment.",
+    },
+    {
+      heading: "Planning safe preparation and a ride home",
+      body: "Not everyone is a candidate for oral conscious sedation. We review your current medications, allergies, and medical history carefully first, give you written preparation and recovery instructions, and confirm the responsible adult who will drive you to and from our Pleasant Grove Boulevard office. You receive a written estimate separating sedation and dental fees before any treatment starts. Medi-Cal is not accepted.",
+    },
+  ],
+  questions: [
+    {
+      question: "Am I asleep during oral conscious sedation?",
+      answer:
+        "Oral conscious sedation is designed to leave you deeply relaxed and calm rather than under general anesthesia. You remain able to respond to simple instructions while local anesthesia keeps your teeth numb.",
+    },
+    {
+      question: "Who is a good candidate for oral conscious sedation in Roseville?",
+      answer:
+        "Adults with mild to moderate dental anxiety, trouble relaxing during cleanings or restorative care, or hesitation about IV needles often ask about oral sedation. Dr. Narodovich reviews your medical history and medications first to confirm safety.",
+    },
+    {
+      question: "Do I need someone to drive me home after oral conscious sedation?",
+      answer:
+        "Yes. Because oral sedation medication affects alertness and coordination, a responsible adult must drive you home after your appointment and stay with you while you recover.",
+    },
+    {
+      question: "Can I switch to IV sedation if I need deeper comfort?",
+      answer:
+        "Yes. Because Dr. Narodovich holds active California credentials for both adult oral conscious sedation and moderate IV sedation, we can discuss which approach fits your comfort level and planned procedures best.",
+    },
+  ],
+  links: [
+    { href: "/iv-sedation/", label: "Compare with monitored IV sedation" },
+    { href: "/michael-narodovich-dmd/", label: "Verify Dr. Narodovich’s California permits" },
+    { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
+    { href: "/new-patients/", label: "Insurance, CareCredit, and new-patient details" },
+  ],
+  relatedGuides: [
+    {
+      href: "/guides/iv-sedation-vs-oral-sedation-roseville/",
+      label: "IV sedation vs. oral conscious sedation compared",
+    },
+    {
+      href: "/guides/returning-to-the-dentist-after-years-away/",
+      label: "Returning to the dentist after years away",
+    },
+  ],
+  source: {
+    href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
+    label: "American Dental Association: anesthesia and sedation",
+  },
 };
 
 /** The consultation answer appears above the guide on flagship service pages. */
@@ -105,10 +181,17 @@ export const careGuides: Record<string, CareGuide> = {
       },
     ],
     links: [
-      { href: "/michael-narodovich-dmd/", label: "Meet Dr. Michael Narodovich" },
+      { href: "/oral-sedation/", label: "Compare with oral conscious sedation" },
       { href: "/roseville-dental-implants/", label: "Explore dental implants in Roseville" },
       { href: "/dental-crowns/", label: "Two-visit lab-made dental crowns" },
+      { href: "/patient-testimonials/", label: "Read verified Roseville sedation reviews" },
       { href: "/new-patients/", label: "Insurance, CareCredit, and first-visit info" },
+    ],
+    relatedGuides: [
+      { href: "/guides/iv-sedation-vs-oral-sedation-roseville/", label: "IV sedation vs. oral conscious sedation" },
+      { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "What to expect at an IV sedation visit" },
+      { href: "/guides/dental-implant-and-sedation-cost-guide-roseville/", label: "How IV sedation estimates work" },
+      { href: "/guides/returning-to-the-dentist-after-years-away/", label: "Returning to the dentist after years away" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
@@ -162,9 +245,14 @@ export const careGuides: Record<string, CareGuide> = {
     ],
     links: [
       { href: "/iv-sedation/", label: "IV sedation dentistry for anxious patients" },
+      { href: "/oral-sedation/", label: "Oral conscious sedation options" },
       { href: "/dental-crowns/", label: "Custom lab-made dental crowns" },
-      { href: "/michael-narodovich-dmd/", label: "Meet Dr. Michael Narodovich" },
+      { href: "/patient-testimonials/", label: "Read verified Roseville patient reviews" },
       { href: "/new-patients/", label: "Payment and CareCredit options" },
+    ],
+    relatedGuides: [
+      { href: "/guides/dental-implants-with-iv-sedation/", label: "Dental implants with IV sedation in Roseville" },
+      { href: "/guides/dental-implant-and-sedation-cost-guide-roseville/", label: "How dental implant estimates work" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/implants",
@@ -172,6 +260,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "dental-crowns": {
+    title: "Two-visit lab-made dental crowns in Roseville.",
     sections: [
       {
         heading: "When a dental crown is the right repair",
@@ -211,8 +300,13 @@ export const careGuides: Record<string, CareGuide> = {
     links: [
       { href: "/roseville-dental-implants/", label: "Replacing a missing tooth with an implant" },
       { href: "/composite-fillings/", label: "Tooth-colored fillings for smaller repairs" },
+      { href: "/veneers/", label: "Compare dental crowns and porcelain veneers" },
       { href: "/iv-sedation/", label: "Ask about IV sedation" },
       { href: "/new-patients/", label: "Insurance and CareCredit options" },
+    ],
+    relatedGuides: [
+      { href: "/guides/lab-made-crowns-vs-same-day-crowns/", label: "Two-visit lab-made crowns vs. same-day crowns" },
+      { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "Pairing restorative care with IV sedation" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
@@ -269,6 +363,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "roseville-invisalign": {
+    title: "Invisalign clear aligners in Roseville: what to expect.",
     sections: [
       {
         heading: "Start with an Invisalign consultation in Roseville",
@@ -317,6 +412,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "traditional-braces": {
+    title: "Traditional braces in Roseville: planning your bite.",
     sections: [
       {
         heading: "When traditional braces are the smartest choice",
@@ -365,6 +461,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   veneers: {
+    title: "Porcelain veneers in Roseville: what to know first.",
     sections: [
       {
         heading: "What porcelain veneers can refine",
@@ -412,6 +509,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "teeth-whitening": {
+    title: "Professional teeth whitening in Roseville: shade and sensitivity.",
     sections: [
       {
         heading: "Why teeth darken over time",
@@ -459,6 +557,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "smile-makeover": {
+    title: "Planning a phased smile makeover in Roseville.",
     sections: [
       {
         heading: "Cosmetic dentistry built around your priorities",
@@ -507,6 +606,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "cleanings-exams": {
+    title: "Preventive dental cleanings and exams in Roseville.",
     sections: [
       {
         heading: "What happens at a dental cleaning and exam in Roseville",
@@ -547,7 +647,11 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/digital-x-ray/", label: "How digital dental X-rays support exams" },
       { href: "/early-dental-care/", label: "Kids' first dental visits in Roseville" },
       { href: "/composite-fillings/", label: "Tooth-colored composite fillings" },
+      { href: "/oral-sedation/", label: "Comfort options for anxious patients" },
       { href: "/new-patients/", label: "New patient forms and insurance info" },
+    ],
+    relatedGuides: [
+      { href: "/guides/returning-to-the-dentist-after-years-away/", label: "Returning to the dentist after years away" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/dental-care-concerns/questions-about-going-to-the-dentist",
@@ -555,6 +659,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "digital-x-ray": {
+    title: "Low-dose digital dental X-rays in Roseville.",
     sections: [
       {
         heading: "Why digital dental X-rays matter during an exam",
@@ -603,6 +708,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "early-dental-care": {
+    title: "Kids' first dental visits and early care in Roseville.",
     sections: [
       {
         heading: "Calm, positive first dental visits in Roseville",
@@ -650,6 +756,7 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "composite-fillings": {
+    title: "Tooth-colored composite fillings in Roseville.",
     sections: [
       {
         heading: "Natural-looking cavity repair in Roseville",

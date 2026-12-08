@@ -143,6 +143,9 @@ const PRACTICE_PATHS = new Set([
   "/new-patients",
   "/roseville-dental-care",
   "/waikiki-dental-roseville",
+  "/granite-bay-dentist",
+  "/rocklin-dentist",
+  "/lincoln-dentist",
 ]);
 
 function normalizedPathname(pathname: string) {
@@ -163,7 +166,13 @@ export function sanitizeAnalyticsPath(pathname: string) {
   }
   if (normalized === "/patient-testimonials") return "/reviews";
   if (PRACTICE_PATHS.has(normalized)) return "/practice";
-  if (normalized.startsWith("/dental-blog/")) return "/education";
+  if (
+    normalized === "/guides" ||
+    normalized.startsWith("/guides/") ||
+    normalized.startsWith("/dental-blog/")
+  ) {
+    return "/education";
+  }
   return "/services";
 }
 

@@ -30,11 +30,18 @@ import {
   reviewTopics,
   scheduleHref,
   sedationConsultHref,
+  serviceAreaEntities,
+  services,
   servicesByCategory,
   site,
   teamStory,
   type Service,
 } from "@/lib/site";
+import {
+  localAreas,
+  type LocalAreaPageData,
+} from "@/lib/local-areas";
+import { patientGuides } from "@/lib/patient-guides";
 import {
   BookStrip,
   Eyebrow,
@@ -51,7 +58,11 @@ import { EmergencyOfficeHours } from "./emergency-office-hours";
 import { SedationContactActions } from "./sedation-contact-actions";
 import { CareGuide, ConsultationAnswer } from "./care-guide";
 import { FaqJsonLd, FaqList } from "./faq";
-import { orthodonticsQuestions } from "@/lib/care-guides";
+import {
+  oralSedationGuide,
+  orthodonticsQuestions,
+  visibleCareQuestions,
+} from "@/lib/care-guides";
 
 export function JsonLd() {
   return (
@@ -74,7 +85,7 @@ function ServiceJsonLd({ service }: { service: Service }) {
       serviceType: service.title,
       description: service.description,
       url,
-      areaServed: ["Roseville, CA", "Granite Bay, CA", "Rocklin, CA", "Lincoln, CA"],
+      areaServed: serviceAreaEntities,
       provider: { "@id": dentistId },
     },
     {
@@ -168,19 +179,76 @@ function PageHeader({
   );
 }
 
+const relatedServiceSlugs: Record<string, string[]> = {
+  "iv-sedation": ["roseville-dental-implants", "dental-crowns", "cleanings-exams"],
+  "roseville-dental-implants": ["iv-sedation", "dental-crowns", "veneers"],
+  "dental-crowns": ["roseville-dental-implants", "composite-fillings", "iv-sedation"],
+  "dental-emergencies": ["dental-crowns", "digital-x-ray", "iv-sedation"],
+  "roseville-invisalign": ["traditional-braces", "teeth-whitening", "veneers"],
+  "traditional-braces": ["roseville-invisalign", "cleanings-exams", "teeth-whitening"],
+  veneers: ["smile-makeover", "teeth-whitening", "dental-crowns"],
+  "teeth-whitening": ["veneers", "smile-makeover", "cleanings-exams"],
+  "smile-makeover": ["veneers", "roseville-invisalign", "roseville-dental-implants"],
+  "cleanings-exams": ["digital-x-ray", "early-dental-care", "composite-fillings"],
+  "digital-x-ray": ["cleanings-exams", "composite-fillings", "roseville-dental-implants"],
+  "early-dental-care": ["cleanings-exams", "traditional-braces", "composite-fillings"],
+  "composite-fillings": ["dental-crowns", "cleanings-exams", "iv-sedation"],
+};
+
 function RelatedCare({ excludeSlug }: { excludeSlug?: string }) {
-  const items = featuredServices.filter((item) => item.slug !== excludeSlug);
+  const mapped = excludeSlug ? relatedServiceSlugs[excludeSlug] : undefined;
+  const items = mapped
+    ? mapped
+        .map((slug) => services.find((item) => item.slug === slug))
+        .filter((item): item is Service => Boolean(item && item.slug !== excludeSlug))
+    : featuredServices.filter((item) => item.slug !== excludeSlug);
   if (items.length === 0) return null;
 
   return (
     <section className="bg-background py-20 sm:py-24">
       <div className="wrap">
         <SectionHeader
-          eyebrow="Flagship care in Roseville"
+          eyebrow="Related care in Roseville"
           title="Other ways we can help."
         />
         <div className="mt-10">
           <ServicesGrid items={items} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Real practice-owned photography strip for clinical pages (no stock/AI art). */
+function ClinicianTrustStrip({ context }: { context: string }) {
+  return (
+    <section className="border-y border-line bg-cream py-12">
+      <div className="wrap grid gap-8 md:grid-cols-[120px_1fr] md:items-center">
+        <div className="relative aspect-[4/5] w-28 overflow-hidden rounded-2xl border border-line bg-ocean-50 shadow-soft">
+          <DoctorPortrait priority={false} />
+        </div>
+        <div>
+          <p className="eyebrow text-ocean-600">Your Roseville clinician</p>
+          <p className="mt-2 font-serif text-2xl font-medium text-ink">
+            {doctor.name} · Waikiki Dental
+          </p>
+          <p className="mt-2 max-w-2xl text-sm leading-7 text-ink-muted">
+            {context}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ocean-700">
+            <Link
+              href={doctorProfilePath}
+              className="underline underline-offset-4 hover:text-ocean-900"
+            >
+              Meet Dr. Narodovich &amp; verify CA licenses
+            </Link>
+            <Link
+              href="/waikiki-dental-roseville/"
+              className="underline underline-offset-4 hover:text-ocean-900"
+            >
+              Tour our Pleasant Grove Blvd office
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -246,6 +314,9 @@ function DefaultServicePage({ service }: { service: Service }) {
           </div>
         </div>
       </section>
+      <ClinicianTrustStrip
+        context={`Every ${service.title.toLowerCase()} plan in Roseville starts with an unhurried exam, plain-language options, and a written estimate from Dr. Michael Narodovich, DMD (California license #57101).`}
+      />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
       <BookStrip />
@@ -325,6 +396,9 @@ function SedationServicePage({ service }: { service: Service }) {
           </ul>
         </div>
       </section>
+      <ClinicianTrustStrip
+        context="Dr. Michael Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, and reviews your medical history directly before planning monitored IV sedation."
+      />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
       <section className="border-t border-line bg-cream">
@@ -413,6 +487,9 @@ function ProcessServicePage({
           </ul>
         </div>
       </section>
+      <ClinicianTrustStrip
+        context={`Dr. Michael Narodovich plans ${service.title.toLowerCase()} in Roseville around long-term bite health, transparent written estimates, and optional monitored IV sedation for anxious patients.`}
+      />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
       <BookStrip />
@@ -458,12 +535,53 @@ export function ServicesHubPage() {
                   {group.label}
                 </h2>
                 <p className="mt-1 text-sm text-ink-muted">{group.description}</p>
+                {group.key === "orthodontics" ? (
+                  <Link
+                    href="/orthodontics/"
+                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ocean-700 underline underline-offset-4"
+                  >
+                    Compare Invisalign and traditional braces side by side
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                ) : null}
+                {group.key === "sedation" ? (
+                  <Link
+                    href="/oral-sedation/"
+                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ocean-700 underline underline-offset-4"
+                  >
+                    Also explore adult oral conscious sedation in Roseville
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                ) : null}
               </div>
               <div className="mt-6">
                 <ServicesGrid items={group.items} />
               </div>
             </div>
           ))}
+
+          <div className="rounded-3xl border border-line bg-cream p-7 sm:p-8">
+            <p className="eyebrow text-ocean-600">Patient guides &amp; nearby communities</p>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">
+              Read plain-language{" "}
+              <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/guides/">
+                Roseville sedation and dental care guides
+              </Link>
+              , or see directions and local info for patients visiting from{" "}
+              <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/granite-bay-dentist/">
+                Granite Bay
+              </Link>
+              ,{" "}
+              <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/rocklin-dentist/">
+                Rocklin
+              </Link>
+              , and{" "}
+              <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/lincoln-dentist/">
+                Lincoln
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       </section>
       <BookStrip />
@@ -488,7 +606,7 @@ export function OrthodonticsPage() {
       description:
         "Invisalign clear aligners and traditional braces planned around alignment, bite, and daily life in Roseville, CA.",
       url,
-      areaServed: ["Roseville, CA", "Granite Bay, CA", "Rocklin, CA", "Lincoln, CA"],
+      areaServed: serviceAreaEntities,
       provider: { "@id": dentistId },
     },
     {
@@ -537,6 +655,45 @@ export function OrthodonticsPage() {
           />
           <div className="mt-10">
             <ServicesGrid items={items} />
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <article className="rounded-2xl border border-line bg-cream p-6">
+                <h3 className="font-serif text-2xl font-medium text-ink">
+                  When Invisalign fits best
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-ink-muted">
+                  Removable clear trays suit mild to moderate crowding, spacing, and
+                  relapse after earlier braces when you want discreet daily wear and easy
+                  brushing and flossing. Consistent daily wear keeps your timeline on track.
+                </p>
+              </article>
+              <article className="rounded-2xl border border-line bg-cream p-6">
+                <h3 className="font-serif text-2xl font-medium text-ink">
+                  When traditional braces fit best
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-ink-muted">
+                  Fixed brackets and wires work continuously without relying on reinserting
+                  trays, giving stronger control for rotated teeth, deeper crowding, and more
+                  complex bite alignment for teens and adults.
+                </p>
+              </article>
+            </div>
+            <figure className="relative">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-line bg-surface-alt shadow-soft">
+                <Image
+                  src={teamStory.groupImage}
+                  alt={teamStory.groupImageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-[50%_42%]"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-ink-soft">
+                Dr. Mike and our Roseville orthodontic and family care team on Pleasant Grove Blvd.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -656,7 +813,53 @@ export function DoctorPage() {
               shows you what he sees, lays out your options in plain language,
               and gives you space to decide without pressure.
             </p>
+            <p className="mt-4 text-pretty leading-8 text-ink-muted">
+              Whether you are visiting from Roseville, Granite Bay, Rocklin, or
+              Lincoln for monitored IV sedation, adult oral conscious sedation,
+              dental implants, or two-visit lab-made crowns, you receive a written
+              estimate upfront and clear answers about every stage of care.
+            </p>
           </div>
+        </div>
+
+        <div className="wrap mt-16 grid gap-6 md:grid-cols-3">
+          <article className="rounded-2xl border border-line bg-cream p-6">
+            <h3 className="font-serif text-xl font-medium text-ink">
+              Sedation &amp; anxiety focus
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-ink-muted">
+              With active California Moderate Sedation Permit #44 and Adult Oral
+              Conscious Sedation Certificate #1628, Dr. Narodovich helps anxious
+              adults complete needed care calmly after confirming medical eligibility.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-line bg-cream p-6">
+            <h3 className="font-serif text-xl font-medium text-ink">
+              Restorative &amp; implant planning
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-ink-muted">
+              Every implant or crown plan prioritizes long-term tooth and bite
+              health, detailing lab-made crown stages, any surgical specialist
+              coordination, and written cost factors before you commit.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-line bg-cream p-6">
+            <h3 className="font-serif text-xl font-medium text-ink">
+              Patient guides reviewed by Dr. Mike
+            </h3>
+            <ul className="mt-2 grid gap-1.5 text-sm font-semibold text-ocean-700">
+              {patientGuides.slice(0, 3).map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={`/guides/${guide.slug}/`}
+                    className="underline underline-offset-4 hover:text-ocean-900"
+                  >
+                    {guide.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </section>
       <BookStrip />
@@ -689,11 +892,28 @@ export function OfficePage() {
       <JsonLd />
       <section className="bg-surface-alt py-16 sm:py-20">
         <div className="wrap">
-          <PageHeader
-            eyebrow="Our Roseville office"
-            title="A calmer Roseville dental office on Pleasant Grove Blvd."
-            body="Serving Roseville, Granite Bay, Rocklin, and Lincoln, our office combines monitored IV sedation, dental implants, restorative, cosmetic, and family dentistry with strict safety standards and welcoming neighborhood hospitality."
-          />
+          <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+            <PageHeader
+              eyebrow="Our Roseville office"
+              title="A calmer Roseville dental office on Pleasant Grove Blvd."
+              body="Serving Roseville, Granite Bay, Rocklin, and Lincoln, our office combines monitored IV sedation, dental implants, restorative, cosmetic, and family dentistry with strict safety standards and welcoming neighborhood hospitality."
+            />
+            <figure className="relative">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-line bg-cream shadow-soft">
+                <Image
+                  src={teamStory.groupImage}
+                  alt={teamStory.groupImageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover object-[50%_42%]"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-ink-soft">
+                Waikiki Dental at {site.address} in Roseville, CA.
+              </figcaption>
+            </figure>
+          </div>
+
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {pillars.map(([title, body]) => (
               <article
@@ -705,10 +925,45 @@ export function OfficePage() {
               </article>
             ))}
           </div>
+
+          <div className="mt-12 rounded-3xl border border-line bg-cream p-7 sm:p-8">
+            <p className="eyebrow text-ocean-600">Serving South Placer County</p>
+            <h2 className="mt-3 font-serif text-2xl font-medium text-ink sm:text-3xl">
+              Easy to reach from Roseville, Granite Bay, Rocklin, and Lincoln.
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">
+              Our suite on Pleasant Grove Boulevard sits minutes off Highway 65 with
+              convenient surface parking. Explore local directions and sedation/implant
+              details for nearby communities:
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {localAreas.map((area) => (
+                <Link
+                  key={area.slug}
+                  href={`/${area.slug}/`}
+                  className="group rounded-2xl border border-line bg-background p-4 transition hover:border-ocean-300"
+                >
+                  <p className="font-serif text-lg font-medium text-ink">{area.city}</p>
+                  <p className="mt-1 text-xs leading-5 text-ink-muted">
+                    Sedation, implants &amp; directions from {area.city}
+                  </p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-ocean-700">
+                    View local info
+                    <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <p className="mt-8 text-sm leading-7 text-ink-muted">
             Explore our{" "}
             <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/iv-sedation/">
               IV sedation dentistry
+            </Link>
+            ,{" "}
+            <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/oral-sedation/">
+              oral conscious sedation
             </Link>
             ,{" "}
             <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/roseville-dental-implants/">
@@ -717,6 +972,10 @@ export function OfficePage() {
             ,{" "}
             <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/roseville-dental-care/">
               full Roseville service menu
+            </Link>
+            ,{" "}
+            <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/guides/">
+              patient guides
             </Link>
             , or{" "}
             <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/new-patients/">
@@ -836,12 +1095,16 @@ export function TestimonialsPage() {
       <section className="overflow-hidden bg-deep text-cream">
         <div className="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
           <div>
-            <Eyebrow className="text-gold-soft">Patient reviews</Eyebrow>
+            <Eyebrow className="text-gold-soft">
+              {reviewStats.count} Google reviews · verified {reviewStats.verifiedOn}
+            </Eyebrow>
             <h1 className="mt-5 max-w-3xl text-balance font-serif text-[2.7rem] font-medium leading-[1.04] tracking-tight text-cream sm:text-6xl">
-              {reviewStats.count} Google reviews, verified {reviewStats.verifiedOn}.
+              Waikiki Dental reviews in Roseville, CA.
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-cream/75">
-              We read every public rating and all {reviewStats.writtenReviewCount} written patient reviews on Google,
+              Rated {rating} stars across {reviewStats.count} public Google reviews (verified{" "}
+              {reviewStats.verifiedOn}). We read every public rating and all{" "}
+              {reviewStats.writtenReviewCount} written patient reviews on Google,
               then gathered the themes people bring up most often.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -1020,6 +1283,313 @@ export function TestimonialsPage() {
           </div>
         </div>
       </section>
+      <BookStrip />
+    </>
+  );
+}
+
+export function OralSedationPage() {
+  const url = absoluteUrl("/oral-sedation/");
+  const guide = oralSedationGuide;
+  const highlights = [
+    "Pill-based relaxation without an IV line for eligible anxious adults",
+    "Backed by active California Adult Oral Conscious Sedation Certificate #1628",
+    "Paired with local anesthesia and unhurried chairside pacing",
+    "Honest consultation comparing oral sedation with monitored IV sedation",
+  ];
+  const jsonLd = [
+    dentistJsonLd,
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": serviceNodeId("oral-sedation"),
+      name: "Oral Conscious Sedation Dentistry",
+      serviceType: "Oral Conscious Sedation",
+      description:
+        "Adult oral conscious sedation in Roseville, CA with Dr. Michael Narodovich for dental anxiety, sensitivity, and calm restorative care.",
+      url,
+      areaServed: serviceAreaEntities,
+      provider: { "@id": dentistId },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Dental services", item: absoluteUrl("/roseville-dental-care/") },
+        { "@type": "ListItem", position: 3, name: "Oral Conscious Sedation", item: url },
+      ],
+    },
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <FaqJsonLd path="/oral-sedation/" questions={visibleCareQuestions(guide)} />
+
+      <section className="bg-deep text-cream">
+        <div className="wrap py-14 sm:py-20">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-cream/65">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li><Link href="/">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link href="/roseville-dental-care/">Dental services</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-cream">Oral Conscious Sedation</li>
+            </ol>
+          </nav>
+          <Eyebrow className="text-gold-soft">Sedation &amp; anxiety comfort</Eyebrow>
+          <h1 className="mt-5 max-w-3xl text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-cream sm:text-6xl">
+            Oral conscious sedation in Roseville, CA
+          </h1>
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-cream/75">
+            If dental fear or hesitation about needles has kept you from the dentist,
+            adult oral conscious sedation at Waikiki Dental in Roseville may help you
+            move forward calmly. Dr. Michael Narodovich reviews your medical history and
+            compares oral sedation with monitored IV sedation during a calm consultation.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={sedationConsultHref} className="btn btn-sunset">
+              Consultation contacts
+            </a>
+            <SedationContactActions dark />
+          </div>
+          <p className="mt-3 text-sm text-cream/80">
+            Our Roseville front desk schedules sedation consultations directly by phone or text.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-background py-16 sm:py-20">
+        <div className="wrap grid gap-12 lg:grid-cols-2">
+          {guide.consultation ? (
+            <div id="first-visit" className="max-w-2xl scroll-mt-28">
+              <h2 className="font-serif text-2xl font-medium text-ink">
+                {guide.consultation.question}
+              </h2>
+              <p className="mt-3 leading-8 text-ink-muted">
+                {guide.consultation.answer}
+              </p>
+              <Link
+                href="/iv-sedation/"
+                className="mt-4 inline-block font-semibold text-ocean-700 underline underline-offset-4"
+              >
+                Looking for deeper relaxation? Explore monitored IV sedation in Roseville.
+              </Link>
+            </div>
+          ) : null}
+          <ul className="grid gap-4">
+            {highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="flex gap-3 border-t border-line pt-4 text-ink first:border-0 first:pt-0"
+              >
+                <BadgeCheck className="mt-0.5 size-5 shrink-0 text-ocean-600" aria-hidden="true" />
+                <span className="leading-7">{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ClinicianTrustStrip
+        context="Dr. Michael Narodovich holds verified California Dental Board Adult Oral Conscious Sedation Certificate #1628 and Moderate Sedation Permit #44 (checked November 6, 2026)."
+      />
+
+      <section className="bg-surface-alt py-16 sm:py-24" aria-labelledby="oral-sedation-guide">
+        <div className="wrap max-w-4xl">
+          <h2 id="oral-sedation-guide" className="font-serif text-3xl font-medium text-ink sm:text-4xl">
+            {guide.title}
+          </h2>
+          <div className="mt-10 grid gap-10">
+            {guide.sections.map(({ heading, body }) => (
+              <article key={heading}>
+                <h3 className="font-serif text-2xl font-medium text-ink">{heading}</h3>
+                <p className="mt-3 leading-8 text-ink-muted">{body}</p>
+              </article>
+            ))}
+          </div>
+          <h2 className="mt-14 font-serif text-3xl font-medium text-ink">Common questions</h2>
+          <div className="mt-6">
+            <FaqList questions={guide.questions} />
+          </div>
+          <nav aria-label="Explore sedation options" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700">
+            {guide.links.map(({ href, label }) => (
+              <Link className="underline underline-offset-4" key={href} href={href}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          {guide.relatedGuides ? (
+            <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
+              <p className="eyebrow text-ocean-600">Related Roseville patient guides</p>
+              <ul className="mt-3 grid gap-2 text-sm font-semibold text-ocean-700 sm:grid-cols-2">
+                {guide.relatedGuides.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link className="underline underline-offset-4" href={href}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {guide.professionalRecord ? (
+            <p className="mt-6 text-sm leading-7 text-ink-muted">
+              State license verification:{" "}
+              <a className="underline" href={guide.professionalRecord.href}>
+                {guide.professionalRecord.label}
+              </a>{" "}
+              showed current-active status when checked {guide.professionalRecord.checked}.
+            </p>
+          ) : null}
+          <p className="mt-4 text-sm leading-7 text-ink-muted">
+            Independent patient guide:{" "}
+            <a className="underline underline-offset-4" href={guide.source.href}>
+              {guide.source.label}
+            </a>
+            . General information only; Dr. Narodovich provides personalized recommendations after an exam.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-cream">
+        <div className="wrap py-12">
+          <h2 className="font-serif text-3xl text-ink">Ready to talk through sedation options?</h2>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={sedationConsultHref} className="btn btn-sunset">
+              Consultation contacts
+            </a>
+            <SedationContactActions />
+          </div>
+          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4">
+            Book a routine dental visit online
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function LocalAreaPage({ area }: { area: LocalAreaPageData }) {
+  const url = absoluteUrl(`/${area.slug}/`);
+  const areaServices = area.featuredSlugs
+    .map((slug) => services.find((item) => item.slug === slug))
+    .filter((item): item is Service => Boolean(item));
+  const jsonLd = [
+    dentistJsonLd,
+    websiteJsonLd,
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Our Roseville office", item: absoluteUrl("/waikiki-dental-roseville/") },
+        { "@type": "ListItem", position: 3, name: area.regionLabel, item: url },
+      ],
+    },
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <FaqJsonLd path={`/${area.slug}/`} questions={area.questions} />
+
+      <section className="bg-surface-alt py-16 sm:py-20">
+        <div className="wrap grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+          <div>
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
+              <ol className="flex flex-wrap items-center gap-2">
+                <li><Link href="/">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link href="/waikiki-dental-roseville/">Roseville office</Link></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-ink">{area.city}</li>
+              </ol>
+            </nav>
+            <PageHeader
+              eyebrow={area.eyebrow}
+              title={area.h1}
+              body={area.intro}
+            />
+          </div>
+          <figure className="relative">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-line bg-cream shadow-soft">
+              <Image
+                src={teamStory.groupImage}
+                alt={teamStory.groupImageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover object-[50%_42%]"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-ink-soft">
+              {area.driveNote}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="bg-background py-16 sm:py-20">
+        <div className="wrap max-w-4xl">
+          <div className="grid gap-10">
+            {area.sections.map(({ heading, body }) => (
+              <article key={heading}>
+                <h2 className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+                  {heading}
+                </h2>
+                <p className="mt-3 leading-8 text-ink-muted">{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-surface-alt py-16 sm:py-20">
+        <div className="wrap">
+          <SectionHeader
+            eyebrow={`Popular care for ${area.city} patients`}
+            title={`Services ${area.city} patients visit our Roseville office for.`}
+          />
+          <div className="mt-10">
+            <ServicesGrid items={areaServices} />
+          </div>
+        </div>
+      </section>
+
+      <ClinicianTrustStrip
+        context={`Welcoming ${area.city} patients at ${site.address} with monitored IV sedation (Permit #44), adult oral conscious sedation (Certificate #1628), dental implants, and unhurried restorative care.`}
+      />
+
+      <section className="bg-background py-16 sm:py-20" aria-labelledby="local-area-faq">
+        <div className="wrap max-w-4xl">
+          <h2 id="local-area-faq" className="font-serif text-3xl font-medium text-ink">
+            Questions from {area.city} patients
+          </h2>
+          <div className="mt-6">
+            <FaqList questions={area.questions} />
+          </div>
+          <div className="mt-8 rounded-2xl border border-line bg-cream p-5">
+            <p className="eyebrow text-ocean-600">Helpful patient guides</p>
+            <ul className="mt-3 grid gap-2 text-sm font-semibold text-ocean-700 sm:grid-cols-3">
+              {area.relatedGuides.map(({ href, label }) => (
+                <li key={href}>
+                  <Link className="underline underline-offset-4" href={href}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <BookStrip />
     </>
   );

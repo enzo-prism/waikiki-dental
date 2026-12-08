@@ -3,14 +3,17 @@ import { notFound } from "next/navigation";
 import {
   ContactPage,
   DoctorPage,
+  LocalAreaPage,
   NewPatientsPage,
   OfficePage,
+  OralSedationPage,
   OrthodonticsPage,
   ServicePage,
   ServicesHubPage,
   TestimonialsPage,
 } from "@/components/page-templates";
 import { SeasonQuiet } from "@/components/seasonal";
+import { findLocalArea } from "@/lib/local-areas";
 import { createPageMetadata } from "@/lib/metadata";
 import {
   findService,
@@ -64,6 +67,11 @@ const staticPages: Record<
     description:
       "Compare Invisalign clear aligners and traditional braces in Roseville, CA. Get an honest bite evaluation, written estimate, and CareCredit options.",
   },
+  "oral-sedation": {
+    title: "Oral Sedation Dentist in Roseville, CA",
+    description:
+      "Adult oral conscious sedation in Roseville with Dr. Narodovich (CA Certificate #1628). Calm pill-based comfort for anxious dental patients.",
+  },
 };
 
 // The seasonal layer stays out of the way on these (see AGENTS.md).
@@ -86,15 +94,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = staticPages[slug];
+  const area = findLocalArea(slug);
   const service = findService(slug);
   const listing = serviceSeo[slug];
 
   const title =
     page?.title ??
+    area?.seoTitle ??
     listing?.title ??
     (service ? `${service.title} in Roseville, CA` : "Roseville Dental Care");
   const description =
     page?.description ??
+    area?.seoDescription ??
     listing?.description ??
     (service
       ? `${service.summary} Care is available at Waikiki Dental in Roseville, CA.`
@@ -123,6 +134,16 @@ export default async function SlugPage({ params }: Props) {
       </>
     );
   if (slug === "orthodontics") return <OrthodonticsPage />;
+  if (slug === "oral-sedation")
+    return (
+      <>
+        <SeasonQuiet />
+        <OralSedationPage />
+      </>
+    );
+
+  const area = findLocalArea(slug);
+  if (area) return <LocalAreaPage area={area} />;
 
   const service = findService(slug);
   if (service)

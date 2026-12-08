@@ -41,6 +41,20 @@ export function CareGuide({ slug }: { slug: string }) {
         <nav aria-label="Explore your care" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700">
           {guide.links.map(({ href, label }) => <Link className="underline underline-offset-4" key={href} href={href}>{label}</Link>)}
         </nav>
+        {guide.relatedGuides && guide.relatedGuides.length > 0 ? (
+          <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
+            <p className="eyebrow text-ocean-600">Related Roseville patient guides</p>
+            <ul className="mt-3 grid gap-2 text-sm font-semibold text-ocean-700 sm:grid-cols-2">
+              {guide.relatedGuides.map(({ href, label }) => (
+                <li key={href}>
+                  <Link className="underline underline-offset-4 hover:text-ocean-900" href={href}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <p className="mt-8 text-sm leading-7 text-ink-muted">
           Visit our Roseville office at {site.address}, or call <a className="underline" href={site.phoneHref}>{site.phone}</a> to check availability.
         </p>

@@ -61,7 +61,7 @@ export default function Home() {
               </span>
             </span>
             <h1 className="mt-6 text-balance font-serif text-[2.7rem] font-medium leading-[1.04] tracking-tight text-ink season:text-cream sm:text-6xl lg:text-[4.25rem]">
-              Dental care that lets you{" "}
+              Roseville dental care that lets you{" "}
               <span className="relative inline-block italic text-ocean-700 season:text-gold-soft">
                 breathe easy.
                 <WaveUnderline className="wd-hero-wave pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-sunset-500 sm:-bottom-3 sm:h-3" />

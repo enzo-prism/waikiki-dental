@@ -82,3 +82,23 @@ test("urgent visits lead with a phone call and show the Roseville day", async ({
   await expect(bar.getByRole("link", { name: "Routine visit" })).toHaveAttribute("href", "/request-appointment/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("new sedation, surrounding-city, and guide pages render cleanly without overflow", async ({ page }) => {
+  await page.route(/https:\/\/(?:[^/]*\.)?(?:google-analytics\.com|googletagmanager\.com)\//, (route) => route.abort());
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const path of [
+      "/oral-sedation/",
+      "/granite-bay-dentist/",
+      "/rocklin-dentist/",
+      "/lincoln-dentist/",
+      "/guides/",
+      "/guides/iv-sedation-vs-oral-sedation-roseville/",
+    ]) {
+      await page.goto(path);
+      await expect(page.locator("main h1")).toHaveCount(1);
+      await expect(page.locator("footer h2")).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    }
+  }
+});

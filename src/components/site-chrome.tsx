@@ -89,12 +89,12 @@ export function SiteFooter() {
         </div>
 
         <nav aria-labelledby="footer-explore-heading">
-          <h2
+          <p
             id="footer-explore-heading"
             className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300"
           >
             Explore
-          </h2>
+          </p>
           <ul className="mt-5 grid gap-2.5 text-sm">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -107,7 +107,9 @@ export function SiteFooter() {
               </li>
             ))}
             <li><Link href="/waikiki-dental-roseville/" className="text-cream/75 transition hover:text-cream">Our Roseville office</Link></li>
+            <li><Link href="/oral-sedation/" className="text-cream/75 transition hover:text-cream">Oral conscious sedation</Link></li>
             <li><Link href="/orthodontics/" className="text-cream/75 transition hover:text-cream">Orthodontic options</Link></li>
+            <li><Link href="/guides/" className="text-cream/75 transition hover:text-cream">Patient guides</Link></li>
             <li>
               <Link
                 href={scheduleHref}
@@ -129,9 +131,9 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
             Visit
-          </h2>
+          </p>
           <address className="mt-5 not-italic text-sm leading-7 text-cream/75">
             <a href={site.mapsHref} className="transition hover:text-cream">
               {site.address}
@@ -157,12 +159,20 @@ export function SiteFooter() {
               Email the office
             </a>
           </div>
+          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
+            Areas served
+          </p>
+          <ul className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-cream/75">
+            <li><Link href="/granite-bay-dentist/" className="transition hover:text-cream">Granite Bay</Link></li>
+            <li><Link href="/rocklin-dentist/" className="transition hover:text-cream">Rocklin</Link></li>
+            <li><Link href="/lincoln-dentist/" className="transition hover:text-cream">Lincoln</Link></li>
+          </ul>
         </div>
 
         <div>
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
             Hours
-          </h2>
+          </p>
           <dl className="mt-5 grid gap-2 text-sm">
             {hours.map(([day, time]) => {
               const closed = time === "Closed";

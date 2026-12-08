@@ -1,11 +1,12 @@
 # Project status
 
-Last reviewed: November 24, 2026
+Last reviewed: December 7, 2026
 
 ## Current production baseline
 
 - Production: <https://waikikidental.com/>
 - Source of truth: GitHub `main`
+- December 7 baseline: Organic SEO & local footprint expansion (33 sitemap URLs: `/oral-sedation/`, 3 South Placer surrounding-city pages, `/guides/` + 6 clinical patient guides, Wikidata entity disambiguation, homepage SVG payload reduction, footer heading hierarchy cleanup, and first-party photography on service/office pages). Invisalign and crown listing titles/descriptions held steady for the active listing test.
 - November 23 baseline: IV sedation consultation requests use the Roseville office phone/text route (PR #27). PRs #24–26 added service guides, estimates, FAQ markup and search attribution.
 - Earlier seasonal release: October 7, 2026 (PR #8 `d31ed92`)
 - Earlier releases: lab-made crown copy and service-menu guard test (PR #7
@@ -15,6 +16,21 @@ Last reviewed: November 24, 2026
 - Vercel project: `waikiki-dental-preview`
 - Scheduling: every appointment CTA remains on-site at
   `/request-appointment/`; no legacy booking-system links are permitted
+
+## December 7, 2026 organic SEO & local footprint release
+
+- **Expanded indexable footprint (22 → 33 sitemap URLs):**
+  - Added surrounding-city landing pages in `src/lib/local-areas.ts`: `/granite-bay-dentist/`, `/rocklin-dentist/`, and `/lincoln-dentist/` with Pleasant Grove Blvd driving context, featured local services, `BreadcrumbList` + `FAQPage` markup, and first-party team/clinician photography.
+  - Added `/oral-sedation/` (backed by Dr. Narodovich's verified California Dental Board Adult Oral Conscious Sedation Certificate #1628 and Moderate Sedation Permit #44), keeping sedation consultations routed to the Roseville front desk by phone/text.
+  - Added `/guides/` and 6 Dr. Narodovich-reviewed patient guides under `/guides/[slug]/` in `src/lib/patient-guides.ts` (`CollectionPage` / `Article` + `BreadcrumbList` + `FAQPage` JSON-LD) covering IV vs. oral sedation, what to expect at an IV sedation visit, returning to the dentist after years away, two-visit lab-made crowns vs. same-day crowns, dental implants with IV sedation, and how implant/sedation written estimates work.
+- **Entity disambiguation & schema:** Updated `dentistJsonLd` in `src/lib/site.ts` with `disambiguatingDescription` (Roseville, CA vs. Waikiki, Hawaii), Wikidata-linked `City`/`AdministrativeArea` `areaServed` entities (Roseville, Granite Bay, Rocklin, Lincoln, Placer County) across `Dentist` and `Service` nodes, and the verified Yelp profile in `sameAs`. Self-serving `aggregateRating` remains omitted.
+- **On-page SEO, visual proof & internal linking:**
+  - Updated the homepage `<h1>` to include `Roseville`, refreshed `/patient-testimonials/` `<h1>` while preserving the verified August 24, 2026 Google figures, expanded `/michael-narodovich-dmd/`, `/orthodontics/`, and `/waikiki-dental-roseville/`, and added query-matched `CareGuide` H2s (keeping Invisalign and crown listing titles/descriptions untouched for the active December listing test).
+  - Added first-party practice photography (`DoctorPortrait` and `waikiki-team-2026.webp`, zero stock/AI assets) to clinical service, office, orthodontic, local-area, and guide pages.
+  - Rebalanced `RelatedCare` contextual links across services and added footer/hub links to `/guides/`, `/oral-sedation/`, `/orthodontics/`, and the three surrounding-city pages.
+  - Converted footer column headings (`Explore`, `Visit`, `Hours`) from `<h2>` to `<p>` for clean heading outlines on all pages.
+- **Homepage payload & analytics boundary:** Consolidated `PalmTree` frond paths and `HeroShoreline` window buckets in `src/components/seasonal.tsx` (~40 KB raw HTML reduction on `/` with the December 2026 seasonal theme preserved). Mapped `/guides` and `/guides/*` to `/education` and surrounding-city routes to `/practice` in `src/lib/analytics.ts`. Updated `/llms.txt` and `sitemap.ts` (`siteLastUpdated = "2026-12-07"`).
+- **Guard tests:** Added `src/lib/seo-expansion.test.ts`, expanded `src/lib/analytics.test.ts`, and added responsive/overflow E2E coverage in `e2e/care-pages.spec.ts`.
 
 ## November 24, 2026 organic search release
 

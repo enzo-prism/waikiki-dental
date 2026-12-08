@@ -242,14 +242,23 @@ export function FlagshipServices() {
           <Link href="/dental-crowns/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Lab-made crowns
           </Link>
+          <Link href="/oral-sedation/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
+            Oral sedation
+          </Link>
           <Link href="/roseville-invisalign/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Invisalign
+          </Link>
+          <Link href="/orthodontics/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
+            Orthodontics
           </Link>
           <Link href="/veneers/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Porcelain veneers
           </Link>
           <Link href="/dental-emergencies/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Emergency dentist
+          </Link>
+          <Link href="/guides/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
+            Patient guides
           </Link>
         </div>
 
@@ -548,6 +557,22 @@ export function VisitPanel({
           </div>
 
           <PaymentStrip className="mt-6" />
+
+          <p className="mt-5 text-sm leading-7 text-ink-muted">
+            Serving Roseville and nearby communities:{" "}
+            <Link href="/granite-bay-dentist/" className="font-semibold text-ocean-700 underline decoration-ocean-200 underline-offset-4 hover:text-ocean-900">
+              Granite Bay
+            </Link>
+            ,{" "}
+            <Link href="/rocklin-dentist/" className="font-semibold text-ocean-700 underline decoration-ocean-200 underline-offset-4 hover:text-ocean-900">
+              Rocklin
+            </Link>
+            , and{" "}
+            <Link href="/lincoln-dentist/" className="font-semibold text-ocean-700 underline decoration-ocean-200 underline-offset-4 hover:text-ocean-900">
+              Lincoln
+            </Link>
+            .
+          </p>
 
           {showForm ? (
             <p className="mt-6 text-sm text-ink-muted">

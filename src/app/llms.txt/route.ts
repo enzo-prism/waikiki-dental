@@ -1,4 +1,11 @@
-import { careGuides, orthodonticsQuestions, visibleCareQuestions } from "@/lib/care-guides";
+import {
+  careGuides,
+  oralSedationGuide,
+  orthodonticsQuestions,
+  visibleCareQuestions,
+} from "@/lib/care-guides";
+import { localAreas } from "@/lib/local-areas";
+import { patientGuides } from "@/lib/patient-guides";
 import {
   absoluteUrl,
   doctor,
@@ -73,10 +80,25 @@ function buildLlmsTxt() {
     "## Key pages",
     "",
     `- [All services](${absoluteUrl("/roseville-dental-care/")})`,
+    `- [Oral conscious sedation](${absoluteUrl("/oral-sedation/")})`,
     `- [Orthodontics: Invisalign and braces](${absoluteUrl("/orthodontics/")})`,
     `- [New patients: insurance, payment, forms](${absoluteUrl("/new-patients/")})`,
+    `- [Our Roseville office](${absoluteUrl("/waikiki-dental-roseville/")})`,
     `- [Contact and directions](${absoluteUrl("/contact-waikiki-dental/")})`,
     `- [Request an appointment](${absoluteUrl(scheduleHref)})`,
+    "",
+    "## Nearby communities served from Roseville, CA",
+    "",
+    ...localAreas.map(
+      (area) => `- [${area.regionLabel}](${absoluteUrl(`/${area.slug}/`)}): ${area.seoDescription}`,
+    ),
+    "",
+    "## Patient guides",
+    "",
+    `- [All Roseville dental care & sedation guides](${absoluteUrl("/guides/")})`,
+    ...patientGuides.map(
+      (guide) => `- [${guide.title}](${absoluteUrl(`/guides/${guide.slug}/`)}): ${guide.summary}`,
+    ),
     "",
     "## Common questions",
     "",
@@ -85,8 +107,15 @@ function buildLlmsTxt() {
   const faqBlocks: [string, { question: string; answer: string }[]][] = [
     [absoluteUrl("/new-patients/"), newPatientQuestions],
     [absoluteUrl("/orthodontics/"), orthodonticsQuestions],
+    [absoluteUrl("/oral-sedation/"), visibleCareQuestions(oralSedationGuide)],
     ...Object.entries(careGuides).map(
       ([slug, guide]) => [absoluteUrl(`/${slug}/`), visibleCareQuestions(guide)] as [string, typeof guide.questions],
+    ),
+    ...localAreas.map(
+      (area) => [absoluteUrl(`/${area.slug}/`), area.questions] as [string, typeof area.questions],
+    ),
+    ...patientGuides.map(
+      (guide) => [absoluteUrl(`/guides/${guide.slug}/`), guide.questions] as [string, typeof guide.questions],
     ),
   ];
   for (const [url, questions] of faqBlocks) {

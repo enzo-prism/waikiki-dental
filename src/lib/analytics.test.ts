@@ -41,6 +41,34 @@ describe("sanitizeVercelAnalyticsEvent", () => {
     );
   });
 
+  it("groups guides under /education and surrounding-city pages under /practice", () => {
+    assert.deepEqual(
+      sanitizeVercelAnalyticsEvent({
+        type: "pageview",
+        url: "https://waikikidental.com/guides/iv-sedation-vs-oral-sedation-roseville/?utm_source=test",
+      }),
+      { type: "pageview", url: "https://waikikidental.com/education" },
+    );
+    assert.deepEqual(
+      sanitizeVercelAnalyticsEvent({
+        type: "pageview",
+        url: "/guides/",
+      }),
+      { type: "pageview", url: "/education" },
+    );
+    for (const slug of ["/granite-bay-dentist/", "/rocklin-dentist/", "/lincoln-dentist/"]) {
+      assert.deepEqual(
+        sanitizeVercelAnalyticsEvent({ type: "pageview", url: slug }),
+        { type: "pageview", url: "/practice" },
+        slug,
+      );
+    }
+    assert.deepEqual(
+      sanitizeVercelAnalyticsEvent({ type: "pageview", url: "/oral-sedation/" }),
+      { type: "pageview", url: "/services" },
+    );
+  });
+
   it("does not collect the privacy-practices route", () => {
     assert.equal(
       sanitizeVercelAnalyticsEvent({

@@ -32,6 +32,7 @@ export function SeasonQuiet() {
 }
 
 const f = (n: number) => Number(n.toFixed(2));
+const f1 = (n: number) => Number(n.toFixed(1));
 
 /* ------------------------------------------------------------------ *
  * Little art pieces
@@ -347,7 +348,7 @@ function frondGeometry(crown: Pt, frond: Frond) {
   const lit: string[] = [];
   const shade: string[] = [];
   const edge: string[] = [];
-  for (let t = 0.12; t <= 0.98; t += 0.055) {
+  for (let t = 0.12; t <= 0.98; t += 0.068) {
     const p = at(t);
     const d = tangent(t);
     const len = frond.length * 0.3 * (1 - 0.62 * t);
@@ -358,17 +359,17 @@ function frondGeometry(crown: Pt, frond: Frond) {
       const vy = d.x * Math.sin(r) + d.y * Math.cos(r) + 0.35;
       const l = Math.hypot(vx, vy);
       const end = { x: p.x + (vx / l) * len, y: p.y + (vy / l) * len };
-      const segment = `M${f(p.x)} ${f(p.y)}L${f(end.x)} ${f(end.y)}`;
+      const segment = `M${f1(p.x)} ${f1(p.y)}L${f1(end.x)} ${f1(end.y)}`;
       const facesLight = vy / l < 0.2 && vx / l < 0.55;
       (facesLight ? lit : shade).push(segment);
       if (facesLight) {
         const mid = { x: (p.x + end.x) / 2, y: (p.y + end.y) / 2 };
-        edge.push(`M${f(p.x)} ${f(p.y - 0.12)}L${f(mid.x)} ${f(mid.y - 0.12)}`);
+        edge.push(`M${f1(p.x)} ${f1(p.y - 0.12)}L${f1(mid.x)} ${f1(mid.y - 0.12)}`);
       }
     }
   }
   return {
-    spine: `M${crown.x} ${crown.y}Q${f(ctrl.x)} ${f(ctrl.y)} ${f(tip.x)} ${f(tip.y)}`,
+    spine: `M${f1(crown.x)} ${f1(crown.y)}Q${f1(ctrl.x)} ${f1(ctrl.y)} ${f1(tip.x)} ${f1(tip.y)}`,
     lit: lit.join(""),
     shade: shade.join(""),
     edge: edge.join(""),
@@ -504,14 +505,10 @@ function PalmTree({ palm, viewBox = "0 0 100 100" }: { palm: PalmSpec; viewBox?:
         strokeLinecap="round"
         style={{ transformOrigin: `${crown.x}px ${crown.y}px` }}
       >
-        {fronds.map((shape, i) => (
-          <g key={i}>
-            <path d={shape.shade} stroke="#174a37" strokeWidth="0.95" />
-            <path d={shape.lit} stroke="#2f7d5b" strokeWidth="0.85" />
-            <path d={shape.edge} stroke="#6fbf8f" strokeWidth="0.32" opacity="0.85" />
-            <path d={shape.spine} stroke="#1f5e45" strokeWidth="0.7" />
-          </g>
-        ))}
+        <path d={fronds.map((shape) => shape.shade).join("")} stroke="#174a37" strokeWidth="0.95" />
+        <path d={fronds.map((shape) => shape.lit).join("")} stroke="#2f7d5b" strokeWidth="0.85" />
+        <path d={fronds.map((shape) => shape.edge).join("")} stroke="#6fbf8f" strokeWidth="0.32" opacity="0.85" />
+        <path d={fronds.map((shape) => shape.spine).join("")} stroke="#1f5e45" strokeWidth="0.7" />
       </g>
       <g fill="#5b3d28">
         <circle cx={crown.x - 1.6} cy={crown.y + 2.2} r="1.7" />
@@ -983,6 +980,22 @@ const hotelWindows = hotels.flatMap(([x, w, h], b) =>
   }).filter(([, , lit]) => lit > 2),
 );
 
+const hotelWindowPaths = (() => {
+  const tiers: [number, string[]][] = [
+    [0.55, []],
+    [0.75, []],
+    [0.92, []],
+  ];
+  hotelWindows.forEach(([x, y], i) => {
+    const bucket = (i * 37) % 3;
+    tiers[bucket][1].push(`M${f1(x)} ${f1(y)}h1.6v1.2h-1.6z`);
+  });
+  return tiers.map(([opacity, segments]) => ({
+    opacity,
+    d: segments.join(""),
+  }));
+})();
+
 /** Diamond Head and the evening Pacific at the foot of the twilight hero,
  *  settling into the navy of the reviews band. */
 export function HeroShoreline() {
@@ -1037,8 +1050,8 @@ export function HeroShoreline() {
         ))}
       </g>
       <g className="wd-windows" fill="#ffd89a">
-        {hotelWindows.map(([x, y], i) => (
-          <rect key={i} x={x} y={y} width="1.6" height="1.2" opacity={0.45 + ((i * 37) % 50) / 100} />
+        {hotelWindowPaths.map(({ opacity, d }) => (
+          <path key={opacity} d={d} opacity={opacity} />
         ))}
       </g>
       <path d="M0 140V88c240-10 480-8 720-2s480 4 720-6v60Z" className="fill-deep" />
