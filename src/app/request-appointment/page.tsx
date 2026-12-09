@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { SedationContactActions } from "@/components/sedation-contact-actions";
-import { sedationContactId } from "@/lib/site";
+import { sedationContactId, site } from "@/lib/site";
 import type { Metadata } from "next";
+import { AppointmentScheduler } from "@/components/appointment-scheduler";
 import { AppointmentOfficeContact } from "@/components/appointment-office-contact";
 import { JarvisBookingTracker } from "@/components/jarvis-booking-tracker";
 import { JsonLd } from "@/components/page-templates";
@@ -44,13 +45,12 @@ export default function RequestAppointmentPage() {
             Call or text the front desk
           </a>. Use the online scheduler below for routine visits.
         </p>
-        <div id="routine-booking" className="wrap-wide scroll-mt-24 grid gap-8 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-start lg:gap-10 lg:py-20">
-          <iframe
-            data-jarvis-scheduler
+        <div id="routine-booking" className="wrap-wide scroll-mt-24 grid gap-8 py-6 sm:py-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-start lg:gap-10 lg:py-10">
+          <AppointmentScheduler
             src={jarvisScheduleSrc}
-            title="Book an appointment at Waikiki Dental"
-            loading="lazy"
-            className="block w-full min-h-[50rem] border-0 sm:min-h-[37.5rem]"
+            phone={site.phone}
+            phoneHref={site.phoneHref}
+            smsHref={site.smsHref}
           />
           <AppointmentOfficeContact />
         </div>

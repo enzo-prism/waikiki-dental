@@ -1,5 +1,12 @@
 # Analytics and search operations
 
+## December 9, 2026 search and booking follow-up
+
+- Google downloaded the 60-URL sitemap at 10:19 a.m. Pacific and reported Success. The initial URL inspections showed 29 indexed, 17 discovered, 13 unknown and one crawled but unindexed. Google queued the guides index, tools index and traditional braces for priority crawling. Recheck these in 7–14 days.
+- The service pages now link directly to the patient guides. The Invisalign and crown titles and descriptions remain unchanged. Their visible cost answers and internal links changed December 9, so account for that when interpreting the December 1 test. The emergency description now directs callers to ask about the next opening.
+- The sitemap uses individual route dates. When a page changes substantially, update its entry in src/app/sitemap.ts or the corresponding guide or tool record. Updating the site-wide text index no longer changes every sitemap date.
+- The Jarvis frame loads eagerly. A slow load changes the status after eight seconds. Phone and text help remain available even if the frame fails. Frame load is neither a booking start nor a completed appointment. Only first focus counts as a start, and Jarvis remains the source for completed bookings.
+
 ## December 9, 2026 SEO & AEO v2 expansion
 
 - The November 24 Invisalign and crown search titles and descriptions remain untouched for the active December 1 listing test.
@@ -8,7 +15,7 @@
   - All 10 regional and demographic pages (`/granite-bay-dentist/`, `/rocklin-dentist/`, `/lincoln-dentist/`, `/sun-city-roseville-dentist/`, `/west-roseville-dentist/`, `/folsom-sedation-dentist/`, `/citrus-heights-dentist/`, `/loomis-dentist/`, `/el-dorado-hills-dentist/`, `/auburn-sedation-dentist/`) report as `/practice`.
   - `/guides/` and all 20 `/guides/*` routes report as `/education`.
 - Sitemap expanded from 33 to **60 canonical URLs** with per-route `lastModified` dates (`siteLastUpdated = "2026-12-09"`).
-- Added `/llms-full.txt`, explicit AI search crawler allowlist in `/robots.txt`, and IndexNow key (`public/8f4a9c2e7b1d4e6f9a0c3b5d8e2f1a4c.txt`) + post-deploy ping script (`scripts/ping-indexnow.mjs`) for Bing / ChatGPT Search discovery. Resubmit `https://waikikidental.com/sitemap.xml` in Google Search Console (`sc-domain:waikikidental.com`) after production deployment.
+- Added `/llms-full.txt`, explicit AI search crawler allowlist in `/robots.txt`, and IndexNow key (`public/8f4a9c2e7b1d4e6f9a0c3b5d8e2f1a4c.txt`) + post-deploy ping script (`scripts/ping-indexnow.mjs`) for Bing / ChatGPT Search discovery. Google processed the expanded sitemap on December 9.
 
 ## December 7, 2026 SEO expansion & privacy-grouping update
 

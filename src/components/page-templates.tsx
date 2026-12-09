@@ -299,6 +299,9 @@ function DefaultServicePage({ service }: { service: Service }) {
                   Call {site.phone}
                 </a>
                 <EmergencyOfficeHours />
+                <Link href="/tools/dental-emergency-checker/" className="mt-4 inline-block font-semibold text-ocean-700 underline underline-offset-4">
+                  Check how urgently you need care
+                </Link>
               </div>
             ) : (
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -333,7 +336,7 @@ function DefaultServicePage({ service }: { service: Service }) {
         </div>
       </section>
       <ClinicianTrustStrip
-        context={`Every ${service.title.toLowerCase()} plan in Roseville starts with an unhurried exam, plain-language options, and a written estimate from Dr. Michael Narodovich, DMD (California license #57101).`}
+        context="Dr. Michael Narodovich, DMD (California license #57101), explains your options after an exam and provides a written estimate before treatment."
       />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
@@ -673,6 +676,12 @@ export function OrthodonticsPage() {
           />
           <div className="mt-10">
             <ServicesGrid items={items} />
+            <Link
+              href="/guides/invisalign-vs-traditional-braces-adults/"
+              className="mt-6 inline-block font-semibold text-ocean-700 underline underline-offset-4"
+            >
+              Compare Invisalign and braces for adults, from daily wear to retainers
+            </Link>
           </div>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
@@ -759,9 +768,9 @@ export function DoctorPage() {
       <section className="bg-background py-16 sm:py-20">
         <div className="wrap grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <Eyebrow>{doctor.name}</Eyebrow>
+            <Eyebrow>Roseville dentist</Eyebrow>
             <h1 className="mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              A Roseville dentist who takes time to listen.
+              Meet Dr. {doctor.name}
             </h1>
             <div className="mt-6 grid gap-4 text-lg leading-8 text-ink-muted">
               {doctor.bio.map((paragraph) => (

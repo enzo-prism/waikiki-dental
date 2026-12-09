@@ -188,6 +188,10 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/new-patients/", label: "Insurance, CareCredit, and first-visit info" },
     ],
     relatedGuides: [
+      { href: "/guides/can-you-feel-pain-during-iv-sedation/", label: "Will I feel pain during IV sedation?" },
+      { href: "/guides/dental-sedation-for-strong-gag-reflex/", label: "Sedation for a strong gag reflex" },
+      { href: "/guides/iv-sedation-dental-recovery-timeline/", label: "Planning your recovery after IV sedation" },
+      { href: "/guides/what-to-eat-before-and-after-iv-sedation/", label: "Food and drink before and after sedation" },
       { href: "/guides/iv-sedation-vs-oral-sedation-roseville/", label: "IV sedation vs. oral conscious sedation" },
       { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "What to expect at an IV sedation visit" },
       { href: "/guides/dental-implant-and-sedation-cost-guide-roseville/", label: "How IV sedation estimates work" },
@@ -251,6 +255,8 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/new-patients/", label: "Payment and CareCredit options" },
     ],
     relatedGuides: [
+      { href: "/guides/dental-implant-timeline-month-by-month/", label: "A month-by-month implant timeline" },
+      { href: "/guides/dental-implant-vs-bridge-vs-denture/", label: "Compare implants, bridges and dentures" },
       { href: "/guides/dental-implants-with-iv-sedation/", label: "Dental implants with IV sedation in Roseville" },
       { href: "/guides/dental-implant-and-sedation-cost-guide-roseville/", label: "How dental implant estimates work" },
     ],
@@ -271,11 +277,16 @@ export const careGuides: Record<string, CareGuide> = {
         body: "At our Roseville office, we provide traditional lab-made crowns over two visits rather than same-day milled crowns. During your first visit, we numb the tooth comfortably, shape it conservatively, capture detailed records for our dental lab, and place a protective temporary crown. At your second visit, we try in the lab-crafted crown, check your bite and shade carefully, and cement it securely.",
       },
       {
-        heading: "What affects dental crown cost in Roseville",
-        body: "Before treatment starts, we give you a written estimate covering the crown and any supporting care the tooth needs, such as digital X-rays or core buildup. Our front desk checks what your dental insurance plan may cover, and we accept CareCredit financing, major credit and debit cards, cash, and checks. Medi-Cal is not accepted.",
+        heading: "Planning for your two visits",
+        body: "Before you leave with your temporary crown, ask when to return for the final fitting and whom to call if the temporary feels loose. Our front desk can check your dental benefits and explain payment options, including CareCredit, major credit and debit cards, cash and checks. Medi-Cal is not accepted.",
       },
     ],
     questions: [
+      {
+        question: "How much will I pay for a dental crown in Roseville?",
+        answer:
+          "Your share depends on your insurance benefits and whether the tooth needs an X-ray or a buildup to support the crown. Before treatment, we give you a written estimate that includes the crown and any additional care your tooth needs.",
+      },
       {
         question: "Does Waikiki Dental offer same-day crowns?",
         answer:
@@ -305,8 +316,10 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/new-patients/", label: "Insurance and CareCredit options" },
     ],
     relatedGuides: [
+      { href: "/guides/cracked-tooth-filling-vs-crown/", label: "Does a cracked tooth need a filling or a crown?" },
+      { href: "/guides/temporary-crown-fell-off-what-to-do/", label: "What to do if a temporary crown comes off" },
+      { href: "/guides/tooth-pain-after-dental-crown/", label: "Tooth pain after a crown" },
       { href: "/guides/lab-made-crowns-vs-same-day-crowns/", label: "Two-visit lab-made crowns vs. same-day crowns" },
-      { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "Pairing restorative care with IV sedation" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
@@ -357,6 +370,12 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/iv-sedation/", label: "Anxious about urgent treatment? IV sedation" },
       { href: "/contact-waikiki-dental/", label: "Roseville office hours and directions" },
     ],
+    relatedGuides: [
+      { href: "/guides/knocked-out-tooth-first-aid-steps/", label: "First aid for a knocked-out tooth" },
+      { href: "/guides/swollen-gum-or-cheek-dental-warning-signs/", label: "Swollen gum or cheek warning signs" },
+      { href: "/guides/throbbing-toothache-at-night-what-to-do/", label: "What to do about a toothache at night" },
+      { href: "/guides/temporary-crown-fell-off-what-to-do/", label: "What to do if a temporary crown comes off" },
+    ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/dental-emergencies",
       label: "American Dental Association: dental emergencies",
@@ -374,11 +393,16 @@ export const careGuides: Record<string, CareGuide> = {
         body: "Invisalign uses a series of custom clear trays, each gently shifting your teeth step by step. You remove the aligners to eat, drink anything besides water, brush, and floss, then put them right back in. Wearing aligners consistently each day keeps your timeline on track alongside brief progress checks at our office.",
       },
       {
-        heading: "What affects Invisalign cost and retainers",
-        body: "At your Roseville consultation, we provide a clear written estimate covering your aligners, progress visits, any refinement trays, and the retainers needed to keep your teeth straight afterward. Our front desk can check whether your dental insurance includes orthodontic benefits, and CareCredit financing can spread out-of-pocket costs into monthly payments. Medi-Cal is not accepted.",
+        heading: "Checking insurance before you start Invisalign",
+        body: "Bring your dental insurance information to your consultation so our team can check for orthodontic benefits. Ask about coverage for adult treatment, any lifetime limit and how much of it you have already used. CareCredit financing is available. Medi-Cal is not accepted.",
       },
     ],
     questions: [
+      {
+        question: "What does my Invisalign estimate include?",
+        answer:
+          "At your Roseville consultation, we check your bite and explain which movements your teeth need. Your written estimate covers aligners, progress visits, any refinement trays and retainers. Ask our front desk to check your orthodontic benefits so you can plan for your share of the cost.",
+      },
       {
         question: "Is Invisalign better than traditional braces?",
         answer:
@@ -405,6 +429,9 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/traditional-braces/", label: "Traditional braces in Roseville" },
       { href: "/teeth-whitening/", label: "Brighten your smile after alignment" },
       { href: "/new-patients/", label: "Insurance and CareCredit financing" },
+    ],
+    relatedGuides: [
+      { href: "/guides/invisalign-vs-traditional-braces-adults/", label: "Invisalign or braces? A side-by-side guide for adults" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/braces",
@@ -454,6 +481,9 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/roseville-invisalign/", label: "Compare with Invisalign clear aligners" },
       { href: "/cleanings-exams/", label: "Routine cleanings during orthodontics" },
       { href: "/new-patients/", label: "Insurance and CareCredit options" },
+    ],
+    relatedGuides: [
+      { href: "/guides/invisalign-vs-traditional-braces-adults/", label: "Invisalign or braces? A side-by-side guide for adults" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/braces",

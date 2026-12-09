@@ -374,7 +374,7 @@ export const services: Service[] = [
     summary:
       "Custom lab-made crowns placed over two visits to protect cracked, worn, or weakened teeth.",
     description:
-      "When a tooth is too fractured, worn, or weakened for a filling, a custom crown restores both shape and chewing strength. We provide traditional lab-made crowns over two visits: we prepare the tooth and place a protective temporary crown first, then fit and cement your finished crown once our dental lab crafts it to your bite.",
+      "Can a filling protect your cracked tooth, or do you need a crown? Dr. Narodovich will explain the options and provide a written estimate. If you choose a crown, you’ll leave the first visit with a temporary crown and return for your lab-made crown at the second visit.",
     highlights: [
       "Reinforces cracked, heavily filled, or weakened teeth",
       "Restores natural contours and comfortable chewing",
@@ -476,7 +476,7 @@ export const services: Service[] = [
     summary:
       "Discreet, removable aligners that straighten teeth without brackets or wires.",
     description:
-      "Invisalign shifts teeth gradually with custom clear aligners you remove for meals, brushing, and flossing. During your Roseville consultation, we evaluate your bite, compare clear aligners honestly against braces, and provide a written estimate that includes retainers.",
+      "Wondering what Invisalign will cost or whether braces would work better? At your Roseville visit, Dr. Narodovich checks your bite, compares both options and gives you a written estimate that includes retainers.",
     highlights: [
       "Discreet clear trays that blend into daily life",
       "Removable for eating, brushing, and normal flossing",
@@ -493,7 +493,7 @@ export const services: Service[] = [
     summary:
       "Dependable bracket-and-wire alignment built for complex crowding, spacing, and bite correction.",
     description:
-      "When teeth need rotational control or broader bite correction, traditional braces remain the most reliable tool in orthodontics. We plan treatment carefully around both function and appearance for steady, predictable alignment.",
+      "Traditional braces stay in place between visits. At your Roseville exam, we’ll compare fixed braces with removable aligners, explain how often you’ll need adjustments and include retainers in your written estimate.",
     highlights: [
       "Reliable control for complex crowding and bite issues",
       "Steady, precise tooth movement from start to finish",
@@ -544,7 +544,7 @@ export const services: Service[] = [
     summary:
       "Sudden tooth pain, swelling, or a broken tooth? Call our Roseville emergency dentist for prompt guidance.",
     description:
-      "A severe toothache, facial swelling, broken tooth, or lost crown cannot wait. Call our Roseville emergency dentist Monday to Friday so we can guide you on immediate next steps and make every effort to see you as quickly as possible.",
+      "Toothache, swelling or a broken tooth? Call our Roseville office Monday to Friday and tell us what happened and when it started. We’ll check the schedule and make every effort to see you promptly.",
     highlights: [
       "Severe toothaches, sensitivity, and facial or gum swelling",
       "Chipped, cracked, loosened, or knocked-out teeth",
@@ -853,7 +853,7 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
   },
   "dental-emergencies": {
     title: "Emergency Dentist in Roseville: Call Now",
-    description: `Emergency dentist in Roseville: call ${site.phone} Monday to Friday for tooth pain, swelling, or a broken tooth. We make every effort to see you fast.`,
+    description: `Need an emergency dentist in Roseville? Call ${site.phone} Monday to Friday for tooth pain, swelling or a broken tooth. Ask about the next opening.`,
   },
   "digital-x-ray": {
     title: "Digital Dental X-Rays in Roseville, CA",
@@ -969,7 +969,7 @@ export const canonicalPageRoutes = [
  */
 export const pageRoutes = canonicalPageRoutes;
 
-/** Last substantive site update (ISO date), used for sitemap `lastModified`. */
+/** Last substantive update for the site-wide text index. Sitemap dates are independent. */
 export const siteLastUpdated = "2026-12-09";
 
 /* ------------------------------------------------------------------ *
