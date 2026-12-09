@@ -110,6 +110,7 @@ export function SiteFooter() {
             <li><Link href="/oral-sedation/" className="text-cream/75 transition hover:text-cream">Oral conscious sedation</Link></li>
             <li><Link href="/orthodontics/" className="text-cream/75 transition hover:text-cream">Orthodontic options</Link></li>
             <li><Link href="/guides/" className="text-cream/75 transition hover:text-cream">Patient guides</Link></li>
+            <li><Link href="/tools/" className="text-cream/75 transition hover:text-cream">Planning tools</Link></li>
             <li>
               <Link
                 href={scheduleHref}
@@ -163,9 +164,16 @@ export function SiteFooter() {
             Areas served
           </p>
           <ul className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-cream/75">
+            <li><Link href="/west-roseville-dentist/" className="transition hover:text-cream">West Roseville</Link></li>
+            <li><Link href="/sun-city-roseville-dentist/" className="transition hover:text-cream">Sun City</Link></li>
             <li><Link href="/granite-bay-dentist/" className="transition hover:text-cream">Granite Bay</Link></li>
             <li><Link href="/rocklin-dentist/" className="transition hover:text-cream">Rocklin</Link></li>
             <li><Link href="/lincoln-dentist/" className="transition hover:text-cream">Lincoln</Link></li>
+            <li><Link href="/folsom-sedation-dentist/" className="transition hover:text-cream">Folsom</Link></li>
+            <li><Link href="/citrus-heights-dentist/" className="transition hover:text-cream">Citrus Heights</Link></li>
+            <li><Link href="/loomis-dentist/" className="transition hover:text-cream">Loomis</Link></li>
+            <li><Link href="/el-dorado-hills-dentist/" className="transition hover:text-cream">El Dorado Hills</Link></li>
+            <li><Link href="/auburn-sedation-dentist/" className="transition hover:text-cream">Auburn</Link></li>
           </ul>
         </div>
 

@@ -22,42 +22,164 @@ export type ServiceAreaEntity = {
 
 /**
  * Structured geographic entities for Schema.org `areaServed`.
- * Explicit Wikidata links disambiguate Waikiki Dental in Roseville, CA
- * (Placer County) from unrelated Hawaii and Australia practices.
+ * Explicit Wikidata links (verified against wikidata.org) disambiguate
+ * Waikiki Dental in Roseville, CA (Placer County) from unrelated Hawaii
+ * and Australia practices, and define the Greater Sacramento sedation corridor.
  */
 export const serviceAreaEntities: ServiceAreaEntity[] = [
   {
     "@type": "City",
     name: "Roseville, California",
-    sameAs: "https://www.wikidata.org/wiki/Q634586",
+    sameAs: "https://www.wikidata.org/wiki/Q491340",
   },
   {
     "@type": "City",
     name: "Granite Bay, California",
-    sameAs: "https://www.wikidata.org/wiki/Q2308249",
+    sameAs: "https://www.wikidata.org/wiki/Q2327725",
   },
   {
     "@type": "City",
     name: "Rocklin, California",
-    sameAs: "https://www.wikidata.org/wiki/Q983440",
+    sameAs: "https://www.wikidata.org/wiki/Q984599",
   },
   {
     "@type": "City",
     name: "Lincoln, California",
-    sameAs: "https://www.wikidata.org/wiki/Q983451",
+    sameAs: "https://www.wikidata.org/wiki/Q966492",
+  },
+  {
+    "@type": "City",
+    name: "Folsom, California",
+    sameAs: "https://www.wikidata.org/wiki/Q984155",
+  },
+  {
+    "@type": "City",
+    name: "Citrus Heights, California",
+    sameAs: "https://www.wikidata.org/wiki/Q658402",
+  },
+  {
+    "@type": "City",
+    name: "Loomis, California",
+    sameAs: "https://www.wikidata.org/wiki/Q2835325",
+  },
+  {
+    "@type": "City",
+    name: "El Dorado Hills, California",
+    sameAs: "https://www.wikidata.org/wiki/Q2218053",
+  },
+  {
+    "@type": "City",
+    name: "Auburn, California",
+    sameAs: "https://www.wikidata.org/wiki/Q758542",
+  },
+  {
+    "@type": "City",
+    name: "Fair Oaks, California",
+    sameAs: "https://www.wikidata.org/wiki/Q1393019",
   },
   {
     "@type": "AdministrativeArea",
     name: "Placer County, California",
-    sameAs: "https://www.wikidata.org/wiki/Q108111",
+    sameAs: "https://www.wikidata.org/wiki/Q156353",
+  },
+  {
+    "@type": "AdministrativeArea",
+    name: "Sacramento County, California",
+    sameAs: "https://www.wikidata.org/wiki/Q108131",
   },
 ];
+
+export type MedicalEntityRef = {
+  "@type": "Thing";
+  name: string;
+  sameAs: string;
+};
+
+/** Verified Wikidata clinical concept nodes for MedicalWebPage/Service schema. */
+export const medicalEntities = {
+  dentistry: {
+    "@type": "Thing",
+    name: "Dentistry",
+    sameAs: "https://www.wikidata.org/wiki/Q12128",
+  },
+  sedation: {
+    "@type": "Thing",
+    name: "Sedation",
+    sameAs: "https://www.wikidata.org/wiki/Q574801",
+  },
+  dentalAnxiety: {
+    "@type": "Thing",
+    name: "Dental fear",
+    sameAs: "https://www.wikidata.org/wiki/Q143472",
+  },
+  dentalImplant: {
+    "@type": "Thing",
+    name: "Dental implant",
+    sameAs: "https://www.wikidata.org/wiki/Q143680",
+  },
+  dentalCrown: {
+    "@type": "Thing",
+    name: "Crown (dental restoration)",
+    sameAs: "https://www.wikidata.org/wiki/Q143720",
+  },
+  dentalRestoration: {
+    "@type": "Thing",
+    name: "Dental restoration",
+    sameAs: "https://www.wikidata.org/wiki/Q907359",
+  },
+  clearAligner: {
+    "@type": "Thing",
+    name: "Clear aligner",
+    sameAs: "https://www.wikidata.org/wiki/Q593903",
+  },
+  orthodontics: {
+    "@type": "Thing",
+    name: "Orthodontics",
+    sameAs: "https://www.wikidata.org/wiki/Q118301",
+  },
+  dentalEmergency: {
+    "@type": "Thing",
+    name: "Dental emergency",
+    sameAs: "https://www.wikidata.org/wiki/Q5259417",
+  },
+  veneer: {
+    "@type": "Thing",
+    name: "Veneer (dentistry)",
+    sameAs: "https://www.wikidata.org/wiki/Q1686140",
+  },
+  toothWhitening: {
+    "@type": "Thing",
+    name: "Tooth whitening",
+    sameAs: "https://www.wikidata.org/wiki/Q143458",
+  },
+} satisfies Record<string, MedicalEntityRef>;
 
 export const localAreaSlugs = [
   "granite-bay-dentist",
   "rocklin-dentist",
   "lincoln-dentist",
+  "sun-city-roseville-dentist",
+  "west-roseville-dentist",
+  "folsom-sedation-dentist",
+  "citrus-heights-dentist",
+  "loomis-dentist",
+  "el-dorado-hills-dentist",
+  "auburn-sedation-dentist",
 ] as const;
+
+/** Formats an ISO calendar date (YYYY-MM-DD) safely in UTC without timezone drift. */
+export function formatIsoDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!match) return iso;
+  const [, year, month, day] = match;
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
 
 const productionSiteUrl = "https://waikikidental.com";
 
@@ -848,7 +970,7 @@ export const canonicalPageRoutes = [
 export const pageRoutes = canonicalPageRoutes;
 
 /** Last substantive site update (ISO date), used for sitemap `lastModified`. */
-export const siteLastUpdated = "2026-12-07";
+export const siteLastUpdated = "2026-12-09";
 
 /* ------------------------------------------------------------------ *
  * Imagery — self-hosted in /public/media for fast, reliable LCP.
@@ -922,7 +1044,7 @@ export const dentistJsonLd = {
   name: `${site.name} - Roseville`,
   alternateName: site.name,
   disambiguatingDescription:
-    "Private dental practice located at 1271 Pleasant Grove Blvd in Roseville, California (Placer County), serving Roseville, Granite Bay, Rocklin, and Lincoln, not located in Waikiki, Hawaii.",
+    "Private dental practice located at 1271 Pleasant Grove Blvd in Roseville, California (Placer County), serving Roseville, Granite Bay, Rocklin, Lincoln, Folsom, Citrus Heights, Loomis, El Dorado Hills, and Auburn, not located in Waikiki, Hawaii.",
   description: site.description,
   url: `${site.baseUrl}/`,
   image: absoluteUrl(teamStory.groupImage),

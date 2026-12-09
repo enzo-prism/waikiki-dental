@@ -83,17 +83,25 @@ test("urgent visits lead with a phone call and show the Roseville day", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("new sedation, surrounding-city, and guide pages render cleanly without overflow", async ({ page }) => {
+test("new sedation, surrounding-city, guide, and interactive tool pages render cleanly without overflow", async ({ page }) => {
   await page.route(/https:\/\/(?:[^/]*\.)?(?:google-analytics\.com|googletagmanager\.com)\//, (route) => route.abort());
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     for (const path of [
       "/oral-sedation/",
       "/granite-bay-dentist/",
-      "/rocklin-dentist/",
-      "/lincoln-dentist/",
+      "/sun-city-roseville-dentist/",
+      "/folsom-sedation-dentist/",
+      "/auburn-sedation-dentist/",
       "/guides/",
       "/guides/iv-sedation-vs-oral-sedation-roseville/",
+      "/guides/throbbing-toothache-at-night-what-to-do/",
+      "/tools/",
+      "/tools/dental-anxiety-quiz/",
+      "/tools/california-sedation-permit-guide/",
+      "/tools/dental-emergency-checker/",
+      "/tools/treatment-comparison/",
+      "/tools/returning-patient-planner/",
     ]) {
       await page.goto(path);
       await expect(page.locator("main h1")).toHaveCount(1);
@@ -101,4 +109,29 @@ test("new sedation, surrounding-city, and guide pages render cleanly without ove
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     }
   }
+});
+
+test("MDAS anxiety quiz calculates score locally and renders sedation CTA without network calls", async ({ page }) => {
+  await page.route(/https:\/\/(?:[^/]*\.)?(?:google-analytics\.com|googletagmanager\.com)\//, (route) => route.abort());
+  await page.goto("/tools/dental-anxiety-quiz/");
+  for (let i = 0; i < 5; i += 1) {
+    await page.locator(`input[name='mdas-q-${i}'][value='4']`).check({ force: true });
+  }
+  await expect(page.getByText(/Score 20 \/ 25/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Arrange a sedation consultation" })).toBeVisible();
+});
+
+test("llms.txt and llms-full.txt serve valid plain/markdown corpora", async ({ request }) => {
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  const llmsBody = await llms.text();
+  expect(llmsBody).toContain("/llms-full.txt");
+  expect(llmsBody).toContain("/tools/dental-anxiety-quiz/");
+
+  const full = await request.get("/llms-full.txt");
+  expect(full.status()).toBe(200);
+  const fullBody = await full.text();
+  expect(fullBody).toContain("## Interactive Patient Planning Tools");
+  expect(fullBody).toContain("## Clinical Patient Guides");
+  expect(fullBody).toContain("Moderate Sedation Permit #44");
 });

@@ -1,5 +1,15 @@
 # Analytics and search operations
 
+## December 9, 2026 SEO & AEO v2 expansion
+
+- The November 24 Invisalign and crown search titles and descriptions remain untouched for the active December 1 listing test.
+- New routes preserve the privacy-reduced grouping boundary in `src/lib/analytics.ts` (verified by `src/lib/analytics.test.ts`):
+  - `/tools/` and `/tools/*` report as `/education` with zero query params and zero client quiz/tool inputs sent to GA4, Vercel Analytics, or any server.
+  - All 10 regional and demographic pages (`/granite-bay-dentist/`, `/rocklin-dentist/`, `/lincoln-dentist/`, `/sun-city-roseville-dentist/`, `/west-roseville-dentist/`, `/folsom-sedation-dentist/`, `/citrus-heights-dentist/`, `/loomis-dentist/`, `/el-dorado-hills-dentist/`, `/auburn-sedation-dentist/`) report as `/practice`.
+  - `/guides/` and all 20 `/guides/*` routes report as `/education`.
+- Sitemap expanded from 33 to **60 canonical URLs** with per-route `lastModified` dates (`siteLastUpdated = "2026-12-09"`).
+- Added `/llms-full.txt`, explicit AI search crawler allowlist in `/robots.txt`, and IndexNow key (`public/8f4a9c2e7b1d4e6f9a0c3b5d8e2f1a4c.txt`) + post-deploy ping script (`scripts/ping-indexnow.mjs`) for Bing / ChatGPT Search discovery. Resubmit `https://waikikidental.com/sitemap.xml` in Google Search Console (`sc-domain:waikikidental.com`) after production deployment.
+
 ## December 7, 2026 SEO expansion & privacy-grouping update
 
 - The November 24 Invisalign and crown search titles and descriptions remain held steady for the active December 1 listing test.

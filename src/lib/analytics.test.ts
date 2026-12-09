@@ -56,10 +56,33 @@ describe("sanitizeVercelAnalyticsEvent", () => {
       }),
       { type: "pageview", url: "/education" },
     );
-    for (const slug of ["/granite-bay-dentist/", "/rocklin-dentist/", "/lincoln-dentist/"]) {
+    for (const slug of [
+      "/granite-bay-dentist/",
+      "/rocklin-dentist/",
+      "/lincoln-dentist/",
+      "/sun-city-roseville-dentist/",
+      "/west-roseville-dentist/",
+      "/folsom-sedation-dentist/",
+      "/citrus-heights-dentist/",
+      "/loomis-dentist/",
+      "/el-dorado-hills-dentist/",
+      "/auburn-sedation-dentist/",
+    ]) {
       assert.deepEqual(
         sanitizeVercelAnalyticsEvent({ type: "pageview", url: slug }),
         { type: "pageview", url: "/practice" },
+        slug,
+      );
+    }
+    for (const slug of [
+      "/tools/",
+      "/tools/dental-anxiety-quiz/?score=20",
+      "/tools/california-sedation-permit-guide/",
+      "/tools/dental-emergency-checker/",
+    ]) {
+      assert.deepEqual(
+        sanitizeVercelAnalyticsEvent({ type: "pageview", url: slug }),
+        { type: "pageview", url: "/education" },
         slug,
       );
     }

@@ -1,3 +1,63 @@
+export type GuideTable = {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+};
+
+export type GuideEntityRef = {
+  "@type": "Thing";
+  name: string;
+  sameAs: string;
+};
+
+const GUIDE_ENTITIES = {
+  dentistry: {
+    "@type": "Thing" as const,
+    name: "Dentistry",
+    sameAs: "https://www.wikidata.org/wiki/Q12128",
+  },
+  sedation: {
+    "@type": "Thing" as const,
+    name: "Sedation",
+    sameAs: "https://www.wikidata.org/wiki/Q574801",
+  },
+  dentalAnxiety: {
+    "@type": "Thing" as const,
+    name: "Dental fear",
+    sameAs: "https://www.wikidata.org/wiki/Q143472",
+  },
+  dentalImplant: {
+    "@type": "Thing" as const,
+    name: "Dental implant",
+    sameAs: "https://www.wikidata.org/wiki/Q143680",
+  },
+  dentalCrown: {
+    "@type": "Thing" as const,
+    name: "Crown (dental restoration)",
+    sameAs: "https://www.wikidata.org/wiki/Q143720",
+  },
+  dentalRestoration: {
+    "@type": "Thing" as const,
+    name: "Dental restoration",
+    sameAs: "https://www.wikidata.org/wiki/Q907359",
+  },
+  clearAligner: {
+    "@type": "Thing" as const,
+    name: "Clear aligner",
+    sameAs: "https://www.wikidata.org/wiki/Q593903",
+  },
+  orthodontics: {
+    "@type": "Thing" as const,
+    name: "Orthodontics",
+    sameAs: "https://www.wikidata.org/wiki/Q118301",
+  },
+  dentalEmergency: {
+    "@type": "Thing" as const,
+    name: "Dental emergency",
+    sameAs: "https://www.wikidata.org/wiki/Q5259417",
+  },
+};
+
 export type PatientGuide = {
   slug: string;
   title: string;
@@ -8,12 +68,15 @@ export type PatientGuide = {
   publishedOn: string;
   updatedOn: string;
   summary: string;
+  quickAnswer: string;
   intro: string;
+  table: GuideTable;
   sections: { heading: string; body: string }[];
   questions: { question: string; answer: string }[];
   relatedLinks: { href: string; label: string }[];
   source: { href: string; label: string };
   professionalRecord?: { href: string; label: string; checked: string };
+  about: GuideEntityRef[];
   isSedationTopic?: boolean;
 };
 
@@ -32,11 +95,44 @@ export const patientGuides: PatientGuide[] = [
     category: "Sedation & Anxiety",
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
-    updatedOn: "2026-12-07",
+    updatedOn: "2026-12-09",
     summary:
       "Understand how monitored IV sedation compares with oral conscious sedation, who each option fits best, and what Dr. Narodovich reviews before recommending sedation.",
+    quickAnswer:
+      "Monitored IV sedation delivers calming medication intravenously so the clinician can adjust relaxation smoothly during longer or higher-anxiety visits, while oral conscious sedation uses prescribed medication taken by mouth beforehand. Both are conscious sedation paired with local numbing, both require an adult driver home, and Dr. Narodovich holds active California credentials for both.",
     intro:
       "Patients across Roseville, Granite Bay, Rocklin, and Lincoln often know they want extra comfort at the dentist, but are unsure whether monitored IV sedation or oral conscious sedation fits their needs. Both are forms of conscious sedation designed to calm dental anxiety while local anesthesia keeps the treatment area numb.",
+    table: {
+      caption: "Monitored IV sedation vs. adult oral conscious sedation",
+      headers: ["Factor", "Monitored IV Sedation", "Adult Oral Conscious Sedation"],
+      rows: [
+        [
+          "How it is given",
+          "Delivered intravenously with continuous vital-sign monitoring",
+          "Prescribed medication taken by mouth before the visit",
+        ],
+        [
+          "Adjustability",
+          "Can be adjusted smoothly in real time during treatment",
+          "Fixed dose taken ahead of appointment time",
+        ],
+        [
+          "Common fit",
+          "Severe dental anxiety, strong gag reflex, longer restorative visits",
+          "Mild-to-moderate dental fear or hesitation about an IV line",
+        ],
+        [
+          "California credential",
+          "Moderate Sedation Permit #44 (active, checked Nov 6, 2026)",
+          "Adult Oral Conscious Sedation Certificate #1628 (active)",
+        ],
+        [
+          "Ride home required",
+          "Yes — responsible adult escort required (no rideshare)",
+          "Yes — responsible adult escort required (no rideshare)",
+        ],
+      ],
+    },
     sections: [
       {
         heading: "How monitored IV sedation works",
@@ -75,8 +171,8 @@ export const patientGuides: PatientGuide[] = [
     relatedLinks: [
       { href: "/iv-sedation/", label: "IV sedation dentistry in Roseville" },
       { href: "/oral-sedation/", label: "Oral conscious sedation in Roseville" },
-      { href: "/michael-narodovich-dmd/", label: "Verify Dr. Narodovich’s California permits" },
-      { href: "/new-patients/", label: "Insurance, CareCredit, and new-patient details" },
+      { href: "/tools/dental-anxiety-quiz/", label: "Take the private dental anxiety quiz" },
+      { href: "/tools/california-sedation-permit-guide/", label: "Verify California sedation permits" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
@@ -87,6 +183,7 @@ export const patientGuides: PatientGuide[] = [
       label: "Dr. Narodovich’s Moderate Sedation Permit #44",
       checked: "November 6, 2026",
     },
+    about: [GUIDE_ENTITIES.sedation, GUIDE_ENTITIES.dentalAnxiety],
     isSedationTopic: true,
   },
   {
@@ -98,11 +195,39 @@ export const patientGuides: PatientGuide[] = [
     category: "Sedation & Anxiety",
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
-    updatedOn: "2026-12-07",
+    updatedOn: "2026-12-09",
     summary:
       "Walk through every step of monitored IV sedation dentistry in Roseville so there are no surprises from your initial call through getting a ride home.",
+    quickAnswer:
+      "An IV sedation visit at Waikiki Dental starts with a consultation-only appointment arranged by phone or text at (916) 772-6248. After Dr. Narodovich reviews your medical history, imaging, and written estimate, treatment day includes continuous vital-sign monitoring, local numbing, and a ride home with your responsible adult escort.",
     intro:
       "For many anxious adults, fear of the unknown is the hardest part of calling a dentist. Knowing exactly what happens before, during, and after a monitored IV sedation appointment in Roseville makes taking the first step much easier.",
+    table: {
+      caption: "Step-by-step IV sedation appointment overview",
+      headers: ["Stage", "Where It Happens", "What You Can Expect"],
+      rows: [
+        [
+          "1. Phone or text scheduling",
+          "Roseville front desk (916) 772-6248",
+          "Arrange a calm sedation consultation and receive paperless forms ahead of arrival.",
+        ],
+        [
+          "2. Consultation & written plan",
+          "1271 Pleasant Grove Blvd. Suite #100",
+          "Medical review, targeted digital imaging, eligibility confirmation, and itemized written estimate.",
+        ],
+        [
+          "3. Preparation & escort",
+          "At home before appointment day",
+          "Follow written eating/drinking rules and confirm the responsible adult driving you home.",
+        ],
+        [
+          "4. Monitored treatment & rest",
+          "Waikiki Dental Roseville",
+          "Continuous monitoring, local numbing, unhurried recovery, and written aftercare guidance.",
+        ],
+      ],
+    },
     sections: [
       {
         heading: "Step 1: Call or text our Roseville front desk",
@@ -140,8 +265,8 @@ export const patientGuides: PatientGuide[] = [
     ],
     relatedLinks: [
       { href: "/iv-sedation/", label: "Explore IV sedation dentistry in Roseville" },
-      { href: "/oral-sedation/", label: "Learn about oral conscious sedation" },
-      { href: "/waikiki-dental-roseville/", label: "Tour our Pleasant Grove Blvd office" },
+      { href: "/guides/iv-sedation-dental-recovery-timeline/", label: "Hour-by-hour IV sedation recovery timeline" },
+      { href: "/tools/california-sedation-permit-guide/", label: "Pre-sedation checklist & permit lookup" },
       { href: "/patient-testimonials/", label: "Read verified Roseville patient reviews" },
     ],
     source: {
@@ -153,6 +278,7 @@ export const patientGuides: PatientGuide[] = [
       label: "Dr. Narodovich’s Moderate Sedation Permit #44",
       checked: "November 6, 2026",
     },
+    about: [GUIDE_ENTITIES.sedation, GUIDE_ENTITIES.dentalAnxiety],
     isSedationTopic: true,
   },
   {
@@ -164,11 +290,39 @@ export const patientGuides: PatientGuide[] = [
     category: "Dental Anxiety",
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
-    updatedOn: "2026-12-07",
+    updatedOn: "2026-12-09",
     summary:
       "A practical, zero-judgment walkthrough for Roseville, Granite Bay, Rocklin, and Lincoln adults ready to come back to dental care at their own pace.",
+    quickAnswer:
+      "Coming back to the dentist after 5, 10, or 20 years starts with a calm conversation, low-dose digital imaging only when helpful, and a written priority roadmap—never a lecture. At Waikiki Dental in Roseville, urgent concerns are stabilized first and restorative work can be phased gently with oral or monitored IV sedation.",
     intro:
       "Thousands of adults delay dental appointments for five, ten, or even fifteen years because of a difficult childhood visit, fear of lectures, or worry about what a dentist might find. At Waikiki Dental in Roseville, Dr. Michael Narodovich built the practice specifically so returning patients feel respected, heard, and never judged.",
+    table: {
+      caption: "How returning-patient care is phased at Waikiki Dental",
+      headers: ["Stage", "Goal", "How We Keep It Comfortable"],
+      rows: [
+        [
+          "Paperless intake",
+          "Skip waiting-room clipboards",
+          "Secure registration forms sent by email or text to finish privately at home.",
+        ],
+        [
+          "First conversation & exam",
+          "Understand what is healthy and what needs attention",
+          "Dr. Narodovich listens first and reviews digital X-rays in plain language.",
+        ],
+        [
+          "Priority written plan",
+          "Avoid feeling overwhelmed",
+          "Care organized into urgent, stabilizing, and long-term phases with CareCredit options.",
+        ],
+        [
+          "Comfort choices",
+          "Match your anxiety level",
+          "Gentle pacing, oral conscious sedation (#1628), or monitored IV sedation (#44).",
+        ],
+      ],
+    },
     sections: [
       {
         heading: "You will never get a lecture at Waikiki Dental",
@@ -205,15 +359,16 @@ export const patientGuides: PatientGuide[] = [
       },
     ],
     relatedLinks: [
+      { href: "/tools/returning-patient-planner/", label: "Build your returning-patient visit roadmap" },
+      { href: "/tools/dental-anxiety-quiz/", label: "Take the private dental anxiety self-check" },
       { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
-      { href: "/oral-sedation/", label: "Oral conscious sedation options" },
-      { href: "/cleanings-exams/", label: "Unhurried exams and cleanings" },
       { href: "/new-patients/", label: "New-patient forms, insurance, and CareCredit" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/dental-care-concerns/questions-about-going-to-the-dentist",
       label: "American Dental Association: questions about going to the dentist",
     },
+    about: [GUIDE_ENTITIES.dentalAnxiety, GUIDE_ENTITIES.sedation],
     isSedationTopic: true,
   },
   {
@@ -225,11 +380,39 @@ export const patientGuides: PatientGuide[] = [
     category: "Restorative Care",
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
-    updatedOn: "2026-12-07",
+    updatedOn: "2026-12-09",
     summary:
       "Compare two-visit lab-crafted crowns with single-visit milled crowns so you know exactly how Waikiki Dental restores cracked or weakened teeth in Roseville.",
+    quickAnswer:
+      "No: Waikiki Dental does not offer same-day CEREC crowns. We provide traditional two-visit lab-made dental crowns crafted by skilled dental laboratory technicians for tailored shade, bite contacts, and marginal fit, protected by a temporary crown between your two Roseville appointments.",
     intro:
       "Patients comparing dental crowns in Roseville often ask whether Waikiki Dental offers same-day CEREC crowns. The clear answer is no: our practice provides traditional lab-made crowns over two visits, protected by a temporary crown in between.",
+    table: {
+      caption: "Traditional two-visit lab-made crowns vs. single-visit milled crowns",
+      headers: ["Attribute", "Two-Visit Lab-Made Crown (Offered)", "Same-Day Milled Crown (Not Offered)"],
+      rows: [
+        [
+          "Offered at Waikiki Dental",
+          "Yes — standard crown workflow",
+          "No — not offered at Waikiki Dental",
+        ],
+        [
+          "How the crown is crafted",
+          "Fabricated by a dental laboratory from detailed tooth records",
+          "Milled in-office from a single ceramic block during one visit",
+        ],
+        [
+          "Appointment structure",
+          "Visit 1: prepare & temporary crown; Visit 2: try-in & cement",
+          "One extended appointment",
+        ],
+        [
+          "Customization focus",
+          "Detailed shade characterization, contour, and bite refinement",
+          "Limited to chairside block materials and milling speed",
+        ],
+      ],
+    },
     sections: [
       {
         heading: "How traditional two-visit lab crowns work",
@@ -267,14 +450,15 @@ export const patientGuides: PatientGuide[] = [
     ],
     relatedLinks: [
       { href: "/dental-crowns/", label: "Dental crowns in Roseville" },
-      { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
-      { href: "/composite-fillings/", label: "Tooth-colored composite fillings" },
-      { href: "/veneers/", label: "Porcelain veneers vs. crowns" },
+      { href: "/guides/temporary-crown-fell-off-what-to-do/", label: "Temporary crown fell off guide" },
+      { href: "/guides/tooth-pain-after-dental-crown/", label: "Tooth sensitivity after a crown" },
+      { href: "/tools/treatment-comparison/", label: "Compare crowns, fillings, and implants" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
       label: "American Dental Association: crowns",
     },
+    about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalRestoration],
   },
   {
     slug: "dental-implants-with-iv-sedation",
@@ -285,11 +469,39 @@ export const patientGuides: PatientGuide[] = [
     category: "Implants & Sedation",
     readingTime: "5 min read",
     publishedOn: "2026-12-07",
-    updatedOn: "2026-12-07",
+    updatedOn: "2026-12-09",
     summary:
       "See how dental implant treatment unfolds step by step in Roseville, how provider roles are clarified upfront, and how monitored IV sedation helps anxious patients.",
+    quickAnswer:
+      "Every dental implant plan at Waikiki Dental starts with a Roseville exam and digital imaging to map out stages, provider roles, and a written estimate. Anxious patients can discuss monitored IV sedation (CA Permit #44) at consultation, and any surgical specialist coordination is clarified upfront before you commit.",
     intro:
       "Missing one or more teeth affects chewing comfort, speech, and confidence—yet fear of surgery stops many adults from asking about dental implants. At Waikiki Dental in Roseville, we pair transparent, stage-by-stage implant planning with monitored IV sedation options so you know every detail before you decide.",
+    table: {
+      caption: "Dental implant stages and comfort planning in Roseville",
+      headers: ["Stage", "Clinical Focus", "Clarity Confirmed Upfront"],
+      rows: [
+        [
+          "1. Consultation & imaging",
+          "Evaluate space, gum health, bite, and jawbone support",
+          "Compare implants vs. bridges honestly and review a written stage-by-stage estimate.",
+        ],
+        [
+          "2. Placement & healing",
+          "Titanium implant post stabilizes within surrounding bone",
+          "Exact clinician and location confirmed ahead of scheduling, including any specialist referral.",
+        ],
+        [
+          "3. Abutment & lab crown",
+          "Connector abutment and custom-shaded crown fitted to your bite",
+          "Restorative visits and sedation comfort options confirmed around your medical history.",
+        ],
+        [
+          "4. Ongoing care",
+          "Daily home hygiene and routine Roseville maintenance",
+          "Long-term tooth replacement backed by regular exams and professional cleanings.",
+        ],
+      ],
+    },
     sections: [
       {
         heading: "Starting with a Roseville implant consultation",
@@ -327,14 +539,15 @@ export const patientGuides: PatientGuide[] = [
     ],
     relatedLinks: [
       { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
+      { href: "/guides/dental-implant-timeline-month-by-month/", label: "Dental implant timeline step-by-step" },
+      { href: "/guides/dental-implant-vs-bridge-vs-denture/", label: "Implant vs. bridge vs. partial denture" },
       { href: "/iv-sedation/", label: "Monitored IV sedation dentistry" },
-      { href: "/dental-crowns/", label: "Custom lab-made dental crowns" },
-      { href: "/michael-narodovich-dmd/", label: "Meet Dr. Michael Narodovich, DMD" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/implants",
       label: "American Dental Association: dental implants",
     },
+    about: [GUIDE_ENTITIES.dentalImplant, GUIDE_ENTITIES.sedation],
     isSedationTopic: true,
   },
   {
@@ -346,11 +559,34 @@ export const patientGuides: PatientGuide[] = [
     category: "Estimates & Financing",
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
-    updatedOn: "2026-12-07",
+    updatedOn: "2026-12-09",
     summary:
       "A transparent breakdown of the components inside a written dental implant or IV sedation estimate at Waikiki Dental—plus insurance, CareCredit, and Medi-Cal policies.",
+    quickAnswer:
+      "Waikiki Dental provides personalized written estimates after an exam rather than generic online prices. Sedation estimates separate sedation fees from dental treatment fees, implant estimates itemize the post, abutment, custom crown, and imaging, and we check dental insurance plans plus accept CareCredit financing (Medi-Cal is not accepted).",
     intro:
       "Patients researching IV sedation or dental implants in Roseville naturally want to understand costs before stepping into an office. Because every mouth, health history, and treatment plan differs, Waikiki Dental does not quote generic online prices—instead, we walk through every cost factor openly and put your personalized estimate in writing before treatment begins.",
+    table: {
+      caption: "Line items commonly itemized in written implant and sedation estimates",
+      headers: ["Estimate Category", "Components Broken Out in Writing", "Payment & Coverage Check"],
+      rows: [
+        [
+          "IV or Oral Sedation",
+          "Consultation fee (if any), sedation administration/monitoring fee, separate from dental work",
+          "Front desk verifies plan benefits before treatment; CareCredit available.",
+        ],
+        [
+          "Dental Implant",
+          "Diagnostic imaging, titanium implant post, abutment, custom lab-made crown, any grafting or temporary tooth",
+          "Itemized by stage so you can pace visits and compare against bridges.",
+        ],
+        [
+          "Payment Methods",
+          "Cash, checks, debit, major credit cards, and CareCredit monthly financing",
+          "Medi-Cal is not accepted; call (916) 772-6248 to check other dental plans.",
+        ],
+      ],
+    },
     sections: [
       {
         heading: "What shapes an IV sedation dentistry estimate",
@@ -390,12 +626,1247 @@ export const patientGuides: PatientGuide[] = [
       { href: "/iv-sedation/", label: "IV sedation dentistry in Roseville" },
       { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
       { href: "/new-patients/", label: "New-patient payment and insurance details" },
-      { href: "/contact-waikiki-dental/", label: "Contact our Roseville front desk" },
+      { href: "/tools/treatment-comparison/", label: "Compare dental treatment options" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/dental-care-concerns/questions-about-going-to-the-dentist",
       label: "American Dental Association: questions about going to the dentist",
     },
+    about: [GUIDE_ENTITIES.dentalImplant, GUIDE_ENTITIES.sedation],
+  },
+  /* ------------------------------------------------------------------ *
+   * 14 High-AEO Clinical Guides (Added December 9, 2026)
+   * ------------------------------------------------------------------ */
+  {
+    slug: "iv-sedation-vs-general-anesthesia-dentist",
+    title: "IV Sedation vs. General Anesthesia at the Dentist: Key Differences",
+    seoTitle: "IV Sedation vs General Anesthesia Dentist",
+    seoDescription:
+      "Compare moderate IV conscious sedation with general anesthesia for dental care: breathing, awareness, safety monitoring, and California permits.",
+    category: "Sedation & Anxiety",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Clarify the clinical difference between moderate IV conscious sedation and hospital-level general anesthesia so you know what to expect at a dental office.",
+    quickAnswer:
+      "Moderate IV sedation keeps you breathing independently and able to respond to gentle prompts while feeling deeply calm and remembering very little afterward. General anesthesia renders you completely unconscious and typically requires airway support in a hospital or surgical facility. Waikiki Dental offers monitored moderate IV sedation under California Permit #44.",
+    intro:
+      "Many anxious patients search for \"sleep dentistry\" when they actually want to understand the difference between monitored moderate IV sedation and full general anesthesia. Knowing how each works clinically makes your consultation conversation much clearer.",
+    table: {
+      caption: "Moderate IV conscious sedation vs. general anesthesia",
+      headers: ["Clinical Dimension", "Monitored Moderate IV Sedation", "General Anesthesia"],
+      rows: [
+        [
+          "Consciousness level",
+          "Deeply relaxed conscious state; responsive to purposeful cues",
+          "Complete unconsciousness",
+        ],
+        [
+          "Breathing",
+          "Patient breathes independently without airway intubation",
+          "Often requires active airway support",
+        ],
+        [
+          "Memory of visit",
+          "Many patients remember very little afterward",
+          "No awareness or memory during anesthesia",
+        ],
+        [
+          "Typical setting",
+          "Permitted dental office (CA Moderate Sedation Permit)",
+          "Hospital, surgery center, or dedicated general-anesthesia setup",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "What moderate IV sedation actually feels like",
+        body: "Clinically, moderate IV sedation is conscious sedation rather than full unconsciousness. You breathe on your own while vital signs are monitored continuously and local anesthesia numbs the teeth being treated. Most anxious adults describe feeling calm, heavy, and unbothered by time passing, with minimal memory of the appointment afterward.",
+      },
+      {
+        heading: "When general anesthesia is typically reserved",
+        body: "General anesthesia places a patient into full unconsciousness and carries different airway and medical requirements. It is most often reserved for major maxillofacial surgery, hospital-based cases, or complex medical circumstances managed by an anesthesiology team rather than routine office restorative dentistry.",
+      },
+      {
+        heading: "How California regulates office sedation permits",
+        body: "In California, a dentist must hold separate active Dental Board of California authorization beyond a DDS/DMD license to administer moderate sedation or oral conscious sedation. Dr. Michael Narodovich holds verified active California license #57101, Moderate Sedation Permit #44, and Adult Oral Conscious Sedation Certificate #1628.",
+      },
+      {
+        heading: "Confirming the safest plan at your Roseville consultation",
+        body: "Before scheduling any sedation procedure, Dr. Narodovich reviews your health history, current medications, sleep apnea or breathing history, and dental treatment goals. Call or text (916) 772-6248 to arrange a calm consultation in Roseville and confirm exactly who will administer and monitor your care.",
+      },
+    ],
+    questions: [
+      {
+        question: "Does Waikiki Dental offer general anesthesia?",
+        answer:
+          "Waikiki Dental provides monitored moderate IV sedation (California Moderate Sedation Permit #44) and adult oral conscious sedation (Certificate #1628), not hospital general anesthesia.",
+      },
+      {
+        question: "Do I breathe on my own during moderate IV sedation?",
+        answer:
+          "Yes. During moderate conscious sedation, patients maintain their own breathing while vital signs are continuously monitored.",
+      },
+      {
+        question: "How do I check if moderate IV sedation is safe for my health history?",
+        answer:
+          "Call or text (916) 772-6248 to book a Roseville consultation. Dr. Narodovich reviews your medical history, prescriptions, and planned dental work before recommending any sedation option.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
+      { href: "/guides/iv-sedation-vs-oral-sedation-roseville/", label: "IV sedation vs. oral conscious sedation" },
+      { href: "/tools/california-sedation-permit-guide/", label: "Verify California sedation permits" },
+      { href: "/michael-narodovich-dmd/", label: "View Dr. Narodovich's active DCA licenses" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
+      label: "American Dental Association: anesthesia and sedation",
+    },
+    professionalRecord: {
+      href: "https://search.dca.ca.gov/profile/440/4417/44/MS",
+      label: "Dr. Narodovich’s Moderate Sedation Permit #44",
+      checked: "November 6, 2026",
+    },
+    about: [GUIDE_ENTITIES.sedation, GUIDE_ENTITIES.dentalAnxiety],
+    isSedationTopic: true,
+  },
+  {
+    slug: "iv-sedation-dental-recovery-timeline",
+    title: "IV Sedation Dental Recovery Timeline: Hour-by-Hour Aftercare",
+    seoTitle: "IV Sedation Recovery Timeline & Aftercare",
+    seoDescription:
+      "Know what to expect hour by hour after monitored IV dental sedation: escort pickup, drowsiness, soft foods, driving restrictions, and returning to work.",
+    category: "Sedation & Anxiety",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Plan your ride home, rest window, meals, and next-day schedule with a clear hour-by-hour recovery timeline after monitored IV sedation dentistry.",
+    quickAnswer:
+      "After monitored IV sedation, expect drowsiness and slowed reaction times for the rest of the day. A responsible adult must drive you home and stay with you while sedation and local numbing wear off. Plan to rest, hydrate, eat soft foods once numbness fades, and avoid driving, alcohol, or major decisions for 24 hours.",
+    intro:
+      "Planning work, childcare, and transportation is one of the easiest ways to feel calm before an IV sedation visit. While every patient clears medication at a slightly different pace, most recoveries follow a predictable rest-first rhythm.",
+    table: {
+      caption: "Typical recovery milestones after monitored IV dental sedation",
+      headers: ["Timeframe", "What You May Feel", "Practical Safety Guidance"],
+      rows: [
+        [
+          "First 30–60 minutes",
+          "Groggy, calm, mouth still numb from local anesthetic",
+          "Rest in the office until cleared for discharge to your responsible adult escort.",
+        ],
+        [
+          "Hours 1–6 at home",
+          "Sleepy; lingering numbness slowly fading",
+          "Sip cool water, rest with head elevated, avoid chewing until numbness wears off completely.",
+        ],
+        [
+          "Remainder of Day 1",
+          "Alertness returning gradually; mild fatigue",
+          "Soft cool or lukewarm foods, no driving, no alcohol, no signing legal or financial documents.",
+        ],
+        [
+          "After 24 hours",
+          "Most patients feel back to baseline alertness",
+          "Follow any procedure-specific aftercare instructions from Dr. Narodovich before resuming normal routine.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Immediate discharge and your escort home",
+        body: "After treatment finishes, you rest quietly while our team checks your alertness and reviews written aftercare instructions with both you and your accompanying adult. Because judgment and coordination remain slowed, you cannot drive yourself or ride alone in a taxi or rideshare.",
+      },
+      {
+        heading: "Protecting numb lips and cheeks during the first hours",
+        body: "Local anesthesia keeps treated teeth numb during your visit and continues working for a few hours afterward. Stick to small sips of water at first and avoid hot drinks or chewing until full feeling returns to your tongue, lips, and cheeks so you do not accidentally bite yourself.",
+      },
+      {
+        heading: "Rest, hydration, and gentle meals",
+        body: "Plan a quiet afternoon on the couch or in bed with your escort nearby. Once numbness fades, choose soft, gentle options such as yogurt, smoothies eaten with a spoon, scrambled eggs, or lukewarm broth, following any procedure-specific rules if you had an extraction or implant stage.",
+      },
+      {
+        heading: "When to call our Roseville office during recovery",
+        body: "Mild drowsiness and grogginess are expected on appointment day, but severe worsening pain, unexpected bleeding, fever, or allergic symptoms are never something to ignore. Keep our direct Roseville office number (916) 772-6248 nearby, and seek immediate emergency medical care if breathing or swallowing trouble ever occurs.",
+      },
+    ],
+    questions: [
+      {
+        question: "Can I go back to work the afternoon of my IV sedation visit?",
+        answer:
+          "No. Plan to take the full day off to rest at home, and avoid driving, operating machinery, or making important work decisions for 24 hours.",
+      },
+      {
+        question: "How long should my escort stay with me after IV sedation?",
+        answer:
+          "Arrange for a responsible adult to drive you home and remain with you while the medication wears off on appointment day, following the written discharge instructions given at our office.",
+      },
+      {
+        question: "Will I remember the drive home?",
+        answer:
+          "Some patients feel hazy about parts of the afternoon even after they seem awake, which is why written instructions and an attentive escort are essential.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/guides/what-to-eat-before-and-after-iv-sedation/", label: "What to eat before and after IV sedation" },
+      { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "What to expect at an IV sedation visit" },
+      { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
+      { href: "/tools/california-sedation-permit-guide/", label: "Pre-sedation preparation checklist" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
+      label: "American Dental Association: anesthesia and sedation",
+    },
+    about: [GUIDE_ENTITIES.sedation],
+    isSedationTopic: true,
+  },
+  {
+    slug: "can-you-feel-pain-during-iv-sedation",
+    title: "Can You Feel Pain or Wake Up During IV Dental Sedation?",
+    seoTitle: "Do You Feel Pain During IV Sedation?",
+    seoDescription:
+      "Learn how local anesthesia pairs with monitored IV conscious sedation to keep dental care comfortable, calm, and continuously adjusted around you.",
+    category: "Sedation & Anxiety",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Understand why local numbing works alongside IV sedation, what awareness actually feels like, and how continuous monitoring protects your comfort.",
+    quickAnswer:
+      "Monitored IV sedation relieves anxiety and relaxes you deeply, while local dental anesthesia blocks pain signals in the teeth being treated. Because IV sedation is conscious sedation rather than general anesthesia, you do not \"wake up\" mid-procedure in distress—you stay relaxed and continuously monitored, and comfort can be adjusted immediately.",
+    intro:
+      "The two biggest fears anxious patients share before a sedation consultation are \"What if I feel everything?\" and \"What if I wake up halfway through?\" Understanding how sedation and local anesthesia work together clears up both worries.",
+    table: {
+      caption: "How comfort is layered during an IV sedation dental visit",
+      headers: ["Comfort Layer", "What It Does", "Why Both Matter"],
+      rows: [
+        [
+          "Monitored IV sedation",
+          "Calms anxiety, slows stress response, and dulls awareness of sights and sounds",
+          "Helps fearful patients sit calmly and often leaves minimal memory afterward.",
+        ],
+        [
+          "Local anesthesia",
+          "Numbs nerves directly around the teeth being treated",
+          "Blocks pain signals completely once you are already relaxed.",
+        ],
+        [
+          "Continuous monitoring",
+          "Tracks vital signs and comfort cues throughout the visit",
+          "Allows smooth real-time adjustment if extra comfort is needed.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why local numbing is always paired with IV sedation",
+        body: "Sedation medication calms your nervous system and anxiety, while local anesthesia blocks pain receptors around the specific teeth being treated. Using both together means you receive numbing once you are already relaxed, keeping the appointment comfortable without needing hospital-level general anesthesia.",
+      },
+      {
+        heading: "Why you do not suddenly \"wake up\" in panic",
+        body: "Because monitored IV sedation is moderate conscious sedation rather than deep unconsciousness, you remain gently responsive to calm verbal cues throughout your visit. If you ever feel pressure or need a moment, the clinician sees your cues right away and adjusts both numbing and sedation smoothly.",
+      },
+      {
+        heading: "What if local numbing has worn off quickly for you in the past?",
+        body: "Tell Dr. Narodovich during your consultation if you have ever struggled to get fully numb in the past, had a hot toothache, or felt rushed before numbing took full effect. Allowing unhurried time for local anesthesia to settle—paired with calm sedation—makes a dramatic difference.",
+      },
+      {
+        heading: "Starting with a zero-pressure conversation in Roseville",
+        body: "You never have to guess how a visit will feel. Call or text our Roseville front desk at (916) 772-6248 to schedule a consultation where Dr. Narodovich explains every comfort step and confirms who will administer and monitor sedation for your appointment.",
+      },
+    ],
+    questions: [
+      {
+        question: "Will I feel the numbing shot if I choose IV sedation?",
+        answer:
+          "Local anesthesia is placed after you are already deeply relaxed under IV sedation, and many patients remember very little of the appointment afterward.",
+      },
+      {
+        question: "Can the clinician adjust my sedation if the appointment takes longer?",
+        answer:
+          "Yes. A core benefit of monitored IV sedation compared with pill-based oral sedation is that the clinician can adjust relaxation smoothly throughout your appointment while monitoring vital signs.",
+      },
+      {
+        question: "What if I am anxious about needles or an IV line?",
+        answer:
+          "Tell our team openly at your consultation. We can talk through gentle IV placement steps as well as adult oral conscious sedation (California Certificate #1628) so you choose what feels safest.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
+      { href: "/oral-sedation/", label: "Adult oral conscious sedation" },
+      { href: "/tools/dental-anxiety-quiz/", label: "Private dental anxiety self-assessment" },
+      { href: "/guides/iv-sedation-vs-general-anesthesia-dentist/", label: "IV sedation vs. general anesthesia" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
+      label: "American Dental Association: anesthesia and sedation",
+    },
+    about: [GUIDE_ENTITIES.sedation, GUIDE_ENTITIES.dentalAnxiety],
+    isSedationTopic: true,
+  },
+  {
+    slug: "what-to-eat-before-and-after-iv-sedation",
+    title: "What to Eat & Drink Before and After IV Dental Sedation",
+    seoTitle: "Eating Before & After IV Dental Sedation",
+    seoDescription:
+      "Practical meal, fasting, and hydration guidelines before and after IV dental sedation so your Roseville appointment stays safe and comfortable.",
+    category: "Sedation & Anxiety",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Follow safe pre-visit fasting instructions and plan gentle, soft post-sedation foods for a smooth dental sedation day in Roseville.",
+    quickAnswer:
+      "Before IV dental sedation, always follow the exact written fasting window your dentist gives you—typically avoiding solid food and limiting liquids ahead of your visit to protect your airway. Afterward, start with cool water, wait until local numbness wears off before chewing, and choose soft, lukewarm foods for the rest of the day.",
+    intro:
+      "Simple preparation at home helps your sedation visit run safely and smoothly. Always follow the personalized written instructions given at your Waikiki Dental consultation, especially if you take morning prescriptions or manage diabetes.",
+    table: {
+      caption: "General food & drink planning around an IV sedation dental visit",
+      headers: ["Window", "Recommended Approach", "What to Avoid"],
+      rows: [
+        [
+          "Night before appointment",
+          "Balanced dinner and normal hydration; confirm your morning fasting cutoff",
+          "Alcohol or unapproved sedatives",
+        ],
+        [
+          "Morning of sedation",
+          "Follow your exact written fasting and medication-sip instructions",
+          "Heavy meals, dairy, juices with pulp, or caffeine outside written rules",
+        ],
+        [
+          "First 2–4 hours after visit",
+          "Small sips of cool water while numbness fades",
+          "Hot coffee/soup (burn risk while numb) and chewy foods",
+        ],
+        [
+          "Evening after sedation",
+          "Soft foods: yogurt, mashed potatoes, scrambled eggs, oatmeal, smoothies by spoon",
+          "Crunchy, spicy, very hot, or sticky foods—and skip straws after extractions",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why fasting rules before IV sedation matter",
+        body: "Having an empty stomach during monitored IV sedation is a core medical safety safeguard that lowers the risk of nausea or aspiration while reflexes are relaxed. During your Roseville consultation, our team hands you exact written cutoff times tailored to your appointment hour and medical history.",
+      },
+      {
+        heading: "Handling daily prescription medications on appointment morning",
+        body: "Never stop heart, blood-pressure, thyroid, or other essential prescriptions on your own. Bring a complete list of every prescription and supplement to your consultation so Dr. Narodovich can specify which medications should be taken with a small sip of water and whether any require physician coordination.",
+      },
+      {
+        heading: "Stocking your kitchen for an easy recovery afternoon",
+        body: "Set out soft, gentle foods the evening before your appointment so neither you nor your escort has to cook afterward. Smoothies eaten with a spoon, applesauce, Greek yogurt, soft scrambled eggs, lukewarm blended soups, and mashed avocado are comfortable once local anesthesia wears off.",
+      },
+      {
+        heading: "Why straws, alcohol, and hot drinks wait",
+        body: "Hot beverages can burn numb lips or cheeks before you feel the heat, alcohol interacts unpredictably with residual sedation medications, and suction from drinking straws can disturb healing if your visit includes an extraction or surgical site. Wait until numbness resolves and follow your written discharge sheet.",
+      },
+    ],
+    questions: [
+      {
+        question: "Can I drink coffee the morning of IV dental sedation?",
+        answer:
+          "Follow the exact written preparation instructions provided at your consultation. Solid foods, creamer, and unapproved liquids are typically paused ahead of monitored IV sedation.",
+      },
+      {
+        question: "What if I have diabetes and need to fast before sedation?",
+        answer:
+          "Share your diabetes management routine during your consultation so we can schedule an appropriate morning time and coordinate safe blood-sugar and medication guidance.",
+      },
+      {
+        question: "When can I eat solid food again after IV sedation?",
+        answer:
+          "Wait until local numbing wears off completely so you do not bite your lip or cheek, start with soft lukewarm foods that evening, and follow any tooth-specific chewing guidance from Dr. Narodovich.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/guides/iv-sedation-dental-recovery-timeline/", label: "Hour-by-hour IV sedation recovery timeline" },
+      { href: "/tools/california-sedation-permit-guide/", label: "Pre-sedation preparation checklist" },
+      { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
+      { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "What to expect at an IV sedation visit" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",
+      label: "American Dental Association: anesthesia and sedation",
+    },
+    about: [GUIDE_ENTITIES.sedation],
+    isSedationTopic: true,
+  },
+  {
+    slug: "dental-sedation-for-strong-gag-reflex",
+    title: "Severe Gag Reflex at the Dentist: Practical Ways to Stay Calm",
+    seoTitle: "Strong Gag Reflex at the Dentist Help",
+    seoDescription:
+      "Struggle with a strong gag reflex during dental X-rays, cleanings, or crowns? Learn chairside comfort techniques and Roseville sedation options.",
+    category: "Sedation & Anxiety",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "See how unhurried pacing, digital imaging, and verified oral or IV sedation help Roseville patients with strong gag reflexes complete care comfortably.",
+    quickAnswer:
+      "A sensitive gag reflex is a normal protective nerve response—not something to feel embarrassed about. Chairside techniques like nasal breathing, upright positioning, compact digital X-ray sensors, and agreed pause signals help many patients, while oral conscious sedation or monitored IV sedation can calm severe gagging during restorative care.",
+    intro:
+      "Many adults avoid cleanings, X-rays, or crown impressions not out of fear of pain, but because a strong gag reflex makes them feel panicked or embarrassed in the chair. Our Roseville team works with sensitive gaggers regularly and adapts appointments around your comfort.",
+    table: {
+      caption: "Comfort strategies for a sensitive dental gag reflex",
+      headers: ["Level of Gag Reflex", "Chairside & Clinical Adjustments", "When Sedation Is Discussed"],
+      rows: [
+        [
+          "Mild (X-rays or back molars)",
+          "Upright chair angle, calm nasal breathing, low-profile digital sensors, short breaks",
+          "Often managed comfortably with unhurried pacing alone",
+        ],
+        [
+          "Moderate (cleanings or fillings)",
+          "Hand-raise stop signal, gentle suction placement, phased shorter appointments",
+          "Adult oral conscious sedation (#1628) can reduce tension for eligible patients",
+        ],
+        [
+          "Severe (avoiding care for years)",
+          "Consultation-first visit without triggering impressions on day one",
+          "Monitored IV sedation (#44) helps calm both anxiety and gag triggers during restorative visits",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why gag reflexes often flare worse when you feel anxious",
+        body: "Your gag reflex has both physical triggers (touch near the back of the tongue or palate) and nervous-system triggers. When you brace for discomfort or feel rushed, tension amplifies the reflex. Slowing down, explaining every step ahead of time, and letting you control breaks immediately lowers that tension.",
+      },
+      {
+        heading: "Chairside adjustments that help right away",
+        body: "Simple adjustments—keeping the chair slightly more upright, focusing on steady nose breathing, using compact digital X-ray sensors only when clinically helpful, and working in short intervals—help many Roseville patients get through routine exams and cleanings far more easily than they expected.",
+      },
+      {
+        heading: "When oral or monitored IV sedation makes restorative care possible",
+        body: "If a severe gag reflex makes crowns, fillings, or dental implants feel impossible even with gentle chairside pacing, Dr. Narodovich can evaluate adult oral conscious sedation (California Certificate #1628) or monitored IV sedation (Moderate Sedation Permit #44) after reviewing your medical history.",
+      },
+      {
+        heading: "Tell our Roseville team before you arrive",
+        body: "You never have to apologize for gagging. Mention it when booking online or when calling/texting (916) 772-6248 so our team prepares extra time and starts with an easy conversation before putting anything near your teeth.",
+      },
+    ],
+    questions: [
+      {
+        question: "Does IV sedation help stop a strong gag reflex during dental work?",
+        answer:
+          "Because monitored IV sedation calms nervous-system tension and relaxes reflex sensitivity while keeping you breathing independently, many patients with severe gag reflexes find restorative appointments far easier once medical eligibility is confirmed.",
+      },
+      {
+        question: "Can I tell the team about my gag reflex before my first appointment?",
+        answer:
+          "Yes. Let us know when you call or text (916) 772-6248 or during your consultation so we adjust chair position, pacing, and imaging from the very first minute.",
+      },
+      {
+        question: "Do I have to take messy impressions on day one?",
+        answer:
+          "No. Your first visit focuses on listening, a gentle exam, and targeted imaging only when clinically helpful so you never feel ambushed.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
+      { href: "/oral-sedation/", label: "Adult oral conscious sedation" },
+      { href: "/tools/dental-anxiety-quiz/", label: "Dental anxiety & comfort self-check" },
+      { href: "/cleanings-exams/", label: "Unhurried exams and cleanings" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/dental-care-concerns/questions-about-going-to-the-dentist",
+      label: "American Dental Association: questions about going to the dentist",
+    },
+    about: [GUIDE_ENTITIES.dentalAnxiety, GUIDE_ENTITIES.sedation],
+    isSedationTopic: true,
+  },
+  {
+    slug: "dental-implant-timeline-month-by-month",
+    title: "Dental Implant Timeline: What Happens From Consultation to Crown",
+    seoTitle: "Dental Implant Timeline Step by Step",
+    seoDescription:
+      "See the full dental implant timeline from Roseville consultation and healing to your final lab-made crown, plus what affects total treatment length.",
+    category: "Implants & Sedation",
+    readingTime: "5 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Walk through every phase of single or multiple dental implant treatment so you understand healing windows, temporary tooth options, and final crown placement.",
+    quickAnswer:
+      "A dental implant unfolds in three main stages: consultation and imaging, titanium post placement with a bone-integration healing period (often several months), and placement of the connector abutment and custom lab-made crown. Total time depends on whether an extraction or bone graft is needed first.",
+    intro:
+      "Unlike a simple filling, a dental implant replaces both the missing root and the visible tooth. Understanding each phase—and why biological healing time protects your long-term result—helps you plan confidently around work, travel, and family events.",
+    table: {
+      caption: "Typical dental implant sequence from evaluation to final crown",
+      headers: ["Stage", "What Happens Clinically", "Key Variables Confirmed at Exam"],
+      rows: [
+        [
+          "Phase 1: Consultation & imaging",
+          "Exam, bite check, digital X-rays, and honest comparison with bridges",
+          "Written estimate plus clear confirmation of provider roles for placement and restoration.",
+        ],
+        [
+          "Phase 2: Prep (if needed)",
+          "Removal of a non-restorable tooth or bone grafting for support",
+          "Adds healing time when jawbone volume needs strengthening first.",
+        ],
+        [
+          "Phase 3: Post placement & healing",
+          "Titanium implant post placed; bone stabilizes around the post",
+          "Healing window varies by jaw location and bone density; temporary tooth options discussed.",
+        ],
+        [
+          "Phase 4: Abutment & custom crown",
+          "Records sent to dental lab; final crown fitted and secured",
+          "Custom-shaded to match neighboring teeth and balanced to your bite.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why bone healing cannot be rushed",
+        body: "After the titanium implant post is placed, the surrounding jawbone gradually bonds closely around it—a biological process called osseointegration. Giving that foundation proper healing time before loading full chewing forces onto the final crown is what supports long-term stability.",
+      },
+      {
+        heading: "What if a visible front tooth is missing during healing?",
+        body: "Patients naturally worry about going about daily life with an obvious gap. During your Roseville consultation, Dr. Narodovich walks through realistic temporary tooth options so you know how your smile will look at every stage before treatment begins.",
+      },
+      {
+        heading: "Who handles each stage of your implant plan",
+        body: "Your initial evaluation, bite planning, and custom implant crown restoration center around Waikiki Dental in Roseville. Depending on your clinical anatomy, surgical placement or grafting may involve a specialist referral—we clarify every clinician, office location, and written fee upfront.",
+      },
+      {
+        heading: "Protecting your completed implant for decades",
+        body: "Once your custom lab-made crown is secured, daily brushing, interdental cleaning around the implant, and regular exams and cleanings at our Roseville office protect the surrounding gums and bone over the long term.",
+      },
+    ],
+    questions: [
+      {
+        question: "Why do some dental implants take longer than others?",
+        answer:
+          "Treatment length depends on whether an existing damaged tooth must be removed first, whether bone grafting is needed, and how quickly bone stabilizes around the implant post in your upper or lower jaw.",
+      },
+      {
+        question: "Can I use IV sedation for implant appointments if I am anxious?",
+        answer:
+          "Yes, when medically eligible. Discuss monitored IV sedation at your consultation so Dr. Narodovich can confirm eligibility and coordinate comfort across the visits handled at our Roseville office.",
+      },
+      {
+        question: "Will I see a written estimate for every stage before starting?",
+        answer:
+          "Yes. Our written estimate itemizes imaging, post, abutment, custom crown, and any grafting, temporary tooth, or sedation involved in your plan.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
+      { href: "/guides/dental-implants-with-iv-sedation/", label: "Dental implants with IV sedation" },
+      { href: "/guides/dental-implant-vs-bridge-vs-denture/", label: "Implant vs. bridge vs. partial denture" },
+      { href: "/guides/dental-implant-and-sedation-cost-guide-roseville/", label: "How implant estimates work" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/implants",
+      label: "American Dental Association: dental implants",
+    },
+    about: [GUIDE_ENTITIES.dentalImplant, GUIDE_ENTITIES.dentalCrown],
+  },
+  {
+    slug: "dental-implant-vs-bridge-vs-denture",
+    title: "Dental Implant vs. Bridge vs. Partial Denture: Comparing Options",
+    seoTitle: "Implant vs Bridge vs Partial Denture",
+    seoDescription:
+      "Compare single dental implants, fixed dental bridges, and removable partial dentures by neighboring teeth, bone support, cleaning, and longevity.",
+    category: "Restorative Care",
+    readingTime: "5 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "An honest side-by-side comparison of the three primary ways to replace a missing tooth so you can ask focused questions at your Roseville exam.",
+    quickAnswer:
+      "A dental implant replaces a missing tooth independently without reshaping neighboring teeth and helps support jawbone stability. A fixed bridge finishes faster but relies on crowning adjacent teeth, while a removable partial denture is non-surgical and removable for cleaning. The smartest choice depends on bone health, adjacent teeth, and budget.",
+    intro:
+      "There is rarely just one way to replace a missing tooth. At Waikiki Dental in Roseville, Dr. Narodovich compares dental implants, bridges, and removable alternatives candidly around your bone health, neighboring teeth, and goals before you choose.",
+    table: {
+      caption: "Comparing missing-tooth replacement options",
+      headers: ["Comparison Point", "Dental Implant", "Fixed Dental Bridge", "Removable Partial Denture"],
+      rows: [
+        [
+          "Impact on adjacent teeth",
+          "Stands independently; healthy neighbors stay untouched",
+          "Requires shaping neighboring teeth to anchor bridge crowns",
+          "Rests on gums and clasps around nearby teeth",
+        ],
+        [
+          "Jawbone support",
+          "Titanium post helps stimulate surrounding jawbone",
+          "Replaces visible tooth above the gumline only",
+          "Replaces visible teeth above the gumline only",
+        ],
+        [
+          "Daily routine",
+          "Brush and floss like a natural tooth plus routine exams",
+          "Fixed in place; floss underneath bridge with a threader",
+          "Removed daily for cleaning and overnight rest",
+        ],
+        [
+          "Timeline",
+          "Multi-stage with healing window",
+          "Typically completed over two visits with lab fabrication",
+          "Non-surgical; multi-visit impressions and try-in",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "When a dental implant is often the strongest match",
+        body: "When the teeth next to a missing space are healthy and without large crowns, a single dental implant avoids altering those neighboring teeth while giving you independent chewing strength and bone support. Adequate jawbone and healthy gums are evaluated first with digital imaging.",
+      },
+      {
+        heading: "When a fixed dental bridge still makes good clinical sense",
+        body: "If the neighboring teeth on both sides of a gap already need crowns due to large fillings or cracks, or if medical factors make implant surgery less desirable, a traditional lab-made bridge can restore chewing function efficiently without a surgical healing stage.",
+      },
+      {
+        heading: "When a removable partial denture fits best",
+        body: "When multiple teeth are missing across an arch or you want a non-surgical, budget-conscious starting option—including as a transitional step while planning future implants—a removable partial denture can restore appearance and basic chewing.",
+      },
+      {
+        heading: "Comparing written estimates side by side in Roseville",
+        body: "During your exam at our Pleasant Grove Boulevard office, we lay out written estimates for every viable option, check what your dental plan covers, and explain CareCredit financing so you can weigh upfront cost against long-term care honestly.",
+      },
+    ],
+    questions: [
+      {
+        question: "Can a dental implant replace more than one missing tooth?",
+        answer:
+          "Yes. Implants can support a single crown, multiple individual teeth, or an implant-supported bridge depending on bone support and your bite.",
+      },
+      {
+        question: "Do I have to decide between an implant and a bridge before my exam?",
+        answer:
+          "No. Your exam and digital X-rays show the health of surrounding bone and adjacent teeth so Dr. Narodovich can give you clear pros, cons, and written estimates for each option.",
+      },
+      {
+        question: "What happens if I leave a missing back tooth unreplaced?",
+        answer:
+          "Over time, neighboring teeth can drift or tilt into the open space, opposing teeth can over-erupt, and bone in the empty site gradually resorbs—making bite balance harder later.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
+      { href: "/tools/treatment-comparison/", label: "Interactive treatment comparison matrix" },
+      { href: "/guides/dental-implant-timeline-month-by-month/", label: "Dental implant timeline" },
+      { href: "/dental-crowns/", label: "Two-visit lab-made dental crowns" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/implants",
+      label: "American Dental Association: dental implants and tooth replacement",
+    },
+    about: [GUIDE_ENTITIES.dentalImplant, GUIDE_ENTITIES.dentalRestoration],
+  },
+  {
+    slug: "temporary-crown-fell-off-what-to-do",
+    title: "Temporary Crown Fell Off? Exact Steps to Protect Your Tooth",
+    seoTitle: "Temporary Crown Fell Off: What to Do",
+    seoDescription:
+      "Lost a temporary or permanent dental crown? Follow calm step-by-step instructions to protect the tooth and call our Roseville dental office promptly.",
+    category: "Restorative Care",
+    readingTime: "3 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Stay calm if a temporary crown loosens between crown visits: learn how to protect the prepared tooth, what never to use, and when to call Roseville.",
+    quickAnswer:
+      "If a temporary crown comes off, save it in a clean container, avoid chewing on that side, brush gently around the exposed tooth, and call your dentist promptly—at Waikiki Dental in Roseville, call (916) 772-6248 Monday through Friday. Never use superglue or household adhesive on a dental crown.",
+    intro:
+      "Temporary crowns are intentionally cemented with lighter cement so Dr. Narodovich can remove them cleanly when your lab-made crown arrives. If one loosens while flossing or chewing, quick, calm care protects the tooth until we re-cement it.",
+    table: {
+      caption: "Do and do-not checklist if a temporary crown comes loose",
+      headers: ["Do This Right Away", "Avoid Doing This"],
+      rows: [
+        [
+          "Rinse the crown gently and keep it safe in a small clean case",
+          "Never use superglue, nail glue, or household adhesives",
+        ],
+        [
+          "Chew on the opposite side and skip sticky or crunchy foods",
+          "Do not leave the crown out for weeks (neighboring teeth can shift)",
+        ],
+        [
+          "Keep the area clean with gentle brushing and warm saltwater rinses",
+          "Do not force a damaged or bent crown back onto the tooth",
+        ],
+        [
+          "Call (916) 772-6248 Monday–Friday for prompt re-cementation",
+          "Do not sleep with a loose crown that could slip off in your mouth",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why a temporary crown needs prompt re-placement",
+        body: "Your temporary crown shields the prepared tooth from temperature sensitivity and holds the exact spacing against neighboring and opposing teeth while our dental lab crafts your permanent crown. Leaving it off for too long lets adjacent teeth drift slightly, which can affect the final fit.",
+      },
+      {
+        heading: "What if the tooth feels sensitive to air or cold water?",
+        body: "Mild sensitivity to cold air or drinks is common when a temporary crown slips off because the inner tooth layer is exposed. Stick to lukewarm drinks, avoid very sweet or cold foods on that side, and ask your dentist whether an over-the-counter temporary dental cement from a pharmacy is safe as a short-term bridge until your visit.",
+      },
+      {
+        heading: "Never use household glue or force a loose cap",
+        body: "Household adhesives are toxic to oral tissue and can permanently ruin both the tooth surface and the crown. Also avoid sleeping with a wobbly temporary crown in place, since a loose cap can become a choking or swallowing hazard.",
+      },
+      {
+        heading: "How our Roseville office helps",
+        body: "Call Waikiki Dental at (916) 772-6248 Monday through Friday and let our front desk know your temporary or permanent crown came off. Bring the crown with you so Dr. Narodovich can inspect the tooth and re-seat it safely.",
+      },
+    ],
+    questions: [
+      {
+        question: "Is a fallen temporary crown an emergency room issue?",
+        answer:
+          "Usually no, unless there is severe facial swelling, fever, or trouble swallowing. Keep the crown safe, protect the tooth by chewing on the opposite side, and call our Roseville office promptly during weekday hours.",
+      },
+      {
+        question: "Can I use toothpaste to hold a temporary crown on overnight?",
+        answer:
+          "Do not sleep with an unsecure crown that could come loose while lying down. Keep it in a safe container overnight and call (916) 772-6248 the next business morning.",
+      },
+      {
+        question: "Why did my temporary crown come off while flossing?",
+        answer:
+          "Pulling floss straight upward can catch the edge of a temporary crown. Around temporary crowns, slide floss gently out through the side instead of snapping it upward.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-crowns/", label: "Two-visit lab-made dental crowns" },
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/tools/dental-emergency-checker/", label: "Dental emergency triage checker" },
+      { href: "/guides/lab-made-crowns-vs-same-day-crowns/", label: "Two-visit lab crowns explained" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
+      label: "American Dental Association: dental crowns",
+    },
+    about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalEmergency],
+  },
+  {
+    slug: "tooth-pain-after-dental-crown",
+    title: "Tooth Sensitivity or Pain After a Dental Crown: Normal vs. Call",
+    seoTitle: "Tooth Pain After a Dental Crown Guide",
+    seoDescription:
+      "Experiencing mild sensitivity or bite tenderness after a dental crown? Learn what settles normally, when a quick bite adjustment helps, and when to call.",
+    category: "Restorative Care",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Distinguish normal short-term sensitivity after a crown appointment from a slightly high bite or deeper nerve irritation that needs an exam.",
+    quickAnswer:
+      "Brief sensitivity to cold or tender gums around a newly placed crown often settles over several days to a couple of weeks. Sharp pain when biting down frequently signals a tiny high spot in your bite that your dentist can adjust smoothly in minutes, while lingering throbbing or swelling calls for prompt evaluation.",
+    intro:
+      "Getting a dental crown protects a weakened tooth, but the tooth and surrounding gumline still need a short window to calm down afterward. Knowing which sensations are normal—and which warrant a quick check—gives you peace of mind.",
+    table: {
+      caption: "Common post-crown sensations and what they usually indicate",
+      headers: ["Symptom Pattern", "Common Cause", "Smart Next Step"],
+      rows: [
+        [
+          "Brief zing to cold water that fades in seconds",
+          "Normal settling after tooth preparation and cementation",
+          "Use desensitizing toothpaste and lukewarm drinks; monitor for steady improvement.",
+        ],
+        [
+          "Sharp twinge only when biting down on that tooth",
+          "Slightly high bite contact on the new crown",
+          "Call (916) 772-6248 for a quick, gentle bite adjustment.",
+        ],
+        [
+          "Tender gums around the crown edge for 2–3 days",
+          "Minor gum irritation from fitting and cleaning cement",
+          "Gentle warm saltwater rinses and soft brushing.",
+        ],
+        [
+          "Spontaneous throbbing, waking at night, or gum swelling",
+          "Irritated tooth nerve or deeper underlying crack/infection",
+          "Call (916) 772-6248 promptly for an exam and digital X-ray.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Normal post-crown settling during the first week",
+        body: "When a cracked or deeply decayed tooth is shaped for a crown, the nerve inside can feel temporarily reactive to cold drinks and gums around the margin may feel mildly tender for a few days. Gradual improvement day by day is the reassuring sign that the tooth is settling normally.",
+      },
+      {
+        heading: "Why a tiny high spot in your bite causes big soreness",
+        body: "Because your mouth is numb during fitting, it is easy for a crown to sit a fraction of a millimeter tall when normal chewing returns. Hitting that tooth first every time you bite bruises the ligament underneath. Fortunately, smoothing that tiny contact takes only minutes once you let us check it.",
+      },
+      {
+        heading: "Signs of deeper nerve inflammation that should not wait",
+        body: "If pain lingers for minutes after hot or cold drinks, throbs without being touched, wakes you at night, or comes with gum or cheek swelling, the nerve inside the tooth may be inflamed. Prompt evaluation lets Dr. Narodovich take a targeted digital X-ray and explain clear next steps.",
+      },
+      {
+        heading: "Caring for your crown comfortably at home",
+        body: "Brush twice daily with a soft brush and gentle fluoride toothpaste, floss daily around the crown margin, and avoid chewing ice or hard kernels. Call our Roseville office at (916) 772-6248 anytime your bite feels uneven.",
+      },
+    ],
+    questions: [
+      {
+        question: "How long does normal cold sensitivity last after a crown?",
+        answer:
+          "Mild sensitivity to cold often eases over several days to two weeks. If it worsens instead of fading, call your dentist for a quick check.",
+      },
+      {
+        question: "Does a high-bite adjustment hurt or require numbing?",
+        answer:
+          "Bite adjustments polish only the outer surface of the crown and are typically quick and comfortable without numbing.",
+      },
+      {
+        question: "When should I call Waikiki Dental about crown pain?",
+        answer:
+          "Call (916) 772-6248 Monday through Friday if biting feels uneven, if pain lingers after hot/cold drinks, or if you notice throbbing or swelling.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-crowns/", label: "Two-visit lab-made dental crowns" },
+      { href: "/guides/cracked-tooth-filling-vs-crown/", label: "Cracked tooth: filling vs. crown" },
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/digital-x-ray/", label: "Low-dose digital X-rays" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
+      label: "American Dental Association: dental crowns",
+    },
+    about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalRestoration],
+  },
+  {
+    slug: "cracked-tooth-filling-vs-crown",
+    title: "Cracked or Chipped Tooth: When a Filling vs. a Crown Fits",
+    seoTitle: "Cracked Tooth: Filling vs Crown Guide",
+    seoDescription:
+      "Not sure whether a chipped or cracked tooth needs a composite filling or a two-visit lab-made crown? Learn how dentists evaluate strength and cracks.",
+    category: "Restorative Care",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Learn how Dr. Narodovich evaluates enamel chips, fractured cusps, and hairline cracks to choose conservatively between a composite filling and a lab-made crown.",
+    quickAnswer:
+      "Small enamel chips or localized cavities with strong surrounding walls are typically repaired conservatively with a tooth-colored composite filling. Deeper cracks, broken chewing cusps, or teeth weakened by large old fillings generally need a two-visit lab-made crown to wrap and stabilize the tooth against splitting.",
+    intro:
+      "A sudden twinge when biting something crisp—or feeling a sharp corner with your tongue—raises an immediate question: can this be fixed with a simple filling, or does it need a full crown? The answer comes down to how much healthy structure remains.",
+    table: {
+      caption: "How cracked or chipped teeth are typically evaluated",
+      headers: ["Finding on Exam", "Typical Conservative Option", "Clinical Reason"],
+      rows: [
+        [
+          "Minor surface chip or small cavity",
+          "Tooth-colored composite filling",
+          "Preserves maximum natural enamel when surrounding walls are strong.",
+        ],
+        [
+          "Broken molar cusp or large failing old filling",
+          "Two-visit lab-made dental crown",
+          "Wraps the entire tooth to absorb chewing forces and prevent deeper fracture.",
+        ],
+        [
+          "Front-tooth worn edge or cosmetic chip",
+          "Composite filling or porcelain veneer",
+          "Evaluated around bite clearance and natural enamel aesthetics.",
+        ],
+        [
+          "Deep vertical split extending below the gum",
+          "Evaluation for root health or tooth replacement",
+          "Digital imaging confirms whether the tooth can be saved or needs an implant plan.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why a filling cannot always rescue a cracked molar",
+        body: "Composite fillings bond into a prepared space, which works wonderfully for small-to-moderate cavities. However, when a crack runs across a molar or an older filling already occupies most of the tooth, placing another filling inside weakened walls acts like a wedge under chewing pressure. A crown covers and holds the tooth together from the outside.",
+      },
+      {
+        heading: "How digital X-rays and bite tests guide conservative care",
+        body: "At Waikiki Dental in Roseville, Dr. Narodovich inspects cracks under magnification, checks bite contact gently, and takes low-dose digital X-rays only when clinically helpful so he recommends the most conservative option that will actually hold up.",
+      },
+      {
+        heading: "Why waiting on a hairline crack risks bigger treatment",
+        body: "Hairline cracks often hurt intermittently—especially when releasing a bite—so it is tempting to chew on the other side and wait. Catching a fracture while it is still above the nerve often means a straightforward lab-made crown instead of losing the tooth later.",
+      },
+      {
+        heading: "Clear written estimates and comfort choices",
+        body: "Before touching the tooth, we explain every finding visually and give you a written estimate. If dental work makes you tense, ask about adult oral conscious sedation or monitored IV sedation.",
+      },
+    ],
+    questions: [
+      {
+        question: "Why does a cracked tooth hurt when I release my bite?",
+        answer:
+          "Biting pressure flexes the cracked segments slightly apart; when you let go, they snap back together and irritate fluid inside microscopic tooth tubules, creating a sharp release zing.",
+      },
+      {
+        question: "What conservative options repair a chipped front tooth?",
+        answer:
+          "Dr. Narodovich evaluates tooth-colored composite fillings, custom porcelain veneers, or two-visit lab-made crowns based on remaining tooth strength and bite forces.",
+      },
+      {
+        question: "What should I do tonight if I just chipped a tooth?",
+        answer:
+          "Rinse gently with warm water, avoid chewing on that side, save any large broken fragment, and call our Roseville office at (916) 772-6248 Monday through Friday.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-crowns/", label: "Two-visit lab-made crowns in Roseville" },
+      { href: "/composite-fillings/", label: "Tooth-colored composite fillings" },
+      { href: "/tools/treatment-comparison/", label: "Compare fillings, crowns, and veneers" },
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/cracked-teeth",
+      label: "American Dental Association: cracked teeth",
+    },
+    about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalRestoration],
+  },
+  {
+    slug: "throbbing-toothache-at-night-what-to-do",
+    title: "Throbbing Toothache at Night: Safe Temporary Relief & Next Steps",
+    seoTitle: "Throbbing Toothache at Night: What to Do",
+    seoDescription:
+      "Woken up by a throbbing toothache? Follow safe ADA-grounded temporary relief steps overnight, spot ER warning signs, and call our Roseville dentist.",
+    category: "Urgent Care",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Understand why toothaches feel worse lying flat, what helps safely until morning, and which warning signs need immediate emergency care.",
+    quickAnswer:
+      "Toothaches often throb harder at night because lying flat increases blood pressure around inflamed tooth nerves. Prop your head up with an extra pillow, rinse gently with warm saltwater, floss out trapped food, and use a cold compress outside your cheek. Never place aspirin on the gum—and call (916) 772-6248 weekday mornings, or go to an ER immediately for breathing/swallowing trouble or spreading feverish swelling.",
+    intro:
+      "Few things feel lonelier than a severe toothache flaring up at midnight. While only a dental exam can resolve the underlying cause, calm first-aid steps protect your tooth and help you make it safely to an appointment.",
+    table: {
+      caption: "Overnight toothache safety guide",
+      headers: ["Situation", "Safe Overnight Step", "When to Escalate"],
+      rows: [
+        [
+          "Localized throbbing toothache",
+          "Elevate head on extra pillow, warm saltwater rinse, gentle flossing, cold compress outside cheek",
+          "Call Waikiki Dental at (916) 772-6248 at weekday opening.",
+        ],
+        [
+          "Pain worsened by hot/cold or sweets",
+          "Stick to room-temperature water and avoid chewing on that side",
+          "Schedule a prompt exam and digital X-ray to check decay or cracks.",
+        ],
+        [
+          "Spreading cheek/jaw swelling, fever, or trouble swallowing",
+          "Do not wait until morning",
+          "Call 911 or visit the nearest hospital Emergency Room immediately.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why dental pain intensifies as soon as you lie down",
+        body: "When you lie flat to sleep, increased blood flow reaches your head and adds subtle pressure inside an already inflamed tooth chamber—turning a dull daytime ache into rhythmic throbbing. Propping your upper body up with an extra pillow often eases that pulsing sensation noticeably.",
+      },
+      {
+        heading: "Safe, simple overnight first aid",
+        body: "Start by swishing gently with warm saltwater and flossing softly around the sore tooth in case wedged food is irritating the gum. Apply a cold pack wrapped in cloth against the outside of your cheek for 15-minute intervals. If you take an over-the-counter pain reliever, swallow it strictly per label directions and your physician's advice—never crush or press aspirin directly onto the tooth or gum, which causes painful chemical burns.",
+      },
+      {
+        heading: "Common causes Dr. Narodovich checks with digital X-rays",
+        body: "Sudden throbbing pain most commonly stems from deep decay reaching the inner nerve, a hidden hairline crack, an infection near the root tip, or a failing old restoration. Low-dose digital X-rays let us pinpoint the exact cause quickly so we fix the real problem instead of guessing.",
+      },
+      {
+        heading: "Calling our Roseville office Monday through Friday",
+        body: "Call Waikiki Dental at (916) 772-6248 during weekday hours (opening at 8:00 AM Wednesday and Friday; 9:00 AM Monday, Tuesday, and Thursday) so our Roseville team can guide your next step and make every effort to see you promptly.",
+      },
+    ],
+    questions: [
+      {
+        question: "Should I put clove oil or aspirin directly on an aching gum?",
+        answer:
+          "Never place aspirin against your gum or tooth—it burns delicate oral tissue. Stick to warm saltwater rinses and a cold compress outside the cheek until a dentist examines the tooth.",
+      },
+      {
+        question: "What if the toothache suddenly stops hurting in the morning?",
+        answer:
+          "Still get it checked promptly. Sometimes severe dental pain fades temporarily because the nerve inside the tooth has been damaged, while underlying decay or infection continues silently.",
+      },
+      {
+        question: "When should a toothache go to the Emergency Room instead of a dentist?",
+        answer:
+          "Go to an ER or call 911 immediately if you have difficulty breathing or swallowing, rapidly spreading facial or neck swelling, high fever, or uncontrolled bleeding.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/tools/dental-emergency-checker/", label: "Interactive dental emergency checker" },
+      { href: "/guides/swollen-gum-or-cheek-dental-warning-signs/", label: "Swollen cheek or gum warning signs" },
+      { href: "/digital-x-ray/", label: "Low-dose digital dental X-rays" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/dental-care-concerns/dental-emergencies",
+      label: "American Dental Association: dental emergencies",
+    },
+    about: [GUIDE_ENTITIES.dentalEmergency, GUIDE_ENTITIES.dentistry],
+  },
+  {
+    slug: "swollen-gum-or-cheek-dental-warning-signs",
+    title: "Swollen Gum or Cheek: Urgent Dental vs. ER Warning Signs",
+    seoTitle: "Swollen Gum or Cheek: Dental Warning Signs",
+    seoDescription:
+      "Notice a pimple on your gums or a swollen cheek? Learn urgent red flags that belong in an ER versus prompt weekday evaluation at our Roseville office.",
+    category: "Urgent Care",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Recognize localized gum swelling versus dangerous spreading facial infection so you get the right level of care fast.",
+    quickAnswer:
+      "Swelling around a tooth or cheek often points to a dental infection that will not heal on its own. Go to an ER or call 911 immediately for trouble breathing or swallowing, eye-area swelling, fever, or rapidly spreading neck/jaw swelling. For localized gum swelling without systemic red flags, call our Roseville office promptly at (916) 772-6248.",
+    intro:
+      "Gum tenderness, a small raised bump near a tooth root, or puffiness along one side of the face is your body's clear warning sign of localized inflammation or infection. Knowing how to triage swelling safely protects both your tooth and your overall health.",
+    table: {
+      caption: "Triaging gum or facial swelling safely",
+      headers: ["Symptom", "Recommended Action", "Why Timing Matters"],
+      rows: [
+        [
+          "Trouble breathing/swallowing, neck swelling, fever, or eye swelling",
+          "Call 911 or go to the nearest Emergency Room immediately",
+          "Spreading head and neck infections require urgent medical airway and IV care.",
+        ],
+        [
+          "Localized gum bump, tender chewing, or mild cheek puffiness",
+          "Call (916) 772-6248 Monday–Friday for prompt dental evaluation",
+          "Treating the source tooth stops infection from spreading deeper.",
+        ],
+        [
+          "Do not pop or squeeze a gum bump at home",
+          "Rinse gently with warm saltwater and use an external cold compress",
+          "Squeezing can push bacteria deeper into surrounding tissue.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why dental infections do not disappear permanently on their own",
+        body: "Even if a small gum bump drains briefly and pressure eases, the source inside the tooth or gum pocket remains until a dentist treats it. Leaving infection unaddressed risks bone loss around the tooth and sudden painful flare-ups.",
+      },
+      {
+        heading: "Medical red flags that require an Emergency Room right away",
+        body: "Never wait for a dental appointment if swelling spreads toward your eye, underneath your tongue, or down into your neck, or if you develop a fever, chills, or difficulty opening your mouth, swallowing, or breathing. Seek hospital emergency care immediately.",
+      },
+      {
+        heading: "Safe temporary comfort while waiting for your weekday dental visit",
+        body: "Keep the area clean with gentle warm saltwater rinses, avoid hot compresses on the outside of your cheek (which can worsen swelling), apply a cool compress externally, and never attempt to lance a gum blister yourself.",
+      },
+      {
+        heading: "Calm, zero-judgment urgent exams in Roseville",
+        body: "If dental fear kept you putting off a sore tooth until swelling appeared, you will never get a lecture at Waikiki Dental. Call (916) 772-6248 Monday through Friday for prompt evaluation and clear options—including verified sedation choices when needed.",
+      },
+    ],
+    questions: [
+      {
+        question: "Should I put a warm heating pad on a swollen cheek?",
+        answer:
+          "No. Use a cold compress on the outside of the cheek instead—external heat can increase swelling around an active infection.",
+      },
+      {
+        question: "Will antibiotics alone cure an infected tooth?",
+        answer:
+          "Antibiotics may help control spreading bacteria when prescribed, but definitive dental treatment is still needed to remove the underlying source inside the tooth or gum.",
+      },
+      {
+        question: "Can Waikiki Dental evaluate a swollen gum for non-existing patients?",
+        answer:
+          "Yes. We welcome new Roseville patients—call (916) 772-6248 Monday through Friday so our team can advise you on immediate next steps.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/tools/dental-emergency-checker/", label: "Dental emergency triage checker" },
+      { href: "/guides/throbbing-toothache-at-night-what-to-do/", label: "Throbbing toothache at night guide" },
+      { href: "/iv-sedation/", label: "Monitored IV sedation for anxious patients" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/dental-care-concerns/dental-emergencies",
+      label: "American Dental Association: dental emergencies",
+    },
+    about: [GUIDE_ENTITIES.dentalEmergency, GUIDE_ENTITIES.dentistry],
+  },
+  {
+    slug: "knocked-out-tooth-first-aid-steps",
+    title: "Knocked-Out Tooth First Aid: Minute-by-Minute Steps",
+    seoTitle: "Knocked-Out Tooth First Aid Steps",
+    seoDescription:
+      "Knocked out an adult tooth? Follow ADA first-aid steps—handle only the crown, keep the root moist in milk, and seek dental care within 60 minutes.",
+    category: "Urgent Care",
+    readingTime: "3 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Fast, calm first aid during the first 30 to 60 minutes gives a knocked-out permanent adult tooth the strongest chance of being saved.",
+    quickAnswer:
+      "Pick up a knocked-out permanent tooth strictly by the white crown—never touch or scrub the root. Gently rinse off dirt with milk or water without soap, try placing it back in the socket while biting softly on gauze, or store it in cold milk, and see a dentist immediately (ideally within 60 minutes).",
+    intro:
+      "A sports collision or accidental fall that knocks out an adult tooth is one of the most time-sensitive dental emergencies. Keeping the delicate root cells alive and moist during the first hour makes all the difference.",
+    table: {
+      caption: "First-aid storage options for a knocked-out permanent adult tooth",
+      headers: ["Storage Method", "Safety & Effectiveness", "Notes"],
+      rows: [
+        [
+          "Gently reinserted in socket",
+          "Best option if patient is alert and tooth fits easily",
+          "Hold by crown only; bite softly on clean gauze to hold position.",
+        ],
+        [
+          "ADA-approved tooth preservation kit or cold milk",
+          "Strong alternative if reinsertion is not possible",
+          "Keeps living root-surface cells hydrated during transport.",
+        ],
+        [
+          "Plain tap water, dry tissue, or rubbing/scrubbing root",
+          "Avoid — damages delicate root cells",
+          "Never scrub off attached tissue fragments or let the tooth dry out.",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Minute 1: Pick up the tooth by the crown only",
+        body: "Find the tooth immediately and handle it only by the smooth white chewing crown—never grab the pointed root end. Microscopic ligament cells along the root are essential if the tooth is to reattach, and touching or scrubbing them damages their survival.",
+      },
+      {
+        heading: "Minutes 2–5: Keep it clean and moist (never dry)",
+        body: "If the tooth landed in dirt, rinse it very briefly and gently with milk or clean water without soap, chemicals, or scrubbing. For an alert adult or teen with a permanent tooth, gently guiding it back into the socket is ideal; if that feels uncomfortable or uncertain, submerge the tooth right away in cold milk. Note: never try to reinsert a knocked-out baby tooth, as that can injure the developing permanent tooth underneath.",
+      },
+      {
+        heading: "Minutes 5–60: Reach emergency dental care immediately",
+        body: "Call Waikiki Dental at (916) 772-6248 immediately during weekday office hours (Monday through Friday). If the injury happens on a weekend, evening, or involves head trauma, jaw fracture, or uncontrolled bleeding, go straight to an emergency room or urgent medical/dental facility.",
+      },
+      {
+        heading: "Follow-up and long-term tooth replacement if a tooth cannot be saved",
+        body: "Even if a severely fractured or avulsed tooth cannot be reimplanted, modern options—including single dental implants planned once the site heals—can restore a natural smile and chewing function cleanly.",
+      },
+    ],
+    questions: [
+      {
+        question: "Should I reinsert a knocked-out baby tooth in a child?",
+        answer:
+          "No. Never push a knocked-out primary (baby) tooth back into the socket, as doing so can harm the developing adult tooth underneath. Call your dentist for an evaluation instead.",
+      },
+      {
+        question: "Why is milk recommended over plain tap water?",
+        answer:
+          "Milk's balance of sugars, salts, and pH protects living root cells far better than plain water, which can cause root cells to swell and rupture.",
+      },
+      {
+        question: "How fast do I need to reach a dentist for a knocked-out adult tooth?",
+        answer:
+          "Immediately—ideally within 30 to 60 minutes of the injury for the strongest chance of saving the tooth.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/tools/dental-emergency-checker/", label: "Interactive emergency triage checker" },
+      { href: "/roseville-dental-implants/", label: "Dental implants for tooth replacement" },
+      { href: "/early-dental-care/", label: "Kids' dental care in Roseville" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/dental-care-concerns/dental-emergencies",
+      label: "American Dental Association: knocked-out tooth first aid",
+    },
+    about: [GUIDE_ENTITIES.dentalEmergency, GUIDE_ENTITIES.dentalImplant],
+  },
+  {
+    slug: "invisalign-vs-traditional-braces-adults",
+    title: "Invisalign vs. Traditional Braces for Adults: Honest Comparison",
+    seoTitle: "Invisalign vs Braces for Adults Roseville",
+    seoDescription:
+      "Compare Invisalign clear aligners and traditional braces for adults in Roseville: bite control, daily wear, oral hygiene, retainers, and estimates.",
+    category: "Orthodontics & Cosmetics",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-09",
+    updatedOn: "2026-12-09",
+    summary:
+      "Weigh Invisalign clear aligners against traditional bracket-and-wire braces around your bite complexity, daily habits, and long-term retainer needs.",
+    quickAnswer:
+      "Invisalign offers discreet, removable clear trays that simplify meals and flossing for mild-to-moderate crowding or spacing when worn consistently every day. Traditional braces stay fixed on teeth for dependable control over complex rotations and deeper bite corrections. Both options require retainers afterward to hold alignment.",
+    intro:
+      "More adults than ever straighten crowded teeth or fix shifting years after childhood braces. Because Waikiki Dental offers both Invisalign and traditional braces in Roseville, Dr. Narodovich compares them candidly around how your teeth actually need to move.",
+    table: {
+      caption: "Invisalign clear aligners vs. traditional braces for adults",
+      headers: ["Comparison Factor", "Invisalign Clear Aligners", "Traditional Braces"],
+      rows: [
+        [
+          "Appearance",
+          "Discreet transparent removable trays",
+          "Visible brackets and wires on teeth",
+        ],
+        [
+          "Daily wear & discipline",
+          "Removed for meals and brushing; relies on consistent daily wear",
+          "Works continuously without remembering to reinsert trays",
+        ],
+        [
+          "Best clinical fit",
+          "Mild-to-moderate crowding, spacing, and orthodontic relapse",
+          "Complex rotations, deeper crowding, and broader bite corrections",
+        ],
+        [
+          "After treatment",
+          "Custom retainers required to prevent relapse",
+          "Custom retainers required to prevent relapse",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "When Invisalign fits adult life smoothly",
+        body: "Clear aligners are popular with busy Roseville professionals and parents because you remove them for coffee, meals, brushing, and flossing—meaning no food-restriction list and easy home hygiene. Success depends on wearing the trays consistently as instructed and switching sets on schedule.",
+      },
+      {
+        heading: "When traditional braces deliver better biomechanical control",
+        body: "Certain tooth rotations, vertical movements, and complex bite imbalances respond more predictably to fixed brackets and wires. Because braces stay active around the clock, you never have to worry about misplacing a tray or falling behind on wear hours.",
+      },
+      {
+        heading: "Why retainers matter equally for both options",
+        body: "Teeth naturally remember where they used to sit and drift over time without retention. Every orthodontic estimate at Waikiki Dental accounts clearly for checkups and retainers so your finished alignment stays stable long after active treatment ends.",
+      },
+      {
+        heading: "Getting an honest bite evaluation and written estimate in Roseville",
+        body: "During your Roseville consultation, we check gum health and existing crowns or fillings first, compare clear aligners and braces honestly, check what your dental plan covers, and review CareCredit financing. Medi-Cal is not accepted.",
+      },
+    ],
+    questions: [
+      {
+        question: "Can adults with dental crowns or fillings still consider Invisalign or braces?",
+        answer:
+          "Often yes, though existing restorations, gum health, and root support must be evaluated carefully during your exam before choosing clear aligners or brackets.",
+      },
+      {
+        question: "Does Waikiki Dental include retainers in the orthodontic estimate?",
+        answer:
+          "Yes. During your consultation we provide a clear written estimate detailing checkups and retainers so there are no surprises at the end of treatment.",
+      },
+      {
+        question: "Can I straighten my teeth before whitening or porcelain veneers?",
+        answer:
+          "Yes. Aligning teeth first often allows more conservative cosmetic whitening or veneers afterward with less enamel adjustment.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/orthodontics/", label: "Orthodontics hub in Roseville" },
+      { href: "/roseville-invisalign/", label: "Invisalign in Roseville" },
+      { href: "/traditional-braces/", label: "Traditional braces in Roseville" },
+      { href: "/tools/treatment-comparison/", label: "Interactive dental treatment comparison" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/orthodontics",
+      label: "American Dental Association: orthodontics",
+    },
+    about: [GUIDE_ENTITIES.clearAligner, GUIDE_ENTITIES.orthodontics],
   },
 ];
 

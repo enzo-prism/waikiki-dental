@@ -17,6 +17,7 @@ import {
   doctor,
   doctorPersonId,
   doctorProfilePath,
+  medicalEntities,
   newPatientQuestions,
   serviceNodeId,
   websiteJsonLd,
@@ -73,18 +74,35 @@ export function JsonLd() {
   );
 }
 
+const serviceMedicalAbout: Record<string, (typeof medicalEntities)[keyof typeof medicalEntities][]> = {
+  "iv-sedation": [medicalEntities.sedation, medicalEntities.dentalAnxiety],
+  "roseville-dental-implants": [medicalEntities.dentalImplant, medicalEntities.dentalRestoration],
+  "dental-crowns": [medicalEntities.dentalCrown, medicalEntities.dentalRestoration],
+  "dental-emergencies": [medicalEntities.dentalEmergency, medicalEntities.dentistry],
+  "roseville-invisalign": [medicalEntities.clearAligner, medicalEntities.orthodontics],
+  "traditional-braces": [medicalEntities.orthodontics],
+  veneers: [medicalEntities.veneer, medicalEntities.dentalRestoration],
+  "teeth-whitening": [medicalEntities.toothWhitening],
+  "smile-makeover": [medicalEntities.veneer, medicalEntities.dentalRestoration],
+  "composite-fillings": [medicalEntities.dentalRestoration],
+  "cleanings-exams": [medicalEntities.dentistry],
+  "digital-x-ray": [medicalEntities.dentistry],
+  "early-dental-care": [medicalEntities.dentistry],
+};
+
 function ServiceJsonLd({ service }: { service: Service }) {
   const url = absoluteUrl(`/${service.slug}/`);
   const graph = [
     dentistJsonLd,
     {
       "@context": "https://schema.org",
-      "@type": "Service",
+      "@type": ["Service", "MedicalProcedure"],
       "@id": serviceNodeId(service.slug),
       name: service.title,
       serviceType: service.title,
       description: service.description,
       url,
+      about: serviceMedicalAbout[service.slug] ?? [medicalEntities.dentistry],
       areaServed: serviceAreaEntities,
       provider: { "@id": dentistId },
     },
@@ -725,8 +743,15 @@ export function DoctorPage() {
           { "@type": "ProfilePage", "@id": profileUrl + "#webpage", url: profileUrl, name: doctor.name, mainEntity: { "@id": personId } },
           { "@type": "Person", "@id": personId, name: "Michael Narodovich", honorificPrefix: "Dr.", honorificSuffix: "DMD", jobTitle: "Dentist",
             url: profileUrl, image: absoluteUrl("/media/dr-narodovich-hd.jpg"), worksFor: { "@id": dentistId },
-            knowsAbout: ["Sedation dentistry", "IV sedation", "Dental anxiety", "Dental implants", "Dental crowns", "Restorative dentistry"],
-            alumniOf: [{ "@type": "CollegeOrUniversity", name: "The Ohio State University" }, { "@type": "CollegeOrUniversity", name: "Temple University" }],
+            affiliation: [
+              { "@type": "EducationalOrganization", name: "Roseville Dental Academy", url: "https://rosevilledentalacademy.com/" },
+              { "@type": "Dentist", name: "Sacramento Dental Medicine", url: "https://sacramentodentalmedicine.com/" },
+            ],
+            knowsAbout: ["Sedation dentistry", "IV sedation", "Oral conscious sedation", "Dental anxiety", "Dental implants", "Dental crowns", "Restorative dentistry"],
+            alumniOf: [
+              { "@type": "CollegeOrUniversity", name: "The Ohio State University", sameAs: "https://www.wikidata.org/wiki/Q309331" },
+              { "@type": "CollegeOrUniversity", name: "Temple University", sameAs: "https://www.wikidata.org/wiki/Q1420239" },
+            ],
             sameAs: ["https://sacramentodentalmedicine.com/meet-dr-narodovich#person"],
             hasCredential: doctor.licenseRecords.map((record) => ({ "@type": "EducationalOccupationalCredential", name: record.name, credentialCategory: record.category, identifier: record.identifier, url: record.url, recognizedBy: { "@type": "Organization", name: "Dental Board of California", url: "https://www.dbc.ca.gov/" } })) },
         ],
@@ -927,28 +952,28 @@ export function OfficePage() {
           </div>
 
           <div className="mt-12 rounded-3xl border border-line bg-cream p-7 sm:p-8">
-            <p className="eyebrow text-ocean-600">Serving South Placer County</p>
+            <p className="eyebrow text-ocean-600">Serving Placer County &amp; Greater Sacramento</p>
             <h2 className="mt-3 font-serif text-2xl font-medium text-ink sm:text-3xl">
-              Easy to reach from Roseville, Granite Bay, Rocklin, and Lincoln.
+              Easy to reach from Roseville, South Placer, and nearby corridors.
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">
               Our suite on Pleasant Grove Boulevard sits minutes off Highway 65 with
               convenient surface parking. Explore local directions and sedation/implant
               details for nearby communities:
             </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {localAreas.map((area) => (
                 <Link
                   key={area.slug}
                   href={`/${area.slug}/`}
                   className="group rounded-2xl border border-line bg-background p-4 transition hover:border-ocean-300"
                 >
-                  <p className="font-serif text-lg font-medium text-ink">{area.city}</p>
+                  <p className="font-serif text-base font-medium text-ink">{area.city}</p>
                   <p className="mt-1 text-xs leading-5 text-ink-muted">
-                    Sedation, implants &amp; directions from {area.city}
+                    Sedation, implants &amp; directions
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-ocean-700">
-                    View local info
+                    Local info
                     <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>
@@ -976,6 +1001,10 @@ export function OfficePage() {
             ,{" "}
             <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/guides/">
               patient guides
+            </Link>
+            ,{" "}
+            <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/tools/">
+              interactive planning tools
             </Link>
             , or{" "}
             <Link className="font-semibold text-ocean-700 underline underline-offset-4" href="/new-patients/">

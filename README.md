@@ -44,17 +44,18 @@ npm run build
 - **Production:** [waikikidental.com](https://waikikidental.com/)
 - **Source of truth:** the `main` branch in GitHub
 - **Vercel project:** `waikiki-dental-preview`
-- **Verified site baseline:** December 7, 2026 organic SEO & local footprint release (33 static sitemap routes including `/oral-sedation/`, surrounding-city pages, and `/guides/`). See `docs/PROJECT-STATUS.md`.
+- **Verified site baseline:** December 9, 2026 SEO & AEO v2 release (60 static sitemap routes including 5 browser-only interactive patient tools under `/tools/`, 10 regional/demographic pages, 20 table-backed clinical guides under `/guides/`, `/llms-full.txt`, and IndexNow support). See `docs/PROJECT-STATUS.md`.
 
 ## Content & configuration
 
 `src/lib/site.ts` is the single source of truth for site content: practice
 details, hours, the service catalog (grouped by category), the doctor bio &
-credentials, testimonials/review stats, payment options, Wikidata `areaServed`
-entities, and image paths. Service care guides live in `src/lib/care-guides.ts`,
-surrounding-city landing pages (`Granite Bay`, `Rocklin`, `Lincoln`) live in
-`src/lib/local-areas.ts`, and Dr. Narodovich-reviewed patient guides (`/guides/`)
-live in `src/lib/patient-guides.ts`. Edit content in those modules.
+credentials, testimonials/review stats, payment options, verified Wikidata
+`areaServed` and `medicalEntities`, and image paths. Service care guides live in
+`src/lib/care-guides.ts`, 10 regional/demographic landing pages live in
+`src/lib/local-areas.ts`, 20 Dr. Narodovich-reviewed patient guides (`/guides/`)
+live in `src/lib/patient-guides.ts`, and 5 browser-only interactive planning
+tools (`/tools/`) live in `src/lib/patient-tools.ts`. Edit content in those modules.
 
 ### Brand assets & imagery
 
@@ -147,12 +148,15 @@ live in `src/components/site-chrome.tsx` and `src/components/site-nav.tsx`.
   here.
 - **Contact form** — topic and reply chips, privacy confirmation, honeypot, and
   live Formspree delivery with honest success/error states.
-- **SEO & AEO** — per-page metadata + canonicals, Wikidata-disambiguated
+- **SEO & AEO** — per-page metadata + canonicals, live-verified Wikidata
   `Dentist` JSON-LD (no self-serving `aggregateRating`), `Service` /
-  `ProfilePage` / `Article` / `CollectionPage` / `BreadcrumbList` / `FAQPage`
-  structured data, `/llms.txt`, `sitemap.ts` (33 canonical URLs dated by
-  `siteLastUpdated`), `robots.ts`, trailing-slash URLs. Legacy URLs 301/308 in
-  `next.config.ts`; unknown slugs 404 (`dynamicParams = false`).
+  `MedicalProcedure` / `ProfilePage` / `MedicalWebPage` / `Article` /
+  `WebApplication` / `SpeakableSpecification` / `CollectionPage` /
+  `BreadcrumbList` / `FAQPage` structured data, `/llms.txt`, `/llms-full.txt`,
+  `sitemap.ts` (60 canonical URLs with per-route `lastModified`), explicit AI
+  crawler allowlist in `robots.ts`, IndexNow verification & ping script,
+  trailing-slash URLs. Legacy URLs 301/308 in `next.config.ts`; unknown slugs
+  404 (`dynamicParams = false`).
 - **Security headers** — `next.config.ts` sends a production CSP, framing and
   MIME-sniffing protection, a restrictive Permissions-Policy, and
   `X-Robots-Tag: noindex` on every host except `waikikidental.com`

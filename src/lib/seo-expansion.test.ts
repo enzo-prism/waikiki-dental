@@ -3,9 +3,13 @@ import { describe, it } from "node:test";
 import { oralSedationGuide, visibleCareQuestions } from "./care-guides.ts";
 import { localAreas } from "./local-areas.ts";
 import { guideRoutes, patientGuides } from "./patient-guides.ts";
+import { patientTools, toolRoutes } from "./patient-tools.ts";
 import {
   canonicalPageRoutes,
   dentistJsonLd,
+  formatIsoDate,
+  localAreaSlugs,
+  medicalEntities,
   serviceAreaEntities,
   site,
 } from "./site.ts";
@@ -18,27 +22,56 @@ const validInternalPaths = new Set([
   ...canonicalPageRoutes.map((slug) => (slug ? `/${slug}/` : "/")),
   "/guides/",
   ...guideRoutes.map((route) => `/${route}/`),
+  "/tools/",
+  ...toolRoutes.map((route) => `/${route}/`),
 ]);
 
-describe("entity disambiguation and structured areaServed", () => {
-  it("disambiguates Roseville, CA from Waikiki, Hawaii with Wikidata entities", () => {
+describe("entity disambiguation and verified Wikidata areaServed", () => {
+  it("disambiguates Roseville, CA from Waikiki, Hawaii with verified Wikidata entities", () => {
     assert.match(dentistJsonLd.disambiguatingDescription, /Roseville, California/);
     assert.match(dentistJsonLd.disambiguatingDescription, /not located in Waikiki, Hawaii/);
-    assert.ok(serviceAreaEntities.length >= 5);
-    for (const entity of serviceAreaEntities) {
+    assert.ok(serviceAreaEntities.length >= 10);
+    // Verify exact corrected Wikidata Q-IDs for core South Placer entities
+    assert.equal(
+      serviceAreaEntities.find((e) => e.name === "Roseville, California")?.sameAs,
+      "https://www.wikidata.org/wiki/Q491340",
+    );
+    assert.equal(
+      serviceAreaEntities.find((e) => e.name === "Granite Bay, California")?.sameAs,
+      "https://www.wikidata.org/wiki/Q2327725",
+    );
+    assert.equal(
+      serviceAreaEntities.find((e) => e.name === "Rocklin, California")?.sameAs,
+      "https://www.wikidata.org/wiki/Q984599",
+    );
+    assert.equal(
+      serviceAreaEntities.find((e) => e.name === "Lincoln, California")?.sameAs,
+      "https://www.wikidata.org/wiki/Q966492",
+    );
+    assert.equal(
+      serviceAreaEntities.find((e) => e.name === "Placer County, California")?.sameAs,
+      "https://www.wikidata.org/wiki/Q156353",
+    );
+    for (const entity of [...serviceAreaEntities, ...Object.values(medicalEntities)]) {
       assert.match(entity.sameAs, /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/);
     }
     assert.deepEqual(dentistJsonLd.areaServed, serviceAreaEntities);
     assert.ok(dentistJsonLd.sameAs.includes("https://www.yelp.com/biz/waikiki-dental-roseville"));
   });
+
+  it("formats ISO dates cleanly in UTC without timezone drift", () => {
+    assert.equal(formatIsoDate("2026-12-09"), "December 9, 2026");
+    assert.equal(formatIsoDate("2026-01-01"), "January 1, 2026");
+  });
 });
 
-describe("surrounding-city local landing pages", () => {
-  it("covers Granite Bay, Rocklin, and Lincoln in canonicalPageRoutes with clean metadata", () => {
+describe("regional specialty and demographic landing pages", () => {
+  it("keeps all localAreas synced with localAreaSlugs, clean metadata, and verified guardrails", () => {
     assert.deepEqual(
       localAreas.map((area) => area.slug),
-      ["granite-bay-dentist", "rocklin-dentist", "lincoln-dentist"],
+      [...localAreaSlugs],
     );
+    assert.equal(localAreas.length, 10);
     for (const area of localAreas) {
       assert.ok(canonicalPageRoutes.includes(area.slug), area.slug);
       assert.ok(
@@ -69,7 +102,7 @@ describe("surrounding-city local landing pages", () => {
   });
 });
 
-describe("oral conscious sedation page and patient guides", () => {
+describe("oral conscious sedation page, patient guides, and interactive tools", () => {
   it("keeps oral sedation copy accurate, licensed, and free of banned claims", () => {
     assert.ok(canonicalPageRoutes.includes("oral-sedation"));
     const copy = [
@@ -85,8 +118,8 @@ describe("oral conscious sedation page and patient guides", () => {
     }
   });
 
-  it("keeps all patient guides accurate, unique, well-linked, and within SERP width limits", () => {
-    assert.ok(patientGuides.length >= 6);
+  it("keeps all 20 patient guides accurate, table-backed, unique, and within SERP limits", () => {
+    assert.equal(patientGuides.length, 20);
     const slugs = new Set<string>();
     for (const guide of patientGuides) {
       assert.equal(slugs.has(guide.slug), false, `duplicate slug ${guide.slug}`);
@@ -99,6 +132,13 @@ describe("oral conscious sedation page and patient guides", () => {
         guide.seoDescription.length <= 155,
         `${guide.slug} description is ${guide.seoDescription.length} chars`,
       );
+      assert.ok(guide.quickAnswer.length >= 120, `${guide.slug} quickAnswer`);
+      assert.ok(guide.table.headers.length >= 2, `${guide.slug} table headers`);
+      assert.ok(guide.table.rows.length >= 3, `${guide.slug} table rows`);
+      for (const row of guide.table.rows) {
+        assert.equal(row.length, guide.table.headers.length, `${guide.slug} row column count`);
+      }
+      assert.ok(guide.about.length >= 1, `${guide.slug} about entities`);
       assert.ok(guide.sections.length >= 4, `${guide.slug} sections`);
       assert.ok(guide.questions.length >= 3, `${guide.slug} questions`);
       assert.match(guide.source.href, /^https:\/\/www\.mouthhealthy\.org\//, guide.slug);
@@ -107,7 +147,11 @@ describe("oral conscious sedation page and patient guides", () => {
         guide.seoTitle,
         guide.seoDescription,
         guide.summary,
+        guide.quickAnswer,
         guide.intro,
+        guide.table.caption,
+        ...guide.table.headers,
+        ...guide.table.rows.flat(),
         ...guide.sections.flatMap((s) => [s.heading, s.body]),
         ...guide.questions.flatMap((q) => [q.question, q.answer]),
       ].join(" ");
@@ -125,6 +169,46 @@ describe("oral conscious sedation page and patient guides", () => {
       }
       const qNames = guide.questions.map((q) => q.question);
       assert.equal(new Set(qNames).size, qNames.length, guide.slug);
+    }
+  });
+
+  it("keeps all 5 interactive patient tools accurate, table-backed, and free of banned claims", () => {
+    assert.equal(patientTools.length, 5);
+    const slugs = new Set<string>();
+    for (const tool of patientTools) {
+      assert.equal(slugs.has(tool.slug), false, `duplicate tool slug ${tool.slug}`);
+      slugs.add(tool.slug);
+      assert.ok(
+        renderedTitle(tool.seoTitle).length <= 60,
+        `${tool.slug} title is ${renderedTitle(tool.seoTitle).length} chars`,
+      );
+      assert.ok(
+        tool.seoDescription.length <= 155,
+        `${tool.slug} description is ${tool.seoDescription.length} chars`,
+      );
+      assert.ok(tool.quickAnswer.length >= 120, `${tool.slug} quickAnswer`);
+      assert.ok(tool.table.headers.length >= 3, `${tool.slug} table headers`);
+      assert.ok(tool.table.rows.length >= 3, `${tool.slug} table rows`);
+      assert.match(tool.source.href, /^https:\/\/www\.mouthhealthy\.org\//, tool.slug);
+      for (const link of tool.relatedLinks) {
+        assert.ok(validInternalPaths.has(link.href), `${tool.slug} -> ${link.href}`);
+      }
+      const copy = [
+        tool.title,
+        tool.seoTitle,
+        tool.seoDescription,
+        tool.summary,
+        tool.quickAnswer,
+        tool.intro,
+        tool.table.caption,
+        ...tool.table.headers,
+        ...tool.table.rows.flat(),
+        ...tool.questions.flatMap((q) => [q.question, q.answer]),
+      ].join(" ");
+      assert.doesNotMatch(copy, bannedMarketing, tool.slug);
+      for (const phone of copy.match(/\(\d{3}\) \d{3}-\d{4}/g) ?? []) {
+        assert.equal(phone, site.phone, tool.slug);
+      }
     }
   });
 });

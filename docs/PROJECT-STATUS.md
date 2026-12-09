@@ -1,12 +1,13 @@
 # Project status
 
-Last reviewed: December 7, 2026
+Last reviewed: December 9, 2026
 
 ## Current production baseline
 
 - Production: <https://waikikidental.com/>
 - Source of truth: GitHub `main`
-- December 7 baseline: Organic SEO & local footprint expansion (33 sitemap URLs: `/oral-sedation/`, 3 South Placer surrounding-city pages, `/guides/` + 6 clinical patient guides, Wikidata entity disambiguation, homepage SVG payload reduction, footer heading hierarchy cleanup, and first-party photography on service/office pages). Invisalign and crown listing titles/descriptions held steady for the active listing test.
+- December 9 baseline: SEO & AEO v2 expansion (60 sitemap URLs: 5 privacy-safe browser-only interactive patient planning tools under `/tools/`, 10 Placer & Greater Sacramento regional/demographic landing pages, 20 table-backed clinical AEO guides under `/guides/` with answer-first quick answers and `MedicalWebPage` + `SpeakableSpecification` schema, `/llms-full.txt` full Markdown corpus, explicit AI crawler allowlist in `robots.txt`, IndexNow verification + ping script, and live-verified Wikidata Q-IDs fixing 5 prior mismatches). Invisalign and crown listing titles/descriptions remain held steady for the active December 1 listing test.
+- December 7 baseline: Organic SEO & local footprint expansion (33 sitemap URLs: `/oral-sedation/`, 3 South Placer surrounding-city pages, `/guides/` + 6 clinical patient guides, entity disambiguation, homepage SVG payload reduction, footer heading hierarchy cleanup, and first-party photography on service/office pages).
 - November 23 baseline: IV sedation consultation requests use the Roseville office phone/text route (PR #27). PRs #24–26 added service guides, estimates, FAQ markup and search attribution.
 - Earlier seasonal release: October 7, 2026 (PR #8 `d31ed92`)
 - Earlier releases: lab-made crown copy and service-menu guard test (PR #7
@@ -16,6 +17,18 @@ Last reviewed: December 7, 2026
 - Vercel project: `waikiki-dental-preview`
 - Scheduling: every appointment CTA remains on-site at
   `/request-appointment/`; no legacy booking-system links are permitted
+
+## December 9, 2026 SEO & AEO v2 release
+
+- **Expanded indexable footprint (33 → 60 sitemap URLs):**
+  - Added `/tools/` hub and 5 privacy-safe, 100% client-side interactive patient tools in `src/lib/patient-tools.ts` and `src/components/patient-tools-interactive.tsx` (MDAS dental anxiety quiz, California dental sedation permit verifier & pre-visit checklist, ADA-grounded dental emergency triage checker, restorative/cosmetic treatment comparison matrix, and returning-patient visit roadmap) with `MedicalWebPage` + `WebApplication` + `SpeakableSpecification` + `FAQPage` markup and zero PHI transmitted.
+  - Expanded surrounding-city & demographic landing pages in `src/lib/local-areas.ts` from 3 to 10: added `/sun-city-roseville-dentist/`, `/west-roseville-dentist/`, `/folsom-sedation-dentist/`, `/citrus-heights-dentist/`, `/loomis-dentist/`, `/el-dorado-hills-dentist/`, and `/auburn-sedation-dentist/`.
+  - Expanded `/guides/` from 6 to 20 Dr. Narodovich-reviewed clinical AEO guides in `src/lib/patient-guides.ts` across Sedation & Anxiety, Dental Anxiety, Implants & Sedation, Restorative Care, Urgent Care, Estimates & Financing, and Orthodontics & Cosmetics — every guide now includes a 45–60 word BLUF quick-answer box (`data-speakable="quick-answer"`), a responsive semantic HTML comparison/reference table (`AeoDataTable`), `["Article", "MedicalWebPage"]` + `SpeakableSpecification` + verified Wikidata `about` JSON-LD, and dynamic UTC-safe visible dates (`formatIsoDate`).
+- **Technical AEO v2 & verified Wikidata entity graph:**
+  - Corrected 5 inaccurate Wikidata Q-IDs in `src/lib/site.ts` and expanded `serviceAreaEntities` (12 verified Placer/Sacramento city & county Q-IDs) and `medicalEntities` (11 verified clinical concept Q-IDs), all verified directly against Wikidata/Wikipedia APIs.
+  - Upgraded `DoctorPage` `Person` JSON-LD with verified Wikidata `alumniOf` links (Ohio State `Q309331`, Temple `Q1420239`) and `affiliation` links to Roseville Dental Academy and Sacramento Dental Medicine; upgraded `ServiceJsonLd` to `["Service", "MedicalProcedure"]` with Wikidata `about`.
+  - Added `/llms-full.txt` (`src/app/llms-full.txt/route.ts`) full plain-Markdown corpus alongside updated `/llms.txt`, explicit AI crawler allowlist in `src/app/robots.ts` (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `Bingbot`), per-route `lastModified` dates in `src/app/sitemap.ts`, and IndexNow verification key + submission script (`scripts/ping-indexnow.mjs`).
+- **Privacy boundary & verification:** Mapped `/tools` and `/tools/*` to `/education` and all 10 regional pages to `/practice` in `src/lib/analytics.ts`. Passed 102/102 unit tests, ESLint, TypeScript, 70/70 static Next.js build, and 20/20 Playwright E2E checks (390px and 1280px zero overflow, MDAS local calculation, `/llms.txt` + `/llms-full.txt`).
 
 ## December 7, 2026 organic SEO & local footprint release
 

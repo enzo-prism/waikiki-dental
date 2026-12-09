@@ -146,6 +146,13 @@ const PRACTICE_PATHS = new Set([
   "/granite-bay-dentist",
   "/rocklin-dentist",
   "/lincoln-dentist",
+  "/sun-city-roseville-dentist",
+  "/west-roseville-dentist",
+  "/folsom-sedation-dentist",
+  "/citrus-heights-dentist",
+  "/loomis-dentist",
+  "/el-dorado-hills-dentist",
+  "/auburn-sedation-dentist",
 ]);
 
 function normalizedPathname(pathname: string) {
@@ -169,6 +176,8 @@ export function sanitizeAnalyticsPath(pathname: string) {
   if (
     normalized === "/guides" ||
     normalized.startsWith("/guides/") ||
+    normalized === "/tools" ||
+    normalized.startsWith("/tools/") ||
     normalized.startsWith("/dental-blog/")
   ) {
     return "/education";

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BadgeCheck } from "lucide-react";
+import { AeoDataTable } from "@/components/aeo-table";
 import { FaqJsonLd, FaqList } from "@/components/faq";
 import { JsonLd } from "@/components/page-templates";
 import { SeasonQuiet } from "@/components/seasonal";
@@ -17,6 +18,7 @@ import {
   doctorAvatar,
   doctorPersonId,
   doctorProfilePath,
+  formatIsoDate,
   scheduleHref,
   sedationConsultHref,
   site,
@@ -61,18 +63,28 @@ export default async function PatientGuideArticlePage({ params }: Props) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": ["Article", "MedicalWebPage"],
       "@id": `${url}#article`,
       headline: guide.title,
       description: guide.seoDescription,
       url,
       datePublished: guide.publishedOn,
       dateModified: guide.updatedOn,
+      lastReviewed: guide.updatedOn,
       inLanguage: "en-US",
+      medicalAudience: { "@type": "MedicalAudience", audienceType: "Patient" },
       author: { "@id": doctorPersonId },
       reviewedBy: { "@id": doctorPersonId },
       publisher: { "@id": dentistId },
+      about: guide.about,
+      citation: guide.professionalRecord
+        ? [guide.source.href, guide.professionalRecord.href]
+        : [guide.source.href],
       image: absoluteUrl("/social/waikiki-dental-share-v3.jpg"),
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "[data-speakable='quick-answer']"],
+      },
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": url,
@@ -130,7 +142,19 @@ export default async function PatientGuideArticlePage({ params }: Props) {
               {guide.intro}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-cream p-4">
+            <div
+              data-speakable="quick-answer"
+              className="mt-7 rounded-2xl border border-ocean-200 bg-ocean-50/75 p-5"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ocean-700">
+                Quick answer
+              </p>
+              <p className="mt-2 text-sm leading-7 text-ink sm:text-base">
+                {guide.quickAnswer}
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-cream p-4">
               <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-ocean-50">
                 <Image
                   src={doctorAvatar}
@@ -152,7 +176,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                 </p>
                 <p className="text-ink-muted">
                   Roseville dentist · California DDS #57101 · Moderate Sedation Permit #44 · Updated{" "}
-                  <time dateTime={guide.updatedOn}>December 7, 2026</time>
+                  <time dateTime={guide.updatedOn}>{formatIsoDate(guide.updatedOn)}</time>
                 </p>
               </div>
             </div>
@@ -161,6 +185,10 @@ export default async function PatientGuideArticlePage({ params }: Props) {
 
         <section className="bg-background py-14 sm:py-20">
           <div className="wrap max-w-4xl">
+            <div className="mb-12">
+              <AeoDataTable table={guide.table} />
+            </div>
+
             <div className="grid gap-10">
               {guide.sections.map((section) => (
                 <section key={section.heading}>
