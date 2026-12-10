@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
 
-/** The only host that should be indexed; every other host gets noindex. */
+/** The only hosts that should be indexed; every other host gets noindex. */
 export const productionHost = "waikikidental.com";
 
 /** Host values in `has`/`missing` are anchored regexes; escape the dots. */
 const escapeHost = (host: string) => host.replace(/\./g, "\\.");
+
+/** Apex plus www; Next anchors this as `^pattern$` against the hostname. */
+export const indexableHostPattern = `(?:www\\.)?${escapeHost(productionHost)}`;
+
+export const robotsNoindexHeader = "noindex, nofollow";
 
 /**
  * Production Content-Security-Policy. The site is fully static, so there are
@@ -203,11 +208,18 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: [...securityHeaders, ...csp] },
       {
-        // Preview/*.vercel.app hosts must never be indexed. Host values are
-        // anchored regexes matched against the port-less hostname.
+        // Any host other than waikikidental.com / www.waikikidental.com —
+        // including waikiki-dental.vercel.app and preview aliases — must
+        // not be indexed. `missing` is the inverse of a host `has`: Next
+        // anchors the value as ^pattern$ against the port-less hostname,
+        // so the header is omitted on the two production hosts and sent
+        // everywhere else. `has` would apply the header *to* production.
+        // Do not intercept robots.txt by Host: Google needs to crawl
+        // alias URLs to observe this header. Preview deploys still
+        // Disallow via robots.ts (VERCEL_ENV=preview).
         source: "/:path*",
-        missing: [{ type: "host", value: escapeHost(productionHost) }],
-        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+        missing: [{ type: "host", value: indexableHostPattern }],
+        headers: [{ key: "X-Robots-Tag", value: robotsNoindexHeader }],
       },
     ];
   },
