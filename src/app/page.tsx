@@ -69,7 +69,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-ink-muted season:text-cream/80">
-              Roseville dentist Dr. Michael Narodovich built our practice for
+              Roseville dentist Dr. Narodovich built our practice for
               people who dread the dental chair. From monitored IV sedation
               dentistry to dental implants, lab-made crowns, and family care,
               every visit moves at your pace with clear answers and zero
@@ -122,7 +122,7 @@ export default function Home() {
             <ChristmasHeroScene />
 
             <Link
-              href="/michael-narodovich-dmd/"
+              href="/dr-narodovich/"
               className="group absolute inset-x-4 bottom-0 flex items-center gap-4 rounded-2xl border border-line bg-cream/95 p-3 pr-4 shadow-soft-lg backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 sm:inset-x-auto sm:left-6 sm:w-[24.5rem] lg:-bottom-8 lg:-left-8"
             >
               <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-ocean-50">

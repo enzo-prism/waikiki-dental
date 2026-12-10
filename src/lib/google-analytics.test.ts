@@ -36,6 +36,8 @@ describe("Google Analytics configuration", () => {
     assert.equal(sanitizeAnalyticsPath("/contact-waikiki-dental"), "/conversion");
     assert.equal(sanitizeAnalyticsPath("/patient-testimonials"), "/reviews");
     assert.equal(sanitizeAnalyticsPath("/michael-narodovich-dmd"), "/practice");
+    assert.equal(sanitizeAnalyticsPath("/dr-narodovich"), "/practice");
+    assert.equal(sanitizeAnalyticsPath("/dr-narodovich/"), "/practice");
     assert.equal(sanitizeAnalyticsPath("/dental-blog/gentle-care"), "/education");
     assert.equal(sanitizeAnalyticsPath("/iv-sedation"), "/services");
     assert.equal(sanitizeAnalyticsPath("/privacy-practices/"), null);

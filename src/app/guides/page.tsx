@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: "Roseville Sedation & Dental Care Guides",
   description:
-    "Plain-language guides from Dr. Michael Narodovich on IV sedation, oral sedation, dental implants, lab-made crowns, emergencies, and dental anxiety.",
+    "Plain-language guides from Dr. Narodovich on IV sedation, oral sedation, dental implants, lab-made crowns, emergencies, and dental anxiety.",
   path: "/guides/",
 });
 
@@ -87,7 +87,7 @@ export default function GuidesHubPage() {
             Clear answers before your visit.
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-muted">
-            {patientGuides.length} straightforward guides reviewed by Dr. Michael Narodovich, DMD
+            {patientGuides.length} straightforward guides reviewed by Dr. Narodovich
             covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
             lab-made crowns, urgent tooth symptoms, and written estimates across Roseville and
             Greater Sacramento.
@@ -187,7 +187,7 @@ export default function GuidesHubPage() {
             <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-line bg-ocean-50">
               <Image
                 src={doctorAvatar}
-                alt="Dr. Michael Narodovich, DMD"
+                alt="Dr. Narodovich"
                 fill
                 sizes="64px"
                 className="object-cover"

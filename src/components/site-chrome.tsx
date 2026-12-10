@@ -74,7 +74,7 @@ export function SiteFooter() {
           </Link>
           <p className="mt-5 max-w-md text-sm leading-7 text-cream/70">
             Monitored IV sedation, dental implants, and unhurried dental care
-            from Dr. Michael Narodovich in Roseville.
+            from Dr. Narodovich in Roseville.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={scheduleHref} className="btn btn-sunset btn-sm">

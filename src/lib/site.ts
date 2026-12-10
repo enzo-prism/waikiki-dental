@@ -273,7 +273,8 @@ export const doctor = {
   }
 ],
   licenseRecordsChecked: "November 6, 2026",
-  name: "Michael Narodovich, DMD",
+  name: "Dr. Narodovich",
+  legalName: "Michael Narodovich",
   role: "Owner · Dentist",
   initials: "MN",
   credentials: [
@@ -282,7 +283,7 @@ export const doctor = {
     "Advanced sedation dentistry training",
   ],
   bio: [
-    "Originally from Cleveland, Ohio, Dr. Mike earned his Bachelor of Science from The Ohio State University and his Doctor of Dental Medicine from Temple University in Philadelphia before putting down roots in Northern California.",
+    "Originally from Cleveland, Ohio, Dr. Narodovich earned his Bachelor of Science from The Ohio State University and his Doctor of Dental Medicine from Temple University in Philadelphia before putting down roots in Northern California.",
     "Seeing how many people avoid the dentist for years out of fear led him to focus on sedation dentistry and build an office where nobody feels rushed or judged. Away from the practice, he spends as much time as he can outdoors in Northern California, especially when fresh snow lands on Lake Tahoe.",
   ],
 };
@@ -665,13 +666,13 @@ export type ReviewTheme =
 export const reviewThemeLabels: Record<ReviewTheme, string> = {
   team: "The team",
   comfort: "Comfort",
-  doctor: "Dr. Mike",
+  doctor: "Dr. Narodovich",
   sedation: "Sedation",
 };
 
 export const reviewTopics = [
   { label: "Friendly staff", mentions: 171 },
-  { label: "Dr. Mike", mentions: 58 },
+  { label: "Dr. Narodovich", mentions: 58 },
   { label: "Caring staff", mentions: 54 },
   { label: "Welcoming atmosphere", mentions: 34 },
   { label: "Hygienist", mentions: 19 },
@@ -742,7 +743,7 @@ export const reviewExcerpts: ReviewExcerpt[] = [
 
 export const navItems = [
   { label: "Services", href: "/roseville-dental-care/" },
-  { label: "Dr. Narodovich", href: "/michael-narodovich-dmd/" },
+  { label: "Dr. Narodovich", href: "/dr-narodovich/" },
   { label: "New Patients", href: "/new-patients/" },
   { label: "Reviews", href: "/patient-testimonials/" },
   { label: "Contact", href: "/contact-waikiki-dental/" },
@@ -757,7 +758,7 @@ export const navItems = [
 export const teamStory = {
   groupImage: "/media/waikiki-team-2026.webp",
   groupImageAlt:
-    "Dr. Michael Narodovich with the Waikiki Dental team in burgundy scrubs in front of the practice's hibiscus mural",
+    "Dr. Narodovich with the Waikiki Dental team in burgundy scrubs in front of the practice's hibiscus mural",
   socialHref: "https://www.facebook.com/waikikidentalroseville/",
   members: [
     {
@@ -774,7 +775,7 @@ export const teamStory = {
       image: "/media/team-nayeli.webp",
       alt: "Nayeli, roving dental assistant at Waikiki Dental",
       summary:
-        "Whether greeting you at reception or supporting Dr. Mike chairside, Nayeli brings calm, adaptable warmth wherever the day needs her.",
+        "Whether greeting you at reception or supporting Dr. Narodovich chairside, Nayeli brings calm, adaptable warmth wherever the day needs her.",
     },
   ],
 };
@@ -792,7 +793,7 @@ export const paymentOptions = {
 };
 
 /** Dr. Narodovich's profile page and the Person node id it publishes. */
-export const doctorProfilePath = "/michael-narodovich-dmd/";
+export const doctorProfilePath = "/dr-narodovich/";
 
 /* Answers to the practical questions patients (and AI assistants) ask most.
  * Every answer is built from facts held in this file. */
@@ -963,7 +964,7 @@ export const formPrivacy = {
 
 export const canonicalPageRoutes = [
   "",
-  "michael-narodovich-dmd",
+  "dr-narodovich",
   "roseville-dental-care",
   "waikiki-dental-roseville",
   "new-patients",

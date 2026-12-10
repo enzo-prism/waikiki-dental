@@ -456,7 +456,7 @@ export function DoctorSpotlight() {
         </div>
 
         <div>
-          <Eyebrow>Meet Dr. Mike</Eyebrow>
+          <Eyebrow>Meet Dr. Narodovich</Eyebrow>
           <h2 className="mt-4 text-balance font-serif text-4xl font-medium tracking-tight text-ink sm:text-[2.75rem] sm:leading-[1.08]">
             The Roseville sedation dentist nervous patients recommend.
           </h2>
@@ -466,7 +466,7 @@ export function DoctorSpotlight() {
             ))}
           </div>
           <div className="mt-8">
-            <Link href="/michael-narodovich-dmd/" className="btn btn-outline">
+            <Link href="/dr-narodovich/" className="btn btn-outline">
               Meet Dr. Narodovich
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>

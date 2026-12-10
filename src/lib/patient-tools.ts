@@ -137,7 +137,7 @@ export const patientTools: PatientTool[] = [
       {
         question: "Does a high anxiety score automatically qualify me for IV sedation?",
         answer:
-          "No. A self-assessment is a conversation starter, not a clinical diagnosis. Dr. Michael Narodovich reviews your medical history, medications, and planned procedures during a Roseville consultation before recommending oral conscious sedation or monitored IV sedation.",
+          "No. A self-assessment is a conversation starter, not a clinical diagnosis. Dr. Narodovich reviews your medical history, medications, and planned procedures during a Roseville consultation before recommending oral conscious sedation or monitored IV sedation.",
       },
       {
         question: "How do I schedule a sedation consultation if my score is high?",
@@ -214,7 +214,7 @@ export const patientTools: PatientTool[] = [
       },
     ],
     relatedLinks: [
-      { href: "/michael-narodovich-dmd/", label: "View Dr. Narodovich's live CA DCA links" },
+      { href: "/dr-narodovich/", label: "View Dr. Narodovich's live CA DCA links" },
       { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
       { href: "/oral-sedation/", label: "Oral conscious sedation in Roseville" },
       { href: "/guides/what-to-expect-iv-sedation-dentist/", label: "What to expect at an IV sedation visit" },

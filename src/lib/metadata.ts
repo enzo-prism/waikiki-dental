@@ -9,7 +9,7 @@ export const socialImage = {
   width: 1200,
   height: 630,
   type: "image/jpeg",
-  alt: "Waikiki Dental: Dental care that lets you breathe easy. A painted Pacific horizon at sunset beside a portrait of Michael Narodovich, DMD.",
+  alt: "Waikiki Dental: Dental care that lets you breathe easy. A painted Pacific horizon at sunset beside a portrait of Dr. Narodovich.",
 };
 
 type PageMetadataOptions = {

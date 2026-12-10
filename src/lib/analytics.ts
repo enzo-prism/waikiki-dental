@@ -139,6 +139,7 @@ export function trackGenerateLead(formType: GenerateLeadFormType) {
 }
 
 const PRACTICE_PATHS = new Set([
+  "/dr-narodovich",
   "/michael-narodovich-dmd",
   "/new-patients",
   "/roseville-dental-care",

@@ -33,7 +33,7 @@ export default function ToolsHubPage() {
       url: hubUrl,
       name: "Interactive Dental & Sedation Planning Tools",
       description:
-        "Privacy-safe browser-only patient planning tools reviewed by Dr. Michael Narodovich, DMD in Roseville, CA.",
+        "Privacy-safe browser-only patient planning tools reviewed by Dr. Narodovich in Roseville, CA.",
       isPartOf: { "@id": absoluteUrl("/#website") },
       about: { "@id": dentistId },
       mainEntity: {
@@ -133,7 +133,7 @@ export default function ToolsHubPage() {
             <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-line bg-ocean-50">
               <Image
                 src={doctorAvatar}
-                alt="Dr. Michael Narodovich, DMD"
+                alt="Dr. Narodovich"
                 fill
                 sizes="64px"
                 className="object-cover"

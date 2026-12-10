@@ -147,7 +147,7 @@ export default async function PatientToolPage({ params }: Props) {
               <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-ocean-50">
                 <Image
                   src={doctorAvatar}
-                  alt="Dr. Michael Narodovich, DMD"
+                  alt="Dr. Narodovich"
                   fill
                   sizes="48px"
                   className="object-cover"

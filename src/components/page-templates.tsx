@@ -347,7 +347,7 @@ function DefaultServicePage({ service }: { service: Service }) {
         </div>
       </section>
       <ClinicianTrustStrip
-        context="Dr. Michael Narodovich, DMD (California license #57101), explains your options after an exam and provides a written estimate before treatment."
+        context="Dr. Narodovich (California license #57101) explains your options after an exam and provides a written estimate before treatment."
       />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
@@ -429,7 +429,7 @@ function SedationServicePage({ service }: { service: Service }) {
         </div>
       </section>
       <ClinicianTrustStrip
-        context="Dr. Michael Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, and reviews your medical history directly before planning monitored IV sedation."
+        context="Dr. Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, and reviews your medical history directly before planning monitored IV sedation."
       />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
@@ -520,7 +520,7 @@ function ProcessServicePage({
         </div>
       </section>
       <ClinicianTrustStrip
-        context={`Dr. Michael Narodovich plans ${service.title.toLowerCase()} in Roseville around long-term bite health, transparent written estimates, and optional monitored IV sedation for anxious patients.`}
+        context={`Dr. Narodovich plans ${service.title.toLowerCase()} in Roseville around long-term bite health, transparent written estimates, and optional monitored IV sedation for anxious patients.`}
       />
       <CareGuide slug={service.slug} />
       <RelatedCare excludeSlug={service.slug} />
@@ -729,7 +729,7 @@ export function OrthodonticsPage() {
                 />
               </div>
               <figcaption className="mt-3 text-xs text-ink-soft">
-                Dr. Mike and our Roseville orthodontic and family care team on Pleasant Grove Blvd.
+                Dr. Narodovich and our Roseville orthodontic and family care team on Pleasant Grove Blvd.
               </figcaption>
             </figure>
           </div>
@@ -761,7 +761,7 @@ export function DoctorPage() {
         "@context": "https://schema.org",
         "@graph": [
           { "@type": "ProfilePage", "@id": profileUrl + "#webpage", url: profileUrl, name: doctor.name, mainEntity: { "@id": personId } },
-          { "@type": "Person", "@id": personId, name: "Michael Narodovich", honorificPrefix: "Dr.", honorificSuffix: "DMD", jobTitle: "Dentist",
+          { "@type": "Person", "@id": personId, name: doctor.legalName, honorificPrefix: "Dr.", honorificSuffix: "DMD", jobTitle: "Dentist",
             url: profileUrl, image: absoluteUrl("/media/dr-narodovich-hd.jpg"), worksFor: { "@id": dentistId },
             affiliation: [
               { "@type": "EducationalOrganization", name: "Roseville Dental Academy", url: "https://rosevilledentalacademy.com/" },
@@ -781,7 +781,7 @@ export function DoctorPage() {
           <div>
             <Eyebrow>Roseville dentist</Eyebrow>
             <h1 className="mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              Meet Dr. {doctor.name}
+              Meet {doctor.name}
             </h1>
             <div className="mt-6 grid gap-4 text-lg leading-8 text-ink-muted">
               {doctor.bio.map((paragraph) => (
@@ -844,7 +844,7 @@ export function DoctorPage() {
               />
             </div>
             <figcaption className="mt-3 text-sm text-ink-soft">
-              Dr. Mike and our Roseville team in front of the office&rsquo;s
+              Dr. Narodovich and our Roseville team in front of the office&rsquo;s
               hand-painted hibiscus mural.
             </figcaption>
           </figure>
@@ -891,7 +891,7 @@ export function DoctorPage() {
           </article>
           <article className="rounded-2xl border border-line bg-cream p-6">
             <h3 className="font-serif text-xl font-medium text-ink">
-              Patient guides reviewed by Dr. Mike
+              Patient guides reviewed by Dr. Narodovich
             </h3>
             <ul className="mt-2 grid gap-1.5 text-sm font-semibold text-ocean-700">
               {patientGuides.slice(0, 3).map((guide) => (
@@ -1265,7 +1265,7 @@ export function TestimonialsPage() {
           <SectionHeader
             eyebrow="What patients talk about most"
             title="Warmth and comfort come up more than anything else."
-            body="Across hundreds of Google reviews, patients keep pointing to the same things: a welcoming, attentive team, clear communication from Dr. Mike, and a calmer visit than they expected."
+            body="Across hundreds of Google reviews, patients keep pointing to the same things: a welcoming, attentive team, clear communication from Dr. Narodovich, and a calmer visit than they expected."
           />
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1310,7 +1310,7 @@ export function TestimonialsPage() {
             <SectionHeader
               eyebrow="In patients' own words"
               title="Read the stories closest to what you are looking for."
-              body="Filter verified Google review excerpts by comfort, sedation, Dr. Mike, or our Roseville team."
+              body="Filter verified Google review excerpts by comfort, sedation, Dr. Narodovich, or our Roseville team."
             />
             <div className="rounded-2xl border border-line bg-cream p-5 text-sm leading-6 text-ink-muted lg:justify-self-end lg:max-w-md">
               Excerpts are shortened only for readability and credited with reviewer initials.
@@ -1357,7 +1357,7 @@ export function OralSedationPage() {
       name: "Oral Conscious Sedation Dentistry",
       serviceType: "Oral Conscious Sedation",
       description:
-        "Adult oral conscious sedation in Roseville, CA with Dr. Michael Narodovich for dental anxiety, sensitivity, and calm restorative care.",
+        "Adult oral conscious sedation in Roseville, CA with Dr. Narodovich for dental anxiety, sensitivity, and calm restorative care.",
       url,
       areaServed: serviceAreaEntities,
       provider: { "@id": dentistId },
@@ -1399,7 +1399,7 @@ export function OralSedationPage() {
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-cream/75">
             If dental fear or hesitation about needles has kept you from the dentist,
             adult oral conscious sedation at Waikiki Dental in Roseville may help you
-            move forward calmly. Dr. Michael Narodovich reviews your medical history and
+            move forward calmly. Dr. Narodovich reviews your medical history and
             compares oral sedation with monitored IV sedation during a calm consultation.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -1447,7 +1447,7 @@ export function OralSedationPage() {
       </section>
 
       <ClinicianTrustStrip
-        context="Dr. Michael Narodovich holds verified California Dental Board Adult Oral Conscious Sedation Certificate #1628 and Moderate Sedation Permit #44 (checked November 6, 2026)."
+        context="Dr. Narodovich holds verified California Dental Board Adult Oral Conscious Sedation Certificate #1628 and Moderate Sedation Permit #44 (checked November 6, 2026)."
       />
 
       <section className="bg-surface-alt py-16 sm:py-24" aria-labelledby="oral-sedation-guide">

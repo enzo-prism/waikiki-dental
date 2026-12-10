@@ -181,7 +181,7 @@ export function PlumeriaGift({ className = "" }: { className?: string }) {
 /* ------------------------------------------------------------------ *
  * Homepage hero scene (December): a palm tree dressed as the Christmas
  * tree, crowned with a star, lights wound up the trunk, and a string of
- * lights tied to it with the real team and Dr. Mike clipped on as
+ * lights tied to it with the real team and Dr. Narodovich clipped on as
  * Polaroids. Positions are % of the square scene, so every piece lines up
  * at every width. The photos are lazy, so other months never fetch them.
  * ------------------------------------------------------------------ */
@@ -750,14 +750,14 @@ export function ChristmasHeroScene() {
           <span className="relative block aspect-[4/5] overflow-hidden rounded-[0.3cqw] bg-ocean-50">
             <Image
               src={doctorPortrait}
-              alt="Dr. Michael Narodovich, smiling"
+              alt="Dr. Narodovich, smiling"
               fill
               sizes="(max-width: 1024px) 34vw, 220px"
               className="origin-[50%_18%] scale-[1.3] object-cover object-[50%_10%]"
             />
           </span>
           <figcaption className="py-[2cqw] text-center font-serif text-[3.4cqw] italic leading-tight text-ink">
-            Dr. Mike
+            Dr. Narodovich
           </figcaption>
         </figure>
       ) : null}
@@ -1110,10 +1110,10 @@ export function SeasonalFooterGreeting() {
         </p>
         <p className="relative text-sm text-cream/70">
           <span className="wd-greet wd-greet-advent wd-greet-eve">
-            Warm holiday wishes from Dr. Mike and the Waikiki Dental team.
+            Warm holiday wishes from Dr. Narodovich and the Waikiki Dental team.
           </span>
           <span className="wd-greet wd-greet-newyear">
-            Happy New Year from Dr. Mike and the Waikiki Dental team.
+            Happy New Year from Dr. Narodovich and the Waikiki Dental team.
           </span>
         </p>
       </SeasonPlay>

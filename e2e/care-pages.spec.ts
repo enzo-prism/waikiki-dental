@@ -41,11 +41,11 @@ for (const width of [390, 1280]) {
       const question = page.locator("details").first();
       await question.locator("summary").click();
       await expect(question.locator("p")).toBeVisible();
-      await expect(page.locator("main a[href='/michael-narodovich-dmd/']")).toBeVisible();
+      await expect(page.locator("main a[href='/dr-narodovich/']")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     }
-    await page.locator("main a[href='/michael-narodovich-dmd/']").click();
-    await expect(page).toHaveURL(/\/michael-narodovich-dmd\/$/);
+    await page.locator("main a[href='/dr-narodovich/']").click();
+    await expect(page).toHaveURL(/\/dr-narodovich\/$/);
     await expect(page.getByRole("link", { name: "the Roseville office" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Verified licensing records" }).getByRole("link", { name: "Moderate Sedation Permit #44", exact: true })).toHaveAttribute("href", "https://search.dca.ca.gov/profile/440/4417/44/MS");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -59,7 +59,7 @@ test("essential care answers and professional identity are available without Jav
   await expect(page.getByText("Start with a conversation about dental anxiety", { exact: true })).toBeVisible();
   await page.locator("details").first().locator("summary").click();
   await expect(page.locator("details").first().locator("p")).toBeVisible();
-  const response = await page.request.get("/michael-narodovich-dmd/");
+  const response = await page.request.get("/dr-narodovich/");
   const html = await response.text();
   expect(html).toContain('"@type":"ProfilePage"');
   expect(html).toContain('"@type":"Person"');
