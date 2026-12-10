@@ -11,10 +11,8 @@ import {
   indexableHostPattern as libIndexableHostPattern,
   isIndexableHost,
   legacyWwwHost as libLegacyWwwHost,
-  nonProductionRobotsTxt,
   productionHost as libProductionHost,
   robotsNoindexHeader as libRobotsNoindexHeader,
-  shouldServeDisallowAllRobots,
 } from "./indexable-host.ts";
 
 describe("indexable production hosts", () => {
@@ -39,14 +37,6 @@ describe("indexable production hosts", () => {
     assert.equal(isIndexableHost("notwaikikidental.com"), false);
     assert.equal(isIndexableHost("wwwXwaikikidental.com"), false);
     assert.equal(isIndexableHost(null), false);
-  });
-
-  it("serves disallow-all robots.txt only on /robots.txt of non-production hosts", () => {
-    assert.equal(shouldServeDisallowAllRobots("/robots.txt", "waikiki-dental.vercel.app"), true);
-    assert.equal(shouldServeDisallowAllRobots("/robots.txt", productionHost), false);
-    assert.equal(shouldServeDisallowAllRobots("/robots.txt", legacyWwwHost), false);
-    assert.equal(shouldServeDisallowAllRobots("/", "waikiki-dental.vercel.app"), false);
-    assert.match(nonProductionRobotsTxt, /User-agent: \*\nDisallow: \/\n/);
   });
 });
 
@@ -74,5 +64,10 @@ describe("host-based X-Robots-Tag", () => {
     assert.equal(hostConditionMatches(pattern, "waikiki-dental-preview.vercel.app"), false);
     assert.equal(hostConditionMatches(pattern, "example.vercel.app"), false);
     assert.equal(hostConditionMatches(pattern, "notwaikikidental.com"), false);
+  });
+
+  it("does not intercept robots.txt, so Google can crawl aliases and see noindex", () => {
+    assert.equal(nextConfig.rewrites, undefined);
+    assert.equal("proxy" in nextConfig, false);
   });
 });

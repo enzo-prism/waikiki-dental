@@ -18,8 +18,6 @@ export const escapeHost = (host: string) => host.replace(/\./g, "\\.");
  */
 export const indexableHostPattern = `(?:www\\.)?${escapeHost(productionHost)}`;
 
-export const nonProductionRobotsTxt = "User-agent: *\nDisallow: /\n";
-
 export function hostnameOf(hostHeader: string | null | undefined): string {
   return (hostHeader ?? "").split(":")[0].toLowerCase();
 }
@@ -32,11 +30,4 @@ export function isIndexableHost(hostHeader: string | null | undefined): boolean 
 /** Next/Vercel host conditions are anchored regexes (`^pattern$`). */
 export function hostConditionMatches(pattern: string, host: string): boolean {
   return new RegExp(`^${pattern}$`).test(host);
-}
-
-export function shouldServeDisallowAllRobots(
-  pathname: string,
-  hostHeader: string | null | undefined,
-): boolean {
-  return pathname === "/robots.txt" && !isIndexableHost(hostHeader);
 }

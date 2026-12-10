@@ -214,6 +214,9 @@ const nextConfig: NextConfig = {
         // anchors the value as ^pattern$ against the port-less hostname,
         // so the header is omitted on the two production hosts and sent
         // everywhere else. `has` would apply the header *to* production.
+        // Do not intercept robots.txt by Host: Google needs to crawl
+        // alias URLs to observe this header. Preview deploys still
+        // Disallow via robots.ts (VERCEL_ENV=preview).
         source: "/:path*",
         missing: [{ type: "host", value: indexableHostPattern }],
         headers: [{ key: "X-Robots-Tag", value: robotsNoindexHeader }],
