@@ -221,7 +221,20 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=Waikiki+Dental+Roseville+CA&query_place_id=ChIJmbGEGJUhm4AR7RCJgmMeb1U",
   baseUrl: resolveSiteUrl(),
   description:
-    "Roseville dentist Dr. Michael Narodovich offers monitored IV sedation, dental implants, lab-made crowns, and calm restorative care in Roseville, CA.",
+    "Roseville dentist Dr. Narodovich offers monitored IV sedation and dental implants at a privately owned, locally run practice in Roseville, CA.",
+};
+
+/**
+ * Independent-ownership trust copy. Keep it warm and specific: a reason to
+ * choose this neighborhood practice, never an attack on other offices.
+ * Always "Dr. Narodovich" here — never Mike or Michael.
+ */
+export const ownership = {
+  trustLead: "Privately owned and locally run by Dr. Narodovich.",
+  trustSupport:
+    "No corporate or private-equity owners, just your neighborhood dental team.",
+  aboutSentence:
+    "Waikiki Dental is privately owned and locally run by Dr. Narodovich, with no corporate or private-equity owners, just your neighborhood dental team.",
 };
 
 export const hours = [
@@ -970,7 +983,7 @@ export const canonicalPageRoutes = [
 export const pageRoutes = canonicalPageRoutes;
 
 /** Last substantive update for the site-wide text index. Sitemap dates are independent. */
-export const siteLastUpdated = "2026-12-09";
+export const siteLastUpdated = "2026-12-10";
 
 /* ------------------------------------------------------------------ *
  * Imagery — self-hosted in /public/media for fast, reliable LCP.
@@ -1046,6 +1059,7 @@ export const dentistJsonLd = {
   disambiguatingDescription:
     "Private dental practice located at 1271 Pleasant Grove Blvd in Roseville, California (Placer County), serving Roseville, Granite Bay, Rocklin, Lincoln, Folsom, Citrus Heights, Loomis, El Dorado Hills, and Auburn, not located in Waikiki, Hawaii.",
   description: site.description,
+  slogan: ownership.trustLead,
   url: `${site.baseUrl}/`,
   image: absoluteUrl(teamStory.groupImage),
   logo: absoluteUrl(brandAssets.logo),
@@ -1071,6 +1085,7 @@ export const dentistJsonLd = {
   currenciesAccepted: "USD",
   /* `paymentOptions`; Medi-Cal is not accepted. */
   paymentAccepted: "Cash, Check, Credit Card, Debit Card, CareCredit",
+  founder: { "@id": doctorPersonId },
   employee: { "@id": doctorPersonId },
   knowsAbout: [
     "Sedation Dentistry",
