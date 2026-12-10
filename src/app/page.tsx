@@ -1,7 +1,7 @@
 import { OfficeContactLinks } from "@/components/office-contact-links";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck, Star } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, ShieldCheck, Star } from "lucide-react";
 import { AmbientVideo } from "@/components/ambient-video";
 import {
   DoctorSpotlight,
@@ -26,6 +26,7 @@ import {
   doctor,
   doctorAvatar,
   heroFacts,
+  ownership,
   reviewStats,
   scheduleHref,
 } from "@/lib/site";
@@ -73,6 +74,23 @@ export default function Home() {
               dentistry to dental implants, lab-made crowns, and family care,
               every visit moves at your pace with clear answers and zero
               judgment.
+            </p>
+            <p
+              data-wd-ownership-trust
+              className="mt-5 max-w-xl text-pretty text-base leading-7 text-ink-muted season:text-cream/80"
+            >
+              <span className="inline-flex items-start gap-2.5">
+                <ShieldCheck
+                  className="mt-1 size-4 shrink-0 text-ocean-600 season:text-gold-soft"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong className="font-semibold text-ink season:text-cream">
+                    {ownership.trustLead}
+                  </strong>{" "}
+                  {ownership.trustSupport}
+                </span>
+              </span>
             </p>
             <div className="mt-9 hidden flex-wrap items-center gap-3 lg:flex">
               <Link href={scheduleHref} className="btn btn-sunset">

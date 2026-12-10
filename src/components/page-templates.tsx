@@ -19,6 +19,7 @@ import {
   doctorProfilePath,
   medicalEntities,
   newPatientQuestions,
+  ownership,
   serviceNodeId,
   websiteJsonLd,
   featuredServices,
@@ -166,11 +167,13 @@ function PageHeader({
   eyebrow,
   title,
   body,
+  note,
   actions = true,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   body?: string;
+  note?: string;
   actions?: boolean;
 }) {
   return (
@@ -182,6 +185,14 @@ function PageHeader({
       {body ? (
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-muted">
           {body}
+        </p>
+      ) : null}
+      {note ? (
+        <p
+          data-wd-ownership-about
+          className="mt-4 max-w-2xl text-pretty text-lg leading-8 text-ink-muted"
+        >
+          {note}
         </p>
       ) : null}
       {actions ? (
@@ -776,6 +787,7 @@ export function DoctorPage() {
               {doctor.bio.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
+              <p data-wd-ownership-about>{ownership.aboutSentence}</p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={scheduleHref} className="btn btn-sunset">
@@ -931,6 +943,7 @@ export function OfficePage() {
               eyebrow="Our Roseville office"
               title="A calmer Roseville dental office on Pleasant Grove Blvd."
               body="Serving Roseville, Granite Bay, Rocklin, and Lincoln, our office combines monitored IV sedation, dental implants, restorative, cosmetic, and family dentistry with strict safety standards and welcoming neighborhood hospitality."
+              note={ownership.aboutSentence}
             />
             <figure className="relative">
               <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-line bg-cream shadow-soft">
