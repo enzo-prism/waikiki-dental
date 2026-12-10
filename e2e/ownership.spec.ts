@@ -43,6 +43,8 @@ test("visible copy uses Dr. Narodovich except verbatim Google review quotes", as
   }
   await page.goto("/patient-testimonials/");
   for (const quote of verbatimGoogleReviewQuotes) {
-    await expect(page.locator("blockquote")).toContainText(quote);
+    await expect(
+      page.locator("blockquote").filter({ hasText: quote }),
+    ).toHaveCount(1);
   }
 });
