@@ -700,7 +700,7 @@ export const reviewExcerpts: ReviewExcerpt[] = [
   },
   {
     quote:
-      "Dr. Narodovich is a friendly, professional, talented dentist. I especially appreciate his sedation services.",
+      "Dr. Mike is a friendly, professional, talented dentist. I especially appreciate his sedation services.",
     name: "Janis C.",
     context: "Sedation patient",
     themes: ["sedation", "doctor"],
@@ -720,7 +720,7 @@ export const reviewExcerpts: ReviewExcerpt[] = [
     themes: ["comfort", "doctor"],
   },
   {
-    quote: "Great location and welcoming team. Dr. Narodovich is awesome.",
+    quote: "Great location and welcoming team. Dr. Mike is awesome.",
     name: "Charlene S.",
     context: "Long-time patient",
     themes: ["team", "doctor"],

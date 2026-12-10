@@ -24,3 +24,25 @@ test("homepage trust line, doctor sentence, and ownership metadata", async ({ pa
   await page.goto("/waikiki-dental-roseville/");
   await expect(page.locator("[data-wd-ownership-about]")).toHaveText(aboutSentence);
 });
+
+const verbatimGoogleReviewQuotes = [
+  "Dr. Mike is a friendly, professional, talented dentist. I especially appreciate his sedation services.",
+  "Great location and welcoming team. Dr. Mike is awesome.",
+] as const;
+
+test("visible copy uses Dr. Narodovich except verbatim Google review quotes", async ({ page }) => {
+  for (const path of ["/", "/patient-testimonials/", "/dr-narodovich/"]) {
+    await page.goto(path);
+    const html = await page.content();
+    let remainder = html;
+    for (const quote of verbatimGoogleReviewQuotes) {
+      remainder = remainder.split(quote).join("");
+    }
+    expect(remainder, path).not.toContain("Dr. Mike");
+    expect(remainder, path).not.toContain("/michael-narodovich-dmd");
+  }
+  await page.goto("/patient-testimonials/");
+  for (const quote of verbatimGoogleReviewQuotes) {
+    await expect(page.locator("blockquote")).toContainText(quote);
+  }
+});
