@@ -57,8 +57,14 @@ describe("next.config security headers", () => {
     const noindex = rules.find((rule) =>
       rule.headers.some((header) => header.key === "X-Robots-Tag"),
     );
-    assert.deepEqual(noindex?.missing, [{ type: "host", value: "waikikidental\\.com" }]);
+    assert.deepEqual(noindex?.missing, [
+      { type: "host", value: "(?:www\\.)?waikikidental\\.com" },
+    ]);
     assert.equal(noindex?.has, undefined);
+    assert.equal(
+      noindex?.headers.find((header) => header.key === "X-Robots-Tag")?.value,
+      "noindex, nofollow",
+    );
     assert.equal(nextConfig.poweredByHeader, false);
 
     const xfo = global?.headers.find((header) => header.key === "X-Frame-Options");
