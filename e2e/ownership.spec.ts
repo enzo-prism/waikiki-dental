@@ -18,7 +18,7 @@ test("homepage trust line, doctor sentence, and ownership metadata", async ({ pa
   expect(dentist.description).toBe(meta);
   expect(dentist.slogan).toBe(trustLead);
 
-  await page.goto("/michael-narodovich-dmd/");
+  await page.goto("/dr-narodovich/");
   await expect(page.locator("[data-wd-ownership-about]")).toHaveText(aboutSentence);
 
   await page.goto("/waikiki-dental-roseville/");

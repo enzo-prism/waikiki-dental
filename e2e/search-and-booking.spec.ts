@@ -76,7 +76,7 @@ test("home, service directory, doctor and booking keep one working path", async 
   await header.getByRole("link", { name: "Services", exact: true }).click();
   await expect(page).toHaveURL(/\/roseville-dental-care\/$/);
   await header.getByRole("link", { name: "Dr. Narodovich", exact: true }).click();
-  await expect(page.locator("main h1")).toContainText("Michael Narodovich, DMD");
+  await expect(page.locator("main h1")).toContainText("Dr. Narodovich");
   await page.locator("main").getByRole("link", { name: "Request Appointment", exact: true }).first().click();
   await expect(page).toHaveURL(/\/request-appointment\/$/);
   await expect(page.frameLocator("iframe[data-jarvis-scheduler]").getByRole("button")).toBeVisible();

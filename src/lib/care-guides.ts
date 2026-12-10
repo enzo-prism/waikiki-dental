@@ -35,7 +35,7 @@ export const oralSedationGuide: CareGuide = {
   sections: [
     {
       heading: "Gentle pill-based relaxation for anxious Roseville adults",
-      body: "If dental fear, sensitivity, or years away from the dentist make scheduling feel overwhelming, adult oral conscious sedation offers a calm, pill-based comfort path without an IV line for eligible patients. Dr. Michael Narodovich holds active Dental Board of California Adult Oral Conscious Sedation Certificate #1628 as well as Moderate Sedation Permit #44, welcoming anxious patients from Roseville, Granite Bay, Rocklin, and Lincoln.",
+      body: "If dental fear, sensitivity, or years away from the dentist make scheduling feel overwhelming, adult oral conscious sedation offers a calm, pill-based comfort path without an IV line for eligible patients. Dr. Narodovich holds active Dental Board of California Adult Oral Conscious Sedation Certificate #1628 as well as Moderate Sedation Permit #44, welcoming anxious patients from Roseville, Granite Bay, Rocklin, and Lincoln.",
     },
     {
       heading: "Oral conscious sedation vs. monitored IV sedation",
@@ -70,7 +70,7 @@ export const oralSedationGuide: CareGuide = {
   ],
   links: [
     { href: "/iv-sedation/", label: "Compare with monitored IV sedation" },
-    { href: "/michael-narodovich-dmd/", label: "Verify Dr. Narodovich’s California permits" },
+    { href: "/dr-narodovich/", label: "Verify Dr. Narodovich’s California permits" },
     { href: "/roseville-dental-implants/", label: "Dental implants in Roseville" },
     { href: "/new-patients/", label: "Insurance, CareCredit, and new-patient details" },
   ],

@@ -399,7 +399,7 @@ def social_card() -> None:
     ax, ay = 68, 500
     card.alpha_composite(ring, (ax - 4, ay - 4))
     card.alpha_composite(avatar, (ax, ay))
-    draw.text((ax + size + 22, ay + 14), "Michael Narodovich, DMD", font=avenir(24, 2), fill="#fdfcfa")
+    draw.text((ax + size + 22, ay + 14), "Dr. Narodovich", font=avenir(24, 2), fill="#fdfcfa")
     draw.text((ax + size + 22, ay + 48), "Your dentist in Roseville", font=avenir(18, 5), fill="#b9cfee")
 
     SOCIAL.parent.mkdir(parents=True, exist_ok=True)

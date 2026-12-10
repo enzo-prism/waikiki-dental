@@ -116,6 +116,27 @@ describe("next.config redirects", () => {
     }
   });
 
+  it("301/308s the former doctor profile URL to /dr-narodovich/", async () => {
+    const redirects = await apexRedirects();
+    const aliases = {
+      "/michael-narodovich-dmd/": "/dr-narodovich/",
+      "/michael-narodovich-dmd": "/dr-narodovich/",
+      "/michael-narodovich-dds/": "/dr-narodovich/",
+      "/meet-our-doctors/": "/dr-narodovich/",
+    };
+    for (const [source, destination] of Object.entries(aliases)) {
+      const rule = redirects.find((candidate) => candidate.source === source);
+      assert.deepEqual(
+        {
+          destination: rule?.destination,
+          permanent: "permanent" in (rule ?? {}) ? rule?.permanent : undefined,
+        },
+        { destination, permanent: true },
+        source,
+      );
+    }
+  });
+
   it("keeps the legacy sedation article redirected to IV sedation", async () => {
     const redirects = await apexRedirects();
     const article = redirects.find(

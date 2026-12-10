@@ -34,10 +34,10 @@ const staticPages: Record<
     description: string;
   }
 > = {
-  "michael-narodovich-dmd": {
-    title: "Dr. Michael Narodovich, DMD in Roseville",
+  "dr-narodovich": {
+    title: "Dr. Narodovich in Roseville",
     description:
-      "Meet Dr. Michael Narodovich, DMD, a Roseville sedation dentist with active California sedation permits and a calm, unhurried approach to dental care.",
+      "Meet Dr. Narodovich, a Roseville sedation dentist with active California sedation permits and a calm, unhurried approach to dental care.",
   },
   "roseville-dental-care": {
     title: "Dental Services in Roseville, CA",
@@ -56,7 +56,7 @@ const staticPages: Record<
   },
   "patient-testimonials": {
     title: `Roseville Dentist Reviews (${reviewStats.rating.toFixed(1)} Stars)`,
-    description: `See why Roseville patients rate Dr. Michael Narodovich ${reviewStats.rating.toFixed(1)} stars across ${reviewStats.count} verified Google reviews, or open Google Maps to read every review.`,
+    description: `See why Roseville patients rate Dr. Narodovich ${reviewStats.rating.toFixed(1)} stars across ${reviewStats.count} verified Google reviews, or open Google Maps to read every review.`,
   },
   "contact-waikiki-dental": {
     title: "Contact Waikiki Dental in Roseville, CA",
@@ -121,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SlugPage({ params }: Props) {
   const { slug } = await params;
 
-  if (slug === "michael-narodovich-dmd") return <DoctorPage />;
+  if (slug === "dr-narodovich") return <DoctorPage />;
   if (slug === "roseville-dental-care") return <ServicesHubPage />;
   if (slug === "waikiki-dental-roseville") return <OfficePage />;
   if (slug === "new-patients") return <NewPatientsPage />;

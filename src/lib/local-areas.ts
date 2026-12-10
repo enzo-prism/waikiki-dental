@@ -25,13 +25,13 @@ export const localAreas: LocalAreaPageData[] = [
     eyebrow: "Serving Granite Bay, CA",
     h1: "Sedation and implant dentistry serving Granite Bay, CA.",
     intro:
-      "Many Granite Bay patients drive a few minutes west to our Roseville office on Pleasant Grove Boulevard when they want calm, unhurried restorative care or monitored IV sedation with Dr. Michael Narodovich, DMD.",
+      "Many Granite Bay patients drive a few minutes west to our Roseville office on Pleasant Grove Boulevard when they want calm, unhurried restorative care or monitored IV sedation with Dr. Narodovich.",
     driveNote:
       "Located at 1271 Pleasant Grove Blvd. Suite #100 in Roseville, just west of Sierra College Blvd and Douglas Blvd via Pleasant Grove Blvd, with convenient surface parking outside our suite.",
     sections: [
       {
         heading: "Why Granite Bay patients choose our Roseville office",
-        body: "Finding a dentist who takes time to listen without rushing is rare, especially if dental anxiety or complex restorative needs have kept you putting off care. Dr. Michael Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, giving anxious Granite Bay adults verified comfort options alongside straightforward written treatment estimates.",
+        body: "Finding a dentist who takes time to listen without rushing is rare, especially if dental anxiety or complex restorative needs have kept you putting off care. Dr. Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, giving anxious Granite Bay adults verified comfort options alongside straightforward written treatment estimates.",
       },
       {
         heading: "Monitored IV sedation and oral conscious sedation near Granite Bay",
@@ -105,7 +105,7 @@ export const localAreas: LocalAreaPageData[] = [
       },
       {
         heading: "Verified California sedation permits for anxious Rocklin patients",
-        body: "If dental fear or past discomfort has made scheduling difficult, Dr. Michael Narodovich offers monitored IV sedation and oral conscious sedation backed by active Dental Board of California Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628. Every sedation plan begins with a calm consultation scheduled directly by calling or texting (916) 772-6248.",
+        body: "If dental fear or past discomfort has made scheduling difficult, Dr. Narodovich offers monitored IV sedation and oral conscious sedation backed by active Dental Board of California Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628. Every sedation plan begins with a calm consultation scheduled directly by calling or texting (916) 772-6248.",
       },
       {
         heading: "Implants, lab-made crowns, orthodontics, and urgent care",
@@ -165,7 +165,7 @@ export const localAreas: LocalAreaPageData[] = [
     eyebrow: "Serving Lincoln & Sun City",
     h1: "Calm sedation and restorative dentistry near Lincoln, CA.",
     intro:
-      "Patients from Lincoln, Twelve Bridges, and Sun City travel south down Highway 65 to Waikiki Dental in Roseville for unhurried restorative care, dental implants, lab-made crowns, and monitored IV sedation with Dr. Michael Narodovich.",
+      "Patients from Lincoln, Twelve Bridges, and Sun City travel south down Highway 65 to Waikiki Dental in Roseville for unhurried restorative care, dental implants, lab-made crowns, and monitored IV sedation with Dr. Narodovich.",
     driveNote:
       "Located at 1271 Pleasant Grove Blvd. Suite #100 in Roseville, a direct drive south from Lincoln and Twelve Bridges via Highway 65 to Pleasant Grove Blvd, or east along Blue Oaks Blvd and Foothills Blvd.",
     sections: [
@@ -235,7 +235,7 @@ export const localAreas: LocalAreaPageData[] = [
     eyebrow: "Serving Sun City Roseville",
     h1: "Implants, crowns, and gentle care near Sun City Roseville.",
     intro:
-      "Just minutes down Pleasant Grove Boulevard from Sun City Roseville, Waikiki Dental welcomes active adults looking for calm restorative dentistry, dental implants, two-visit lab-made crowns, and verified sedation options with Dr. Michael Narodovich, DMD.",
+      "Just minutes down Pleasant Grove Boulevard from Sun City Roseville, Waikiki Dental welcomes active adults looking for calm restorative dentistry, dental implants, two-visit lab-made crowns, and verified sedation options with Dr. Narodovich.",
     driveNote:
       "Located at 1271 Pleasant Grove Blvd. Suite #100 in Roseville, a short drive east from Sun City Roseville along Pleasant Grove Blvd with convenient ground-level surface parking.",
     sections: [
@@ -245,7 +245,7 @@ export const localAreas: LocalAreaPageData[] = [
       },
       {
         heading: "Calm pacing and verified California sedation permits",
-        body: "Longer restorative visits or sensitive teeth do not have to feel stressful. Dr. Michael Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, and reviews your full medical history and prescriptions carefully before confirming whether sedation fits your care.",
+        body: "Longer restorative visits or sensitive teeth do not have to feel stressful. Dr. Narodovich holds active California Dental Board Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, and reviews your full medical history and prescriptions carefully before confirming whether sedation fits your care.",
       },
       {
         heading: "Easy weekday visits close to home",
@@ -315,7 +315,7 @@ export const localAreas: LocalAreaPageData[] = [
       },
       {
         heading: "Monitored IV sedation and oral sedation close to home",
-        body: "Many West Roseville adults choose Waikiki Dental because Dr. Michael Narodovich combines general and restorative dentistry with active California Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628. If dental fear or a strong gag reflex has delayed care, call or text (916) 772-6248 to start with a calm consultation.",
+        body: "Many West Roseville adults choose Waikiki Dental because Dr. Narodovich combines general and restorative dentistry with active California Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628. If dental fear or a strong gag reflex has delayed care, call or text (916) 772-6248 to start with a calm consultation.",
       },
       {
         heading: "Transparent written estimates and zero-pressure planning",
@@ -375,7 +375,7 @@ export const localAreas: LocalAreaPageData[] = [
     eyebrow: "Sedation & implants serving Folsom, CA",
     h1: "Monitored IV sedation and implants near Folsom, CA.",
     intro:
-      "Anxious adults from Folsom, Broadstone, and Empire Ranch make the short drive north to Waikiki Dental in Roseville for Dr. Michael Narodovich's active California IV sedation permit, calm restorative dentistry, and stage-by-stage dental implant care.",
+      "Anxious adults from Folsom, Broadstone, and Empire Ranch make the short drive north to Waikiki Dental in Roseville for Dr. Narodovich's active California IV sedation permit, calm restorative dentistry, and stage-by-stage dental implant care.",
     driveNote:
       "Located at 1271 Pleasant Grove Blvd. Suite #100 in Roseville, roughly 20 minutes from Folsom via Auburn Folsom Rd, Douglas Blvd, or Sierra College Blvd to Pleasant Grove Blvd.",
     sections: [
@@ -451,7 +451,7 @@ export const localAreas: LocalAreaPageData[] = [
     sections: [
       {
         heading: "Calm sedation care minutes from Citrus Heights",
-        body: "If dental fear, sensitivity, or past discomfort has kept you from seeing a dentist, Dr. Michael Narodovich offers monitored IV sedation (California Moderate Sedation Permit #44) and adult oral conscious sedation (Certificate #1628) just minutes away in Roseville. Call or text (916) 772-6248 to arrange a calm consultation directly with our front desk.",
+        body: "If dental fear, sensitivity, or past discomfort has kept you from seeing a dentist, Dr. Narodovich offers monitored IV sedation (California Moderate Sedation Permit #44) and adult oral conscious sedation (Certificate #1628) just minutes away in Roseville. Call or text (916) 772-6248 to arrange a calm consultation directly with our front desk.",
       },
       {
         heading: "Implants, two-visit crowns, and phased restorative care",
@@ -661,7 +661,7 @@ export const localAreas: LocalAreaPageData[] = [
     sections: [
       {
         heading: "Accessible California-permitted IV sedation for Placer Foothills adults",
-        body: "When severe dental fear, gag reflex sensitivity, or years away from care keep you searching for a sedation dentist near Auburn, credentials matter. Dr. Michael Narodovich holds active Dental Board of California Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, verifiable directly on the state DCA portal.",
+        body: "When severe dental fear, gag reflex sensitivity, or years away from care keep you searching for a sedation dentist near Auburn, credentials matter. Dr. Narodovich holds active Dental Board of California Moderate Sedation Permit #44 and Adult Oral Conscious Sedation Certificate #1628, verifiable directly on the state DCA portal.",
       },
       {
         heading: "Coordinated restorative care that respects your drive",

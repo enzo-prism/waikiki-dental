@@ -140,7 +140,7 @@ export const patientGuides: PatientGuide[] = [
       },
       {
         heading: "How adult oral conscious sedation works",
-        body: "Oral conscious sedation uses prescribed medication taken by mouth before your dental visit so you arrive deeply relaxed and calm in the chair. Patients remain awake and able to respond to instructions while feeling less tense about sights, sounds, or time passing. Dr. Michael Narodovich holds active Dental Board of California Adult Oral Conscious Sedation Certificate #1628 in addition to Moderate Sedation Permit #44.",
+        body: "Oral conscious sedation uses prescribed medication taken by mouth before your dental visit so you arrive deeply relaxed and calm in the chair. Patients remain awake and able to respond to instructions while feeling less tense about sights, sounds, or time passing. Dr. Narodovich holds active Dental Board of California Adult Oral Conscious Sedation Certificate #1628 in addition to Moderate Sedation Permit #44.",
       },
       {
         heading: "How Dr. Narodovich helps you decide safely",
@@ -296,7 +296,7 @@ export const patientGuides: PatientGuide[] = [
     quickAnswer:
       "Coming back to the dentist after 5, 10, or 20 years starts with a calm conversation, low-dose digital imaging only when helpful, and a written priority roadmap—never a lecture. At Waikiki Dental in Roseville, urgent concerns are stabilized first and restorative work can be phased gently with oral or monitored IV sedation.",
     intro:
-      "Thousands of adults delay dental appointments for five, ten, or even fifteen years because of a difficult childhood visit, fear of lectures, or worry about what a dentist might find. At Waikiki Dental in Roseville, Dr. Michael Narodovich built the practice specifically so returning patients feel respected, heard, and never judged.",
+      "Thousands of adults delay dental appointments for five, ten, or even fifteen years because of a difficult childhood visit, fear of lectures, or worry about what a dentist might find. At Waikiki Dental in Roseville, Dr. Narodovich built the practice specifically so returning patients feel respected, heard, and never judged.",
     table: {
       caption: "How returning-patient care is phased at Waikiki Dental",
       headers: ["Stage", "Goal", "How We Keep It Comfortable"],
@@ -690,7 +690,7 @@ export const patientGuides: PatientGuide[] = [
       },
       {
         heading: "How California regulates office sedation permits",
-        body: "In California, a dentist must hold separate active Dental Board of California authorization beyond a DDS/DMD license to administer moderate sedation or oral conscious sedation. Dr. Michael Narodovich holds verified active California license #57101, Moderate Sedation Permit #44, and Adult Oral Conscious Sedation Certificate #1628.",
+        body: "In California, a dentist must hold separate active Dental Board of California authorization beyond a DDS/DMD license to administer moderate sedation or oral conscious sedation. Dr. Narodovich holds verified active California license #57101, Moderate Sedation Permit #44, and Adult Oral Conscious Sedation Certificate #1628.",
       },
       {
         heading: "Confirming the safest plan at your Roseville consultation",
@@ -718,7 +718,7 @@ export const patientGuides: PatientGuide[] = [
       { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
       { href: "/guides/iv-sedation-vs-oral-sedation-roseville/", label: "IV sedation vs. oral conscious sedation" },
       { href: "/tools/california-sedation-permit-guide/", label: "Verify California sedation permits" },
-      { href: "/michael-narodovich-dmd/", label: "View Dr. Narodovich's active DCA licenses" },
+      { href: "/dr-narodovich/", label: "View Dr. Narodovich's active DCA licenses" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation",

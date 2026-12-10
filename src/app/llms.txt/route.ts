@@ -35,7 +35,7 @@ function buildLlmsTxt() {
   push(
     `# ${site.name}`,
     "",
-    `> ${site.name} is a dental practice in Roseville, California (Placer County — not Waikiki, Hawaii), led by Dr. Michael Narodovich, DMD. The practice focuses on monitored IV sedation for anxious patients (CA Moderate Sedation Permit #44), adult oral conscious sedation (CA Certificate #1628), dental implants, traditional two-visit lab-made crowns, and calm restorative, cosmetic, orthodontic, and family dental care.`,
+    `> ${site.name} is a dental practice in Roseville, California (Placer County — not Waikiki, Hawaii), led by Dr. Narodovich. The practice focuses on monitored IV sedation for anxious patients (CA Moderate Sedation Permit #44), adult oral conscious sedation (CA Certificate #1628), dental implants, traditional two-visit lab-made crowns, and calm restorative, cosmetic, orthodontic, and family dental care.`,
     "",
     `- Full plain-markdown corpus: ${absoluteUrl("/llms-full.txt")}`,
     "",

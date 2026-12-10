@@ -8,7 +8,7 @@ import { absoluteUrl, canonicalPageRoutes } from "@/lib/site";
 // Omit lastmod for a new route until it has a confirmed date.
 const pageUpdated: Record<string, string> = {
   "": "2026-12-09",
-  "michael-narodovich-dmd": "2026-12-09",
+  "dr-narodovich": "2026-12-10",
   "roseville-dental-care": "2026-12-09",
   "waikiki-dental-roseville": "2026-12-09",
   "new-patients": "2026-12-09",
