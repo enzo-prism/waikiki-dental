@@ -1,3 +1,4 @@
+import PrismSignature from "./PrismSignature";
 import Link from "next/link";
 import {
   CalendarCheck,
@@ -225,6 +226,7 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   );
