@@ -103,19 +103,13 @@ export function formNetworkError(status: number) {
   return "We couldn’t send your message. Please try again, or call or email the office directly.";
 }
 
-/**
- * HTTP 200 is not enough: Formspree can still return `{ ok: false }`.
- * Missing `ok` is accepted so a well-formed 200 is not dropped.
- */
+/** A challenge page or unreadable HTTP 200 is not proof of acceptance. */
 export function isAcceptedFormspreeSuccess(
   response: { ok: boolean },
   body: unknown,
 ) {
-  if (!response.ok) return false;
-  if (body && typeof body === "object" && "ok" in body) {
-    return body.ok !== false;
-  }
-  return true;
+  return response.ok && typeof body === "object" && body !== null &&
+    "ok" in body && body.ok === true;
 }
 
 export type FormspreeSubmitResult = {

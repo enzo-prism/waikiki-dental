@@ -42,7 +42,11 @@ export function googleAnalyticsCampaignQuery(search: string) {
   const kept = new URLSearchParams();
   for (const name of GOOGLE_ANALYTICS_CAMPAIGN_PARAMS) {
     const value = params.get(name)?.trim();
-    if (value) kept.set(name, value.slice(0, MAX_CAMPAIGN_VALUE_LENGTH));
+    // A campaign key is not permission to forward an email, a phone
+    // number, a nested URL or an arbitrary patient-entered query.
+    if (!value || !/^[a-z0-9._+ -]+$/i.test(value)) continue;
+    if (/^\+?1?[ -]?(?:\d[ .-]?){10}$/.test(value)) continue;
+    kept.set(name, value.slice(0, MAX_CAMPAIGN_VALUE_LENGTH));
   }
   const query = kept.toString();
   return query ? `?${query}` : "";
@@ -116,8 +120,8 @@ export type GoogleAnalyticsLanding = {
 
 /**
  * The only page fields GA4 may see: the grouped path from
- * `sanitizeAnalyticsPath`, a constant title, and a referrer. Used for both
- * `gtag("config")` and `gtag("set")` so automatic hits (for example
+ * `sanitizeAnalyticsPath`, a constant title, and a referrer. Used for route
+ * configuration and page views so automatic hits (for example
  * `user_engagement`) never fall back to the raw URL, query string, or title.
  *
  * The landing hit of a page load (pass `landing`) also carries the

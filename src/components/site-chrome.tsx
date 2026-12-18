@@ -21,10 +21,10 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          className="flex min-w-0 shrink-0 items-center"
+          className="flex min-w-0 items-center"
           aria-label="Waikiki Dental — home"
         >
-          <BrandLogo priority className="h-8 w-auto sm:h-9 lg:h-8 xl:h-9" />
+          <BrandLogo priority className="h-auto w-56 sm:w-[15.75rem] lg:w-56 xl:w-[15.75rem]" />
         </Link>
 
         <DesktopNav />
@@ -53,7 +53,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-deep text-cream/75">
+    <footer className="bg-deep text-cream/75 wrap-anywhere">
       <SeasonalFooterGreeting />
       <section className="wrap-wide grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_0.9fr]">
         <div>
@@ -96,7 +96,7 @@ export function SiteFooter() {
           >
             Explore
           </p>
-          <ul className="mt-5 grid gap-2.5 text-sm">
+          <ul className="mt-5 grid gap-1 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-7">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
@@ -145,7 +145,7 @@ export function SiteFooter() {
               {site.email}
             </a>
           </address>
-          <div className="mt-5 grid gap-2 text-sm">
+          <div className="mt-5 grid gap-1 text-sm [&_a]:min-h-11 lg:[&_a]:min-h-7">
             <a
               href={site.mapsHref}
               className="inline-flex items-center gap-2 text-cream/75 transition hover:text-cream"
@@ -164,7 +164,7 @@ export function SiteFooter() {
           <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
             Areas served
           </p>
-          <ul className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-cream/75">
+          <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-cream/75 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-7">
             <li><Link href="/west-roseville-dentist/" className="transition hover:text-cream">West Roseville</Link></li>
             <li><Link href="/sun-city-roseville-dentist/" className="transition hover:text-cream">Sun City</Link></li>
             <li><Link href="/granite-bay-dentist/" className="transition hover:text-cream">Granite Bay</Link></li>
@@ -182,7 +182,7 @@ export function SiteFooter() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-300">
             Hours
           </p>
-          <dl className="mt-5 grid gap-2 text-sm">
+          <dl className="mt-5 grid gap-1 text-sm [&_a]:min-h-11 lg:[&_a]:min-h-7">
             {hours.map(([day, time]) => {
               const closed = time === "Closed";
               return (
@@ -208,7 +208,7 @@ export function SiteFooter() {
             <Hibiscus size={14} className="text-sunset-400" />
             © {new Date().getFullYear()} Waikiki Dental. All rights reserved.
           </p>
-          <div className="flex flex-wrap gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-1 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
             <Link
               href="/contact-waikiki-dental/"
               className="transition hover:text-cream"

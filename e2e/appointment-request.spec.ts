@@ -120,10 +120,9 @@ for (const method of ["Call", "Text", "Email"]) {
     expect(JSON.stringify(submissions)).not.toContain(
       method === "Email" ? phone : "qa@example.com",
     );
-    const leads = await page.evaluate(() =>
-      window.__waikikiGtagCalls!.filter((args) => args[1] === "generate_lead"),
-    );
-    expect(leads).toEqual([
+    expect(await page.evaluate(() => window.__waikikiGtagCalls)).toEqual([
+      ["event", "appointment_request_start"],
+      ["event", "appointment_request_sent"],
       [
         "event",
         "generate_lead",
@@ -136,6 +135,10 @@ for (const method of ["Call", "Text", "Email"]) {
     await expect(form.getByLabel("Your name")).toBeFocused();
     await expect(form.getByLabel("Your name")).toHaveValue("");
     await expect(form.getByLabel("Phone number")).toHaveValue("");
+    await form.getByLabel("Your name").fill("Next Visitor");
+    expect(
+      await page.evaluate(() => window.__waikikiGtagCalls?.at(-1)),
+    ).toEqual(["event", "appointment_request_start"]);
   });
 }
 
@@ -181,6 +184,16 @@ test("validation, failed delivery and retry keep the request intact", async ({
   await expect(
     page.getByRole("heading", { name: "Request sent" }),
   ).toBeVisible();
+  expect(
+    await page.evaluate(() =>
+      window.__waikikiGtagCalls?.map((call) => call[1]),
+    ),
+  ).toEqual([
+    "appointment_request_start",
+    ...Array(4).fill("appointment_request_error"),
+    "appointment_request_sent",
+    "generate_lead",
+  ]);
 });
 
 test("direct contact works without JavaScript and native submission is disabled", async ({
@@ -229,4 +242,93 @@ test("keyboard switching, consent and the spam trap protect the form", async ({
   await expect(page.getByRole("heading", { name: "Request sent" })).toHaveCount(
     0,
   );
+});
+
+test("small phones keep the controls in reach at large text and after rotation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(path);
+  await page.getByLabel("Preferred day").selectOption("Wednesday");
+  const style = await page.addStyleTag({
+    content: "html { font-size: 200% !important }",
+  });
+  await expect(page.locator("header button:visible").first()).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await style.evaluate((el) => (el as Element).remove());
+  await page.setViewportSize({ width: 667, height: 375 });
+  await expect(page.locator("header")).toHaveCSS("position", "static");
+  await expect(page.getByLabel("Preferred day")).toHaveValue("Wednesday");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    667,
+  );
+});
+
+test("navigation scopes contact events to this page and keeps details out of analytics", async ({
+  context,
+  page,
+  baseURL,
+}) => {
+  // Exercise production-only analytics on the local build. Block external traffic.
+  if (!baseURL || new URL(baseURL).hostname !== "127.0.0.1")
+    throw Error("Local server required");
+  await context.route("**/*", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.hostname !== "waikikidental.com" || request.method() !== "GET")
+      return route.abort();
+    return route.fulfill({
+      response: await route.fetch({
+        url: baseURL + url.pathname + url.search,
+        maxRedirects: 0,
+      }),
+    });
+  });
+  await page.goto("https://waikikidental.com/?utm_source=gbp&reason=private");
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: "Request Appointment" })
+    .click();
+  await expect(page.getByRole("form")).toBeVisible();
+  await page.evaluate(() =>
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (
+          (e.target as Element).closest(
+            "a[href^='tel:'],a[href^='sms:'],a[href^='mailto:']",
+          )
+        )
+          e.preventDefault();
+      },
+      true,
+    ),
+  );
+  for (const link of await page.locator("main nav a").all()) await link.click();
+  const calls = await page.evaluate(() => window.__waikikiGtagCalls!);
+  const configs = calls.filter((call) => call[0] === "config");
+  expect(configs).toHaveLength(1);
+  expect(configs[0][2]).not.toHaveProperty("page_location");
+  expect(calls.filter((call) => call[0] === "set").at(-1)?.[1]).toMatchObject({
+    page_location: "https://waikikidental.com/conversion",
+    page_referrer: "",
+  });
+  expect(
+    calls.filter((call) => call[0] === "event").map((call) => call[1]),
+  ).toEqual([
+    "page_view",
+    "scheduler_link_click",
+    "page_view",
+    "appointment_request_view",
+    "phone_click",
+    "sms_click",
+    "email_click",
+  ]);
+  expect(JSON.stringify(calls)).not.toMatch(
+    /private|request-appointment|91677|office@/,
+  );
+  await page.waitForLoadState("networkidle");
+  await context.unrouteAll({ behavior: "wait" });
 });

@@ -12,9 +12,10 @@ import {
 } from "lucide-react";
 import { Honeypot } from "@/components/forms/privacy-note";
 import { RequestSuccess } from "@/components/forms/request-success";
-import { trackGenerateLead } from "@/lib/analytics";
+import { ANALYTICS_EVENTS, trackAllowedEvent, trackGenerateLead } from "@/lib/analytics";
 import {
   buildAppointmentFormspreePayload,
+  isAcceptedFormspreeSuccess,
   isEmail,
   isUsPhone,
   submitFormspree,
@@ -69,6 +70,12 @@ export function AppointmentRequestForm() {
   const [error, setError] = useState("");
   const [status, setStatus] = useState<"ready" | "sending" | "sent">("ready");
   const busy = useRef(false);
+  const started = useRef(false);
+  function recordStart() {
+    if (started.current) return;
+    started.current = true;
+    trackAllowedEvent(ANALYTICS_EVENTS.requestStart);
+  }
   const nameInput = useRef<HTMLInputElement>(null);
   const resetFocus = useRef(false);
   const alert = useRef<HTMLDivElement>(null);
@@ -106,6 +113,7 @@ export function AppointmentRequestForm() {
       return;
     }
 
+    recordStart();
     setError("");
     busy.current = true;
     setStatus("sending");
@@ -119,13 +127,8 @@ export function AppointmentRequestForm() {
           time: value("time"),
         }),
       );
-      if (
-        !response.ok ||
-        !body ||
-        typeof body !== "object" ||
-        !("ok" in body) ||
-        body.ok !== true
-      ) {
+      if (!isAcceptedFormspreeSuccess(response, body)) {
+        trackAllowedEvent(ANALYTICS_EVENTS.requestError);
         setError(
           response.status === 429
             ? "Please wait a moment before trying again."
@@ -141,6 +144,7 @@ export function AppointmentRequestForm() {
         // Analytics must never turn a successful request into a retry.
       }
     } catch {
+      trackAllowedEvent(ANALYTICS_EVENTS.requestError);
       setError(
         "We couldn’t confirm delivery. Check your connection or contact us directly.",
       );
@@ -158,6 +162,7 @@ export function AppointmentRequestForm() {
         recap={[]}
         resetLabel="Request another appointment"
         onReset={() => {
+          started.current = false;
           setReply("Call");
           setDetails({ phone: "", email: "" });
           resetFocus.current = true;
@@ -172,6 +177,9 @@ export function AppointmentRequestForm() {
       method="post"
       aria-label="Request an appointment"
       onSubmit={send}
+      onChange={(event) => {
+        if (event.target.getAttribute("name") !== "_gotcha") recordStart();
+      }}
       aria-busy={status === "sending"}
       className="rounded-3xl border border-line bg-cream p-4 shadow-soft min-[375px]:p-5 sm:p-8"
     >
@@ -251,7 +259,7 @@ export function AppointmentRequestForm() {
             Preferred visit time{" "}
             <span className="font-normal text-ink-muted">(optional)</span>
           </legend>
-          <div className="mt-2 grid gap-2 min-[375px]:grid-cols-2">
+          <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.8rem),1fr))] gap-2">
             <Preference label="day" options={days} />
             <Preference label="time" options={times} />
           </div>
@@ -290,7 +298,7 @@ export function AppointmentRequestForm() {
         )}
         <button
           type="submit"
-          className="btn btn-sunset min-h-13 w-full px-3 disabled:cursor-wait"
+          className="btn btn-sunset min-h-13 w-full px-3 py-3 disabled:cursor-wait"
         >
           {status === "sending" ? (
             <Loader2

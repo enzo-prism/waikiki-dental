@@ -67,6 +67,12 @@ describe("Google Analytics configuration", () => {
       googleAnalyticsCampaignQuery("gbraid=g1&wbraid=w1&utm_id=42"),
       "?utm_id=42&gbraid=g1&wbraid=w1",
     );
+    assert.equal(
+      googleAnalyticsCampaignQuery(
+        "?utm_source=gbp&utm_medium=qa%40example.com&utm_campaign=916-555-0123&gclid=https%3A%2F%2Fexample.com",
+      ),
+      "?utm_source=gbp",
+    );
     assert.equal(googleAnalyticsCampaignQuery("?topic=insurance"), "");
     assert.equal(googleAnalyticsCampaignQuery(""), "");
     assert.equal(

@@ -288,7 +288,7 @@ test.describe("contact generate_lead", () => {
     assertNoGoogleRequests(googleRequests);
   });
 
-  test("reaches sent on a stalled-body 200 within the submit timeout", async ({
+  test("does not count a stalled-body 200 as a lead within the submit timeout", async ({
     page,
   }) => {
     const googleRequests = await openContact(page);
@@ -296,14 +296,13 @@ test.describe("contact generate_lead", () => {
     await fillValidContactForm(page);
     const started = Date.now();
     await page.getByRole("button", { name: "Send message" }).click();
-    await expect(page.getByRole("heading", { name: "Your message was sent." })).toBeVisible({
+    await expect(page.getByText("Please try again, or call or email the office directly")).toBeVisible({
       timeout: FORM_SUBMIT_TIMEOUT_MS + 1_500,
     });
     expect(Date.now() - started).toBeLessThan(FORM_SUBMIT_TIMEOUT_MS + 1_500);
 
     const leads = leadEvents(await gtagCalls(page));
-    expect(leads).toHaveLength(1);
-    assertLeadParams(leads[0]?.[2]);
+    expect(leads).toHaveLength(0);
     assertNoGoogleRequests(googleRequests);
   });
 

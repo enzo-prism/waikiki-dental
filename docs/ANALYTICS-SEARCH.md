@@ -159,7 +159,8 @@ privacy-reduced manual page view on each public route change. It:
   `https://www.google.com/`) on the landing hit, and an empty referrer on
   later route changes and for internal or `www`/apex self-referrals;
 - sets the grouped `page_location`, fixed `page_title`, and an empty referrer
-  in `gtag("config")` and with `gtag("set")` before every page view, so gtag's
+  with `gtag("set")` before initial configuration and every page view.
+  Keep page fields out of `config` so route changes take effect. This way,
   automatic hits (such as `user_engagement`) and custom events never carry the
   raw URL, query parameters, the landing referrer, or treatment page titles.
   The campaign parameters and referrer origin go only on the landing
@@ -187,8 +188,13 @@ marked as **Key Events** in the GA4 property.
 The `scheduler_link_click` event measures clicks to the appointment page from
 elsewhere on the site. On December 18, 2026, the office switched from the
 embedded calendar to staff confirmation. Treat `jarvis_booking_start` as
-historical. Compare the new `generate_lead` events for `appointment_request`
-with Formspree submissions. Only the office can verify confirmed appointments
+historical. The request page records `appointment_request_view` (including
+direct arrivals), `appointment_request_start` once per form, and
+`appointment_request_error` for each unconfirmed send. On acceptance,
+`appointment_request_sent` identifies the appointment subset of
+`generate_lead` even without a registered form type dimension. Keep these
+milestones outside key events and never add sent requests to total leads.
+Compare accepted forms with the reviewed Formspree inbox. Only the office can verify confirmed appointments
 and attended visits. Direct call, text and email clicks remain separate.
 
 ### Account-side steps (owner only, not done in code)
@@ -219,7 +225,8 @@ Do not add form values, names, email addresses, phone numbers, treatment or
 appointment reasons, notes, `utm_term`/`utm_content`, other query parameters,
 or user IDs to GA4, and do not send campaign parameters on any hit but the
 landing hit. The only custom events besides grouped page views are
-`phone_click`, `sms_click`, `scheduler_link_click` and `email_click` from `trackAllowedEvent` in
+the four request milestones above, `phone_click`, `sms_click`,
+`scheduler_link_click` and `email_click` from `trackAllowedEvent` in
 `src/lib/analytics.ts` (event name only, no properties), and `generate_lead`
 from `trackGenerateLead` after an accepted Formspree response
 (`form_type` of `contact` or `appointment_request` and the grouped `page_path` only). Formspree remains

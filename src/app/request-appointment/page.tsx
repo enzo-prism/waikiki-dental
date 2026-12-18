@@ -51,11 +51,11 @@ export default function RequestAppointmentPage() {
         </section>
         <div
           id="routine-booking"
-          className="wrap grid scroll-mt-20 gap-4 py-4 sm:max-w-2xl sm:gap-7 sm:py-10 lg:max-w-6xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-16 lg:gap-y-8 lg:py-16"
+          className="wrap grid scroll-mt-20 gap-4 py-4 sm:max-w-2xl sm:gap-7 sm:py-10 lg:max-w-6xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-16 lg:gap-y-8 lg:py-12"
         >
           <div className="min-w-0 lg:pt-2">
             <p className="eyebrow">Waikiki Dental · Roseville, CA</p>
-            <h1 className="mt-2 text-balance font-serif text-[clamp(1.75rem,8.1vw,2rem)] leading-[1.06] tracking-tight text-ink sm:mt-4 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-2 text-balance font-serif text-[min(10vw,clamp(1.75rem,8.1vw,2rem))] leading-[1.06] tracking-tight text-ink sm:mt-4 sm:text-[min(3rem,9vw)] lg:text-[min(3.75rem,5.6vw)]">
               Request an appointment
             </h1>
             <p className="mt-2 max-w-lg text-pretty leading-6 text-ink-muted sm:mt-5 sm:text-lg sm:leading-7">
@@ -64,7 +64,7 @@ export default function RequestAppointmentPage() {
             </p>
             <AppointmentOfficeContact />
           </div>
-          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="request-panel min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <AppointmentRequestForm />
             <p className="mt-4 px-1 text-center text-sm leading-5 text-ink-muted">
               Please leave out medical details. For urgent needs,{" "}

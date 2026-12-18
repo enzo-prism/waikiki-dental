@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { sanitizeAnalyticsPath } from "@/lib/analytics";
+import { ANALYTICS_EVENTS, sanitizeAnalyticsPath, trackAllowedEvent } from "@/lib/analytics";
 import {
   GOOGLE_ANALYTICS_MEASUREMENT_ID,
   googleAnalyticsPageFields,
@@ -17,9 +17,7 @@ declare global {
   }
 }
 
-type PageFields = ReturnType<typeof googleAnalyticsPageFields>;
-
-function initializeGoogleAnalytics(pageFields: PageFields) {
+function initializeGoogleAnalytics(pageFields: ReturnType<typeof googleAnalyticsPageFields>) {
   window.dataLayer = window.dataLayer || [];
   window.gtag =
     window.gtag ||
@@ -29,16 +27,15 @@ function initializeGoogleAnalytics(pageFields: PageFields) {
       window.dataLayer?.push(arguments);
     };
 
+  if (!window.__waikikiGoogleAnalyticsInitialized) window.gtag("js", new Date());
+  // Set the grouped location before initializing the stream. Page fields in
+  // config would override later route changes for all non-page-view events.
+  window.gtag("set", pageFields);
   if (window.__waikikiGoogleAnalyticsInitialized) return;
-
-  window.gtag("js", new Date());
   window.gtag("config", GOOGLE_ANALYTICS_MEASUREMENT_ID, {
     allow_ad_personalization_signals: false,
     allow_google_signals: false,
     send_page_view: false,
-    // Sanitized from the first hit onward; gtag would otherwise read
-    // document.location/title/referrer for its automatic events.
-    ...pageFields,
   });
 
   const script = document.createElement("script");
@@ -62,7 +59,7 @@ export function GoogleAnalytics() {
     const safePath = sanitizeAnalyticsPath(pathname);
     if (!safePath) return;
 
-    // Persistent fields (config and set) never carry landing attribution, so
+    // Persistent fields never carry landing attribution, so
     // later hits such as phone_click or user_engagement keep an empty
     // referrer and no query string.
     const pageFields = googleAnalyticsPageFields(window.location.origin, safePath);
@@ -78,13 +75,14 @@ export function GoogleAnalytics() {
         })
       : pageFields;
     initializeGoogleAnalytics(pageFields);
-    // `set` applies to every later hit, including automatic engagement hits.
-    window.gtag?.("set", pageFields);
     window.gtag?.("event", "page_view", {
       ...hitFields,
       page_path: safePath,
       send_to: GOOGLE_ANALYTICS_MEASUREMENT_ID,
     });
+    if (pathname.replace(/\/$/, "") === "/request-appointment") {
+      trackAllowedEvent(ANALYTICS_EVENTS.requestView);
+    }
   }, [pathname]);
 
   return null;

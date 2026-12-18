@@ -18,6 +18,10 @@ export const ANALYTICS_EVENTS = {
   emailClick: "Email Click",
   generateLead: "generate_lead",
   schedulerLinkClick: "scheduler_link_click",
+  requestView: "appointment_request_view",
+  requestStart: "appointment_request_start",
+  requestError: "appointment_request_error",
+  requestSent: "appointment_request_sent",
 } as const;
 
 export const GENERATE_LEAD_FORM_TYPES = {
@@ -42,6 +46,10 @@ export const GOOGLE_ANALYTICS_EVENT_NAMES: Record<AllowedAnalyticsEvent, string>
   "Email Click": "email_click",
   generate_lead: "generate_lead",
   scheduler_link_click: "scheduler_link_click",
+  appointment_request_view: "appointment_request_view",
+  appointment_request_start: "appointment_request_start",
+  appointment_request_error: "appointment_request_error",
+  appointment_request_sent: "appointment_request_sent",
 };
 
 const allowedAnalyticsEvents = new Set<string>(Object.values(ANALYTICS_EVENTS));
@@ -58,13 +66,20 @@ export function isAllowedAnalyticsEvent(
  */
 export function trackAllowedEvent(name: string) {
   if (!isAllowedAnalyticsEvent(name)) return false;
+  if (typeof window !== "undefined" && window.location &&
+      !sanitizeAnalyticsPath(window.location.pathname)) return false;
   try {
     track(name);
   } catch {
     // Script may be absent on local or when Web Analytics is off.
   }
-  if (typeof window !== "undefined") {
-    window.gtag?.("event", GOOGLE_ANALYTICS_EVENT_NAMES[name]);
+  try {
+    if (typeof window !== "undefined") {
+      window.gtag?.("event", GOOGLE_ANALYTICS_EVENT_NAMES[name]);
+    }
+  } catch {
+    // A blocked tag must not interrupt a form, retry or navigation.
+    return false;
   }
   return true;
 }
@@ -134,6 +149,11 @@ export function trackGenerateLead(formType: GenerateLeadFormType) {
     // Script may be absent on local or when Web Analytics is off.
   }
 
+  // A non-key milestone lets GA4 reports distinguish the appointment subset
+  // even when form_type is not registered. Only generate_lead counts a lead.
+  if (formType === GENERATE_LEAD_FORM_TYPES.appointment_request) {
+    trackAllowedEvent(ANALYTICS_EVENTS.requestSent);
+  }
   window.gtag?.("event", ANALYTICS_EVENTS.generateLead, params);
   return true;
 }

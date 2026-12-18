@@ -65,7 +65,7 @@ export function RequestSuccess({
       <button
         type="button"
         onClick={onReset}
-        className="mt-6 text-sm font-semibold text-ocean-700 underline-offset-2 hover:underline"
+        className="mt-4 min-h-11 text-sm font-semibold text-ocean-700 underline-offset-2 hover:underline"
       >
         {resetLabel}
       </button>

@@ -200,6 +200,94 @@
   }
 }
 
+/* Reflow when text size leaves less space than three contact choices. */
+#routine-booking,
+#routine-booking form {
+  overflow-wrap: anywhere;
+}
+#routine-booking form {
+  container-type: inline-size;
+  padding-inline: min(5vw, 2rem);
+}
+#routine-booking form .field {
+  min-width: 0;
+}
+@container (width < 15rem) {
+  #routine-booking form fieldset > div:has(input[type="radio"]) {
+    grid-template-columns: 1fr;
+  }
+  #routine-booking form label:has(input[type="radio"]) {
+    flex-direction: row;
+  }
+  #routine-booking form .btn {
+    padding-inline: 0.25rem;
+  }
+}
+@container (width < 9rem) {
+  #routine-booking form .field {
+    padding-inline: 6px;
+  }
+  #routine-booking form select.field {
+    padding-right: 24px;
+  }
+  #routine-booking form select + svg {
+    right: 4px;
+    width: 16px;
+  }
+}
+#routine-booking {
+  padding-inline: min(1.25rem, 5vw);
+}
+@media (min-width: 40rem) {
+  #routine-booking {
+    padding-inline: 2rem;
+  }
+}
+
+/* In short windows, leave space for the active field and native keyboard.
+   Keep contact options beside the form on landscape phones. */
+@media (max-height: 31rem) {
+  body:has(#routine-booking) > header {
+    position: static;
+  }
+  #routine-booking {
+    padding-block: 1rem;
+    gap: 1rem;
+  }
+  #routine-booking .eyebrow {
+    display: none;
+  }
+  #routine-booking h1 {
+    margin-top: 0;
+    font-size: 1.875rem;
+  }
+  #routine-booking h1 + p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  #routine-booking form {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 31rem) {
+  #routine-booking {
+    max-width: 60rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    padding-inline: 1.25rem;
+    column-gap: 1.5rem;
+  }
+  #routine-booking nav a {
+    flex-direction: column;
+    padding-block: 0.375rem;
+    font-size: 0.8125rem;
+  }
+  #routine-booking .request-panel {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
 /* Custom utilities (variant-aware) */
 @utility shadow-soft {
   box-shadow: 0 16px 40px -18px rgb(11 33 64 / 0.18);

@@ -263,7 +263,7 @@ export function MobileMenu() {
 
     // The sheet is lg:hidden — close it if the viewport grows past lg so the
     // body is never left scroll-locked behind an invisible sheet.
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 64rem)");
     function onDesktopChange(event: MediaQueryListEvent) {
       if (event.matches) setOpen(false);
     }

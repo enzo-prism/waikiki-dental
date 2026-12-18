@@ -94,8 +94,8 @@ describe("Formspree success gate", () => {
     assert.equal(isAcceptedFormspreeSuccess({ ok: false }, { ok: true }), false);
     assert.equal(isAcceptedFormspreeSuccess({ ok: true }, { ok: false }), false);
     assert.equal(isAcceptedFormspreeSuccess({ ok: true }, { ok: true }), true);
-    assert.equal(isAcceptedFormspreeSuccess({ ok: true }, {}), true);
-    assert.equal(isAcceptedFormspreeSuccess({ ok: true }, null), true);
+    assert.equal(isAcceptedFormspreeSuccess({ ok: true }, {}), false);
+    assert.equal(isAcceptedFormspreeSuccess({ ok: true }, null), false);
   });
 });
 

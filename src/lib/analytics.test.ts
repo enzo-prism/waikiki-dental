@@ -159,6 +159,10 @@ describe("phone and email conversion events", () => {
       "Email Click": "email_click",
       generate_lead: "generate_lead",
       scheduler_link_click: "scheduler_link_click",
+      appointment_request_view: "appointment_request_view",
+      appointment_request_start: "appointment_request_start",
+      appointment_request_error: "appointment_request_error",
+      appointment_request_sent: "appointment_request_sent",
     });
     for (const name of Object.values(GOOGLE_ANALYTICS_EVENT_NAMES)) {
       assert.match(name, /^[a-z][a-z0-9_]{0,39}$/);
