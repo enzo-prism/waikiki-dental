@@ -185,23 +185,18 @@ reused), with no parameters. They count as conversions only after they are
 marked as **Key Events** in the GA4 property.
 
 The `scheduler_link_click` event measures clicks to the appointment page from
-elsewhere on the site. `jarvis_booking_start` measures the first focus into the
-Jarvis frame during that page visit. These name-only events are funnel signals.
-Use the office's phone system for answered calls and Jarvis for accepted bookings.
-
-Online bookings happen inside the Jarvis iframe on
-`schedule.jarvisanalytics.com`. The site cannot see a completed booking in a
-cross-origin frame, and Jarvis has not documented a booking-complete
-`postMessage` or confirmation redirect for this embed. Do not guess a message
-format. The weekly online-booking count comes from Jarvis's own reporting until
-Jarvis confirms an event the site can listen for.
+elsewhere on the site. On December 18, 2026, the office switched from the
+embedded calendar to staff confirmation. Treat `jarvis_booking_start` as
+historical. Compare the new `generate_lead` events for `appointment_request`
+with Formspree submissions. Only the office can verify confirmed appointments
+and attended visits. Direct call, text and email clicks remain separate.
 
 ### Account-side steps (owner only, not done in code)
 
 1. GA4 Admin > Events: once `phone_click` and `email_click` appear (after the
    release and a test click), mark both as Key Events.
 2. GA4 Admin > Data streams > Configure tag settings > List unwanted
-   referrals: add `schedule.jarvisanalytics.com` and any financing domain
+   referrals: review any financing domain
    (for example CareCredit) in case they ever send a visitor back to the
    site, so a return trip is not counted as a new referral session. The site
    already drops `waikikidental.com` and `www.waikikidental.com` referrers.
@@ -211,9 +206,7 @@ Jarvis confirms an event the site can listen for.
 4. Tag Google Business Profile links with `utm_source=google`,
    `utm_medium=organic`, `utm_campaign=gbp` so map listing visits are
    separable from web search.
-5. Pull the weekly online-booking count from Jarvis reporting, and ask Jarvis
-   support whether the scheduler embed can emit a booking-complete
-   `postMessage` the site could forward as a GA4 event.
+5. Reconcile weekly request totals with office-confirmed appointments.
 
 The production Content-Security-Policy in `next.config.ts` allows GA4 script
 and collection origins (`www.googletagmanager.com`, `*.google-analytics.com`,
@@ -226,10 +219,10 @@ Do not add form values, names, email addresses, phone numbers, treatment or
 appointment reasons, notes, `utm_term`/`utm_content`, other query parameters,
 or user IDs to GA4, and do not send campaign parameters on any hit but the
 landing hit. The only custom events besides grouped page views are
-`phone_click` and `email_click` from `trackAllowedEvent` in
+`phone_click`, `sms_click`, `scheduler_link_click` and `email_click` from `trackAllowedEvent` in
 `src/lib/analytics.ts` (event name only, no properties), and `generate_lead`
-from `trackGenerateLead` after a successful contact Formspree response
-(`form_type: "contact"` and the grouped `page_path` only). Formspree remains
+from `trackGenerateLead` after an accepted Formspree response
+(`form_type` of `contact` or `appointment_request` and the grouped `page_path` only). Formspree remains
 the contact-form source of truth.
 
 The stream's Enhanced Measurement settings were verified on September 1, 2026.

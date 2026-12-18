@@ -18,11 +18,11 @@ export const ANALYTICS_EVENTS = {
   emailClick: "Email Click",
   generateLead: "generate_lead",
   schedulerLinkClick: "scheduler_link_click",
-  jarvisBookingStart: "jarvis_booking_start",
 } as const;
 
 export const GENERATE_LEAD_FORM_TYPES = {
   contact: "contact",
+  appointment_request: "appointment_request",
 } as const;
 
 export type GenerateLeadFormType =
@@ -42,7 +42,6 @@ export const GOOGLE_ANALYTICS_EVENT_NAMES: Record<AllowedAnalyticsEvent, string>
   "Email Click": "email_click",
   generate_lead: "generate_lead",
   scheduler_link_click: "scheduler_link_click",
-  jarvis_booking_start: "jarvis_booking_start",
 };
 
 const allowedAnalyticsEvents = new Set<string>(Object.values(ANALYTICS_EVENTS));
@@ -103,13 +102,14 @@ export function trackContactLinkClick(target: EventTarget | null) {
 }
 
 /**
- * GA4 recommended lead event for a successful contact Formspree response.
+ * GA4 recommended lead event for a successful Formspree response.
  * Only `form_type` and the grouped `page_path` are sent — never name, email,
  * phone, message, topic, or attribution fields.
  */
 export function trackGenerateLead(formType: GenerateLeadFormType) {
   switch (formType) {
     case GENERATE_LEAD_FORM_TYPES.contact:
+    case GENERATE_LEAD_FORM_TYPES.appointment_request:
       break;
     default: {
       const _exhaustive: never = formType;
@@ -210,7 +210,7 @@ export function sanitizeVercelAnalyticsEvent(
   }
 }
 
-/** Counts an on-site scheduler link click without sending its URL or query. */
+/** Counts a request page link click without sending its URL or query. */
 export function trackSchedulerLinkClick(href: string | null | undefined) {
   if (!href || typeof window === "undefined") return false;
   try {

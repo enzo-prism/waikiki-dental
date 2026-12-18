@@ -27,7 +27,7 @@ export function RequestSuccess({
 
   return (
     <div
-      className="card p-8 text-center shadow-soft sm:p-12"
+      className="card p-4 text-center min-[375px]:p-6 shadow-soft sm:p-12"
       role="status"
       aria-live="polite"
     >
@@ -37,7 +37,7 @@ export function RequestSuccess({
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="mt-6 font-serif text-3xl font-medium tracking-tight text-ink outline-none"
+        className="mt-6 scroll-mt-28 font-serif text-3xl font-medium tracking-tight text-ink outline-none"
       >
         {title}
       </h2>
@@ -57,7 +57,7 @@ export function RequestSuccess({
       ) : null}
 
       <div className="mt-8 flex justify-center">
-        <a href={site.phoneHref} className="btn btn-outline">
+        <a href={site.phoneHref} className="btn btn-outline px-3">
           <PhoneCall className="size-4" aria-hidden="true" />
           Need help? Call {site.phone}
         </a>

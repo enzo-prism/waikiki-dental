@@ -53,7 +53,7 @@ function buildLlmsFullTxt() {
     `- Address: ${site.address}`,
     `- Phone / Text: ${site.phone}`,
     `- Email: ${site.email}`,
-    `- Routine online booking: ${absoluteUrl(scheduleHref)}`,
+    `- Routine appointment requests (front desk confirms by call, text or email): ${absoluteUrl(scheduleHref)}`,
     "- IV & oral sedation consultations: call or text (916) 772-6248 directly.",
     `- Weekday Hours: ${hours.map(([day, range]) => `${day}: ${range}`).join(" | ")}`,
     `- Payment: ${paymentOptions.items.join(", ")}. ${mediCalNotice}`,

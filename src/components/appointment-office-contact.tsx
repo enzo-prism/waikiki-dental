@@ -3,26 +3,52 @@ import { site } from "@/lib/site";
 
 export function AppointmentOfficeContact() {
   return (
-    <aside className="rounded-2xl border border-line bg-cream p-6 sm:p-7">
-      <p className="eyebrow">Prefer to reach us directly?</p>
-      <p className="mt-3 text-pretty leading-7 text-ink-muted">
-        Call, text, or email our Roseville front desk and we will be glad to
-        help find a time that works for you.
-      </p>
-      <div className="mt-6 flex flex-col gap-3">
-        <a href={site.phoneHref} className="btn btn-outline w-full">
-          <Phone className="size-4" aria-hidden="true" />
-          Call {site.phone}
+    <nav
+      aria-label="Contact the front desk"
+      className="mt-3 flex flex-wrap gap-1.5 lg:mt-7 lg:flex-col lg:items-start"
+    >
+      {[
+        {
+          icon: Phone,
+          label: "Call",
+          detail: site.phone,
+          href: site.phoneHref,
+        },
+        {
+          icon: MessageSquare,
+          label: "Text",
+          detail: "the office",
+          href: site.smsHref,
+        },
+        {
+          icon: Mail,
+          label: "Email",
+          detail: site.email,
+          href: site.emailHref,
+        },
+      ].map(({ icon: Icon, label, detail, href }) => (
+        <a
+          key={label}
+          href={href}
+          aria-label={
+            label +
+            (label === "Call" ? " now at " : " us at ") +
+            (label === "Email" ? site.email : site.phone)
+          }
+          className="group flex min-h-11 flex-1 items-center justify-center gap-1 rounded-full border border-line-strong px-1 max-[359px]:text-[13px] text-sm font-semibold text-ocean-700 hover:bg-cream lg:gap-3 lg:border-0 lg:px-0 lg:text-base lg:hover:bg-transparent"
+        >
+          <span className="lg:grid lg:size-10 lg:place-items-center lg:rounded-full lg:bg-cream lg:group-hover:bg-ocean-100">
+            <Icon aria-hidden="true" className="size-4 lg:size-5" />
+          </span>
+          <span className="group-hover:underline group-hover:underline-offset-4">
+            {label}
+            <span className="lg:hidden">
+              {label === "Call" ? " now" : " us"}
+            </span>
+            <span className="hidden lg:inline"> {detail}</span>
+          </span>
         </a>
-        <a href={site.smsHref} className="btn btn-outline w-full">
-          <MessageSquare className="size-4" aria-hidden="true" />
-          Text the office
-        </a>
-        <a href={site.emailHref} className="btn btn-outline w-full">
-          <Mail className="size-4" aria-hidden="true" />
-          {site.email}
-        </a>
-      </div>
-    </aside>
+      ))}
+    </nav>
   );
 }

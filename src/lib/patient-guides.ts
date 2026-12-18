@@ -165,7 +165,7 @@ export const patientGuides: PatientGuide[] = [
       {
         question: "How do I schedule a sedation consultation in Roseville?",
         answer:
-          "Call or text our Roseville front desk at (916) 772-6248 and ask for a sedation consultation. Our front desk arranges sedation consultations directly; the online scheduler is for routine visits.",
+          "Call or text our Roseville front desk at (916) 772-6248 and ask for a sedation consultation. Our front desk arranges sedation consultations directly.",
       },
     ],
     relatedLinks: [
@@ -231,7 +231,7 @@ export const patientGuides: PatientGuide[] = [
     sections: [
       {
         heading: "Step 1: Call or text our Roseville front desk",
-        body: "IV sedation consultations are arranged directly by our front desk at (916) 772-6248 rather than through the routine online booking calendar. Let our team know you are interested in sedation dentistry, ask whether there is a consultation fee and what it covers, and tell us anything that makes dental visits stressful for you.",
+        body: "IV sedation consultations are arranged directly by our front desk at (916) 772-6248. Let our team know you are interested in sedation dentistry, ask whether there is a consultation fee and what it covers, and tell us anything that makes dental visits stressful for you.",
       },
       {
         heading: "Step 2: An unhurried consultation with zero pressure",
@@ -1049,7 +1049,7 @@ export const patientGuides: PatientGuide[] = [
       },
       {
         heading: "Tell our Roseville team before you arrive",
-        body: "You never have to apologize for gagging. Mention it when booking online or when calling/texting (916) 772-6248 so our team prepares extra time and starts with an easy conversation before putting anything near your teeth.",
+        body: "You never have to apologize for gagging. Mention it when you call (916) 772-6248 so our team prepares extra time and starts with an easy conversation before putting anything near your teeth.",
       },
     ],
     questions: [

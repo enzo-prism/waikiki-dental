@@ -115,8 +115,8 @@ message for processing; it does not prove clinic inbox delivery. Set
 want a separate inbox. Never commit Formspree account tokens or private
 credentials.
 
-Online booking lives on `/request-appointment/` as a Jarvis iframe. It does
-not post to Formspree.
+Appointment requests use the same default endpoint with a separate subject and
+`form_type: "appointment_request"`. The front desk confirms each visit.
 
 For each contact-form release, use an approved synthetic request to verify
 Formspree inbox receipt, intended office notification, Reply-To behavior, spam
@@ -131,7 +131,7 @@ privacy boundaries, the delivery checklist, and the production release process.
 
 One coral scheduling verb. Do not add a third solid button.
 
-- **Request Appointment** (coral) → `/request-appointment/` (Jarvis embed).
+- **Request Appointment** (coral) → `/request-appointment/` (Formspree request).
   Header at `lg+`, sticky mobile bar, navy homepage appointment card, interior
   `BookStrip`.
 - **Call or text** (outline) → `tel:` the Roseville office.
@@ -143,8 +143,8 @@ live in `src/components/site-chrome.tsx` and `src/components/site-nav.tsx`.
 
 ## Key features
 
-- **Appointment booking** (`/request-appointment/`) — the practice’s Jarvis
-  scheduler plus office phone and email. Header and mobile CTAs still point
+- **Appointment requests** (`/request-appointment/`) — reply preference, optional
+  weekday and time of day, and direct call, text and email links. Header and mobile CTAs still point
   here.
 - **Contact form** — topic and reply chips, privacy confirmation, honeypot, and
   live Formspree delivery with honest success/error states.
@@ -197,7 +197,7 @@ live Formspree form.
 ## Notes
 
 The site preserves Waikiki Dental's public content facts: Roseville address,
-phone, online booking page, doctor bio, service menu, new-patient info, hours,
+phone, appointment request page, doctor bio, service menu, new-patient info, hours,
 and testimonials. The service menu was last confirmed with the practice on
 September 23, 2026: no dental bonding, and traditional (not same-day) crowns. `waikikidental.com` is the live canonical production domain
 and matches `site.baseUrl`.

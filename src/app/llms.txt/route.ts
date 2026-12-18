@@ -47,7 +47,7 @@ function buildLlmsTxt() {
     `- Address: ${site.address}`,
     `- Phone (call or text): ${site.phone}`,
     `- Email: ${site.email}`,
-    `- Online booking (routine visits): ${absoluteUrl(scheduleHref)}`,
+    `- Routine appointment requests (front desk confirms by call, text or email): ${absoluteUrl(scheduleHref)}`,
     "- IV & oral sedation consultations: call or text the Roseville front desk at (916) 772-6248.",
     `- Hours: ${hours.map(([day, range]) => `${day} ${range}`).join("; ")}`,
     `- Communities served: Roseville, ${localAreas.map((area) => area.city).join(", ")}`,

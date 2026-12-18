@@ -46,7 +46,7 @@ describe("practice-confirmed service menu", () => {
     );
   });
 
-  it("keeps appointment CTAs on the on-site Jarvis page", () => {
+  it("keeps appointment CTAs on the on-site request page", () => {
     assert.equal(scheduleHref, "/request-appointment/");
     assert.equal(canonicalPageRoutes.includes("request-appointment"), true);
   });

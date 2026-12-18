@@ -653,7 +653,7 @@ function ReturningPatientPlannerWidget() {
   const firstStep =
     comfort === "iv" || comfort === "oral"
       ? `Call or text our Roseville front desk at ${site.phone} and ask for a calm sedation consultation. We send paperless forms ahead of time so you skip waiting-room paperwork.`
-      : "Request a routine new-patient visit online at /request-appointment/ and note that it has been a while—we send paperless intake forms ahead of time so arrival feels easy.";
+      : "Request a routine new-patient visit online at /request-appointment/ and let us know how long it has been when we contact you to confirm. We send paperless intake forms ahead of time so arrival feels easy.";
 
   const visitOne =
     priority === "pain"

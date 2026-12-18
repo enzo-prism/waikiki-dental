@@ -60,7 +60,7 @@ const staticPages: Record<
   },
   "contact-waikiki-dental": {
     title: "Contact Waikiki Dental in Roseville, CA",
-    description: `Contact Waikiki Dental at 1271 Pleasant Grove Blvd in Roseville, CA. Call or text ${site.phone}, book online, or check Monday to Friday office hours.`,
+    description: `Contact Waikiki Dental at 1271 Pleasant Grove Blvd in Roseville, CA. Call or text ${site.phone}, request a visit, or check Monday to Friday office hours.`,
   },
   orthodontics: {
     title: "Orthodontics & Invisalign in Roseville",

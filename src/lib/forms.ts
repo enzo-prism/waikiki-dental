@@ -176,3 +176,35 @@ export async function submitFormspree(
     window.clearTimeout(timeout);
   }
 }
+
+export type AppointmentReply = "Call" | "Text" | "Email";
+
+export function buildAppointmentFormspreePayload(input: {
+  name: string;
+  reply: AppointmentReply;
+  contact: string;
+  day: string;
+  time: string;
+}) {
+  const contact = input.contact.trim();
+  const name = input.name.trim();
+  return {
+    subject: "Appointment request — Waikiki Dental",
+    form_type: "appointment_request",
+    source: "Waikiki Dental appointment request",
+    name,
+    ...(input.reply === "Email" ? { email: contact } : { phone: contact }),
+    reply_preference: input.reply,
+    preferred_day: input.day,
+    preferred_time: input.time,
+    contact_consent: "Yes",
+    message: [
+      "APPOINTMENT REQUEST — awaiting office confirmation",
+      `Name: ${name}`,
+      `Reply by: ${input.reply} — ${contact}`,
+      `Preferred visit: ${input.day}, ${input.time}`,
+      "Please contact the patient to agree on a date and time.",
+    ].join("\n"),
+    _gotcha: "",
+  };
+}

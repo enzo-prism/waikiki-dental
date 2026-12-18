@@ -21,7 +21,7 @@ for (const width of [390, 1280]) {
         const hero = page.locator("main section").first();
         await expect(hero.getByRole("link", { name: /Call .* for a sedation consultation/ })).toHaveAttribute("href", "tel:+19167726248");
         await expect(hero.getByRole("link", { name: /Text the office at/ })).toHaveAttribute("href", "sms:+19167726248");
-        await expect(page.getByRole("link", { name: "Book a routine dental visit online" })).toHaveAttribute("href", "/request-appointment/");
+        await expect(page.getByRole("link", { name: "Request a routine dental visit" })).toHaveAttribute("href", "/request-appointment/");
         const request = width < 1024
           ? page.locator(".fixed.inset-x-0.bottom-0").getByRole("link", { name: "Consultation contacts" })
           : hero.getByRole("link", { name: "Consultation contacts" });
@@ -30,9 +30,9 @@ for (const width of [390, 1280]) {
         await expect(consult).toBeInViewport();
         await expect(consult.getByRole("link", { name: /Text the office at/ })).toHaveAttribute("href", "sms:+19167726248");
         await expect(consult.getByRole("link", { name: /Call .* for a sedation consultation/ })).toHaveAttribute("href", "tel:+19167726248");
-        await consult.getByRole("link", { name: "Book a routine visit online" }).click();
+        await consult.getByRole("link", { name: "Request a routine visit" }).click();
         await expect(consult).toBeHidden();
-        await expect(page.locator("iframe[data-jarvis-scheduler]")).toBeInViewport();
+        await expect(page.getByRole("form", { name: "Request an appointment" })).toBeInViewport();
         await page.getByRole("link", { name: "Call or text the front desk", exact: true }).click();
         await expect(consult).toBeInViewport();
         await page.goto(path);

@@ -804,7 +804,7 @@ export const officeHoursSummary = hours
 export const newPatientQuestions = [
   {
     question: "Are you accepting new patients?",
-    answer: `Yes. We welcome new patients from Roseville and nearby communities. Book online or call ${site.phone}, and let us know if dental anxiety has kept you away so we can plan an easier first visit.`,
+    answer: `Yes. We welcome new patients from Roseville and nearby communities. Request a visit online or call ${site.phone}, and let us know if dental anxiety has kept you away so we can plan an easier first visit.`,
   },
   {
     question: "Does Waikiki Dental accept Medi-Cal?",
@@ -842,7 +842,7 @@ export const emergency = {
   href: "/dental-emergencies/",
 };
 
-/* On-site booking page: Jarvis embed plus office phone and email. */
+/* Appointment requests are confirmed by the front desk. */
 export const scheduleHref = "/request-appointment/";
 export const sedationContactId = "sedation-consultation";
 export const sedationConsultHref = scheduleHref + "#" + sedationContactId;
@@ -984,7 +984,7 @@ export const canonicalPageRoutes = [
 export const pageRoutes = canonicalPageRoutes;
 
 /** Last substantive update for the site-wide text index. Sitemap dates are independent. */
-export const siteLastUpdated = "2026-12-10";
+export const siteLastUpdated = "2026-12-18";
 
 /* ------------------------------------------------------------------ *
  * Imagery — self-hosted in /public/media for fast, reliable LCP.

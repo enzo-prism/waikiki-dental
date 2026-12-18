@@ -10,13 +10,13 @@ function directive(policy: string, name: string) {
 }
 
 describe("next.config security headers", () => {
-  it("builds a CSP that blocks framing and allows only GA4, Formspree, and Jarvis", () => {
+  it("builds a CSP that blocks framing and allows only GA4 and Formspree", () => {
     const policy = contentSecurityPolicy();
 
     assert.equal(directive(policy, "frame-ancestors"), "frame-ancestors 'none'");
     assert.equal(
       directive(policy, "frame-src"),
-      "frame-src https://schedule.jarvisanalytics.com",
+      "frame-src 'none'",
     );
     assert.equal(directive(policy, "object-src"), "object-src 'none'");
     assert.equal(directive(policy, "default-src"), "default-src 'self'");

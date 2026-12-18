@@ -1,6 +1,6 @@
 # Project status
 
-Last reviewed: December 9, 2026
+Last reviewed: December 18, 2026
 
 ## Current production baseline
 
@@ -81,8 +81,8 @@ Last reviewed: December 9, 2026
   crowns, and Dental Bonding retired because it is not offered.
   `/dental-bonding/` redirects to the services hub, and the old CEREC URL
   redirects to `/dental-crowns/`. Same-day/CEREC crowns stay unpublished.
-- `/request-appointment/` embeds the practice’s Jarvis scheduler, with office
-  phone and email beside it. The retired on-site request form is gone.
+- `/request-appointment/` uses Formspree for front desk review, with direct
+  call, text and email options. The office confirms each visit.
 - Searchable, filterable Google reviews page plus high-homepage rating and
   review-theme proof.
 - Corrected button navigation so normal CTA clicks do not jump visitors to the
@@ -202,7 +202,7 @@ engineering work that is intentionally deferred.
   location, fixed title, and empty referrer. The CSP allows GA4 (including
   `www.google.com/g/collect`) and Formspree; verified with zero violations
   against a production build served as `waikikidental.com`.
-- `/request-appointment/` is static: Jarvis iframe plus office phone/email.
+- `/request-appointment/` is static with a Formspree request and direct office contacts.
 - Accessibility: visible two-tone focus outline on every control (≥3:1 on
   cream and navy, survives forced colors); per-field `aria-invalid` /
   `aria-describedby` and error/success focus management on the contact form;

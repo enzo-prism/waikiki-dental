@@ -440,7 +440,7 @@ function SedationServicePage({ service }: { service: Service }) {
             <a href={sedationConsultHref} className="btn btn-sunset">Consultation contacts</a>
             <SedationContactActions />
           </div>
-          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4">Book a routine dental visit online</Link>
+          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4">Request a routine dental visit</Link>
         </div>
       </section>
     </>
@@ -1517,7 +1517,7 @@ export function OralSedationPage() {
             <SedationContactActions />
           </div>
           <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4">
-            Book a routine dental visit online
+            Request a routine dental visit
           </Link>
         </div>
       </section>

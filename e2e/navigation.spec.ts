@@ -59,6 +59,6 @@ test.describe("touch navigation", () => {
     await menu.getByRole("link", { name: "Request Appointment" }).tap();
     await expect(page).toHaveURL(/\/request-appointment\/$/);
     await expect(menu).toBeHidden();
-    await expect(page.getByRole("complementary").getByRole("link", { name: "Text the office" })).toHaveAttribute("href", "sms:+19167726248");
+    await expect(page.getByRole("navigation", {name: "Contact the front desk"}).getByRole("link", { name: /Text us/ })).toHaveAttribute("href", "sms:+19167726248");
   });
 });

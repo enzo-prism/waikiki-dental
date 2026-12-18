@@ -286,7 +286,7 @@ export default async function PatientToolPage({ params }: Props) {
               href={scheduleHref}
               className="mt-5 inline-block text-sm font-semibold text-ocean-700 underline underline-offset-4"
             >
-              Book a routine dental visit online
+              Request a routine dental visit
             </Link>
           </div>
         </section>

@@ -60,9 +60,9 @@ export const localAreas: LocalAreaPageData[] = [
           "Yes. Any patient receiving monitored IV sedation or oral conscious sedation must arrange for a responsible adult to drive them home to Granite Bay and remain with them during recovery.",
       },
       {
-        question: "Can Granite Bay patients book routine exams and cleanings online?",
+        question: "How can Granite Bay patients request an exam or cleaning?",
         answer:
-          "Yes. Use our online scheduler at /request-appointment/ for routine cleanings, exams, and general visits. For IV sedation consultations, call or text our Roseville front desk at (916) 772-6248.",
+          "Send a request at /request-appointment/. Our team will contact you to confirm a time. For IV sedation consultations, call or text our Roseville front desk at (916) 772-6248.",
       },
       {
         question: "What payment and insurance options do you accept for Granite Bay patients?",
@@ -137,7 +137,7 @@ export const localAreas: LocalAreaPageData[] = [
       {
         question: "How do Rocklin patients schedule an IV sedation consultation?",
         answer:
-          "Call or text our front desk at (916) 772-6248 and ask for an IV sedation consultation. Our online scheduler is reserved for routine visits.",
+          "Call or text our front desk at (916) 772-6248 and ask for an IV sedation consultation.",
       },
     ],
     relatedGuides: [

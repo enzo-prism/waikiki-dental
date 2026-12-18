@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import {
   FORMSPREE_ENDPOINT,
+  buildAppointmentFormspreePayload,
   buildContactFormspreePayload,
   isAcceptedFormspreeSuccess,
   isEmail,
@@ -55,6 +56,20 @@ describe("contact validation helpers", () => {
 });
 
 describe("Formspree payload contracts", () => {
+  it("keeps the office request separate from general messages and omits other details", () => {
+    const payload = buildAppointmentFormspreePayload({
+      name: " Test Visitor ", reply: "Text", contact: " (916) 555-0123 ",
+      day: "Any day", time: "Morning",
+    });
+    assert.equal(payload.name, "Test Visitor");
+    assert.equal(payload.phone, "(916) 555-0123");
+    assert.equal("email" in payload, false);
+    assert.equal(payload.form_type, "appointment_request");
+    assert.match(payload.message, /awaiting office confirmation/);
+    assert.match(payload.message, /Reply by: Text/);
+    assert.match(payload.message, /Any day, Morning/);
+  });
+
   it("builds a contact payload with reply routing and no empty optional phone", () => {
     const payload = buildContactFormspreePayload({
       topicLabel: "Office question",

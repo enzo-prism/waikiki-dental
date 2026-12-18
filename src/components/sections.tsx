@@ -503,8 +503,8 @@ export function VisitPanel({
             title="Starting is simpler than you think."
             body={
               showForm
-                ? "Schedule online, call or text our front desk, or send a quick note below. You will find us on Pleasant Grove Boulevard in Roseville, serving Granite Bay, Rocklin, and Lincoln."
-                : "Schedule your visit online, or call and text our front desk directly. You will find us on Pleasant Grove Boulevard in Roseville, minutes from Granite Bay, Rocklin, and Lincoln."
+                ? "Request a visit online, call or text our front desk, or send a quick note below. You will find us on Pleasant Grove Boulevard in Roseville, serving Granite Bay, Rocklin, and Lincoln."
+                : "Request a visit online, or call or text our front desk directly. You will find us on Pleasant Grove Boulevard in Roseville, minutes from Granite Bay, Rocklin, and Lincoln."
             }
             headingLevel={headingLevel}
           />
@@ -576,7 +576,7 @@ export function VisitPanel({
 
           {showForm ? (
             <p className="mt-6 text-sm text-ink-muted">
-              Ready to book your visit?{" "}
+              Ready for a visit?{" "}
               <Link
                 href={scheduleHref}
                 className="font-semibold text-ocean-700 underline-offset-4 hover:underline"
@@ -608,7 +608,7 @@ export function VisitPanel({
                 Start with a simple conversation.
               </h3>
               <p className="mt-4 max-w-md text-pretty leading-8 text-cream/75">
-                Choose a time online, or call and text our Roseville office
+                Send a request anytime, or call or text our Roseville office
                 directly. Our team will confirm your appointment and answer any
                 questions ahead of your visit.
               </p>
@@ -637,8 +637,7 @@ export function BookStrip() {
             Whenever you are ready.
           </h2>
           <p className="mt-2 max-w-xl text-ink-muted">
-            Book your visit online or call and text our Roseville front desk. No
-            pressure, no rush.
+            Send a request anytime, or call or text our Roseville front desk.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">

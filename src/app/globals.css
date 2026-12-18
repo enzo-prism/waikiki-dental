@@ -230,22 +230,6 @@
   }
 }
 
-/* Appointment scheduler — gentle step transition (neutralized by the
-   reduced-motion rule above). */
-@keyframes wd-step {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.step-pane {
-  animation: wd-step 0.28s ease both;
-}
-
 /* ------------------------------------------------------------------ *
  * Seasonal layer (December, "Mele Kalikimaka") — see AGENTS.md
  * "Seasonal layer". Everything here is keyed off <html data-wd-season>,

@@ -8,7 +8,7 @@ the site.
 
 | Form | Current state | Delivery path |
 | --- | --- | --- |
-| Online booking | Live Jarvis embed on `/request-appointment/` | `https://schedule.jarvisanalytics.com` (CSP `frame-src`) |
+| Appointment request | `/request-appointment/` | Browser JSON `POST` to `https://formspree.io/f/xeajvpnb` |
 | General contact | Live | Browser JSON `POST` to `https://formspree.io/f/xeajvpnb` (override with `NEXT_PUBLIC_FORMSPREE_CONTACT_ENDPOINT`) |
 
 The Formspree endpoint lives in `src/lib/forms.ts` as `FORMSPREE_ENDPOINT`.
@@ -17,9 +17,15 @@ Contact submissions use `subject: "Contact message — Waikiki Dental"` and
 `NEXT_PUBLIC_FORMSPREE_CONTACT_ENDPOINT` to a dedicated Formspree form to
 split contact from any leftover shared-inbox history.
 
-`/request-appointment/` is the Jarvis scheduler plus office phone and email.
-The retired on-site request form is gone. Coral **Request Appointment** CTAs
-still route there.
+## Appointment request contract
+
+The request form sends the name, chosen reply method, just the associated
+phone number or email, consent and optional weekday and time-of-day preferences.
+The office receives `Appointment request — Waikiki Dental` with
+`form_type: "appointment_request"`. No notes, reason, ad attribution or
+specific slot are collected. Only a successful HTTP response with JSON
+`ok: true` shows the sent state. The office confirms the appointment separately.
+Keep direct call, text and email links available if the form is unavailable.
 
 ## Contact form contract
 
@@ -53,7 +59,7 @@ insurance IDs, payment details, or other sensitive information. Keep that
 warning and the minimal-data payload unless the practice has explicitly
 approved a compliant data-handling setup and vendor agreement.
 
-Routine engineering verification must not submit the live contact form. A real
+Routine engineering verification must not submit either live form. A real
 inbox delivery test creates an external message and must be deliberate, use
 approved test data, and be coordinated with the clinic.
 
