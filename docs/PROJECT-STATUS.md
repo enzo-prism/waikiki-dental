@@ -1,6 +1,6 @@
 # Project status
 
-Last reviewed: December 18, 2026
+Last reviewed: December 22, 2026
 
 ## Current production baseline
 
@@ -17,6 +17,12 @@ Last reviewed: December 18, 2026
 - Vercel project: `waikiki-dental-preview`
 - Scheduling: every appointment CTA remains on-site at
   `/request-appointment/`; no legacy booking-system links are permitted
+
+## December 22, 2026 design review (pending release)
+
+- Checked every page from 280px to 2560px in Chromium and at 447px, 820px and 1280px in WebKitGTK (Safari's engine), with the seasonal layer on and off. Firefox was not run.
+- Fixed contact form alignment and padding, two-line buttons, comparison tables on phones, the phone menu on short and sideways screens, disclosure chevrons, review card spacing, stretched homepage and IV sedation panels, and the seasonal palm covering the greeting below 360px.
+- Layout regressions are covered by `e2e/layout.spec.ts`.
 
 ## December 9, 2026 SEO & AEO v2 release
 

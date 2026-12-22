@@ -322,7 +322,7 @@ export function MobileMenu() {
       aria-label="Site navigation"
       className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-cream text-ink lg:hidden"
     >
-      <div className="wrap-wide flex items-center justify-between py-4">
+      <div className="wrap-wide flex items-center justify-between py-4 short:py-2">
         <span className="flex items-center gap-3">
           <span className="grid size-10 place-items-center rounded-full bg-ocean-50 text-sunset-600">
             <Hibiscus size={26} />
@@ -342,9 +342,9 @@ export function MobileMenu() {
 
       <nav
         aria-label="Mobile"
-        className="wrap-wide relative flex-1 overflow-y-auto py-6"
+        className="wrap-wide relative flex-1 overflow-y-auto overscroll-contain py-6 short:py-2"
       >
-        <ul className="grid gap-1">
+        <ul className="grid gap-1 short:gap-x-8 short:gap-y-0 landscape-phone:grid-cols-2">
           {links.map((item) => {
             const active = isCurrent(item.href, pathname);
             return (
@@ -353,7 +353,7 @@ export function MobileMenu() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`block border-b border-line py-4 font-serif text-3xl font-medium tracking-tight transition hover:pl-2 hover:text-ocean-700 ${
+                  className={`block border-b border-line py-4 font-serif text-3xl font-medium tracking-tight short:py-2 short:text-2xl transition hover:pl-2 hover:text-ocean-700 ${
                     active ? "text-ocean-700" : "text-ink"
                   }`}
                 >
@@ -366,7 +366,7 @@ export function MobileMenu() {
             <Link
               href={emergency.href}
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center gap-2 py-4 text-sm font-semibold text-sunset-700"
+              className="mt-2 inline-flex items-center gap-2 py-4 short:mt-0 short:py-3 text-sm font-semibold text-sunset-700"
             >
               <HeartPulse className="size-4" aria-hidden="true" />
               {emergency.label}
@@ -375,7 +375,7 @@ export function MobileMenu() {
         </ul>
       </nav>
 
-      <div className="wrap-wide relative grid gap-2 pb-[max(2rem,env(safe-area-inset-bottom,0px))] pt-2">
+      <div className="wrap-wide relative grid gap-2 pb-[max(2rem,env(safe-area-inset-bottom,0px))] pt-2 short:pb-[max(1rem,env(safe-area-inset-bottom,0px))] landscape-phone:grid-cols-2">
         <Link
           href={scheduleHref}
           onClick={() => setOpen(false)}

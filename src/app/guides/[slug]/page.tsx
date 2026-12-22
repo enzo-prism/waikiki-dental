@@ -215,7 +215,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
               <p className="eyebrow text-ocean-600">Next steps in Roseville</p>
               <nav
                 aria-label="Related care pages"
-                className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700"
+                className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center"
               >
                 {guide.relatedLinks.map(({ href, label }) => (
                   <Link
@@ -235,8 +235,8 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                 Monday through Friday.
               </p>
               {guide.professionalRecord ? (
-                <p className="mt-3 inline-flex flex-wrap items-center gap-1.5 text-sm leading-7 text-ink-muted">
-                  <BadgeCheck className="size-4 text-ocean-600" aria-hidden="true" />
+                <p className="mt-3 flex items-start gap-2 text-sm leading-7 text-ink-muted">
+                  <BadgeCheck className="mt-1.5 size-4 text-ocean-600" aria-hidden="true" />
                   <span>
                     State license verification:{" "}
                     <a className="underline" href={guide.professionalRecord.href}>
@@ -259,7 +259,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
             <div className="mt-12">
               <Link
                 href="/guides/"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-ocean-700 underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean-700 underline underline-offset-4"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
                 Back to all Roseville patient guides

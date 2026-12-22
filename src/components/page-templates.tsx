@@ -412,7 +412,7 @@ function SedationServicePage({ service }: { service: Service }) {
               </Link>
             </div>
           </div>
-          <ul className="grid gap-4">
+          <ul className="grid gap-4 self-start">
             {service.highlights.map((highlight) => (
               <li
                 key={highlight}
@@ -956,7 +956,7 @@ export function OfficePage() {
                 />
               </div>
               <figcaption className="mt-3 text-xs text-ink-soft">
-                Waikiki Dental at {site.address} in Roseville, CA.
+                Waikiki Dental at {site.address}.
               </figcaption>
             </figure>
           </div>
@@ -1144,7 +1144,7 @@ export function TestimonialsPage() {
     <>
       <JsonLd />
       <section className="overflow-hidden bg-deep text-cream">
-        <div className="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
+        <div className="wrap grid grid-cols-1 gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
           <div>
             <Eyebrow className="text-gold-soft">
               {reviewStats.count} Google reviews · verified {reviewStats.verifiedOn}
@@ -1179,12 +1179,16 @@ export function TestimonialsPage() {
             <div className="flex flex-wrap items-end justify-between gap-5 border-b border-cream/15 pb-6">
               <div>
                 <p className="eyebrow text-gold-soft">Google rating</p>
-                <div className="mt-3 flex items-end gap-3">
+                <div className="mt-3 flex flex-wrap items-end gap-3">
                   <span className="font-serif text-7xl font-medium leading-none text-cream">
                     {rating}
                   </span>
                   <div className="pb-1.5">
-                    <div className="flex gap-1 text-gold-soft" aria-label={`${rating} out of 5 stars`}>
+                    <div
+                      role="img"
+                      aria-label={`${rating} out of 5 stars`}
+                      className="flex gap-1 text-gold-soft"
+                    >
                       {Array.from({ length: 5 }).map((_, index) => (
                         <Star key={index} className="size-4 fill-current" aria-hidden="true" />
                       ))}
@@ -1198,7 +1202,7 @@ export function TestimonialsPage() {
               </p>
             </div>
 
-            <div className="mt-6 grid gap-3" aria-label="Google review rating distribution">
+            <div role="group" className="mt-6 grid gap-3" aria-label="Google review rating distribution">
               {reviewDistribution.map((row) => (
                 <div key={row.stars} className="grid grid-cols-[2.75rem_1fr_2.25rem] items-center gap-3 text-xs">
                   <span className="text-cream/65">{row.stars} star</span>
@@ -1432,7 +1436,7 @@ export function OralSedationPage() {
               </Link>
             </div>
           ) : null}
-          <ul className="grid gap-4">
+          <ul className="grid gap-4 self-start">
             {highlights.map((highlight) => (
               <li
                 key={highlight}
@@ -1467,7 +1471,7 @@ export function OralSedationPage() {
           <div className="mt-6">
             <FaqList questions={guide.questions} />
           </div>
-          <nav aria-label="Explore sedation options" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700">
+          <nav aria-label="Explore sedation options" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center">
             {guide.links.map(({ href, label }) => (
               <Link className="underline underline-offset-4" key={href} href={href}>
                 {label}

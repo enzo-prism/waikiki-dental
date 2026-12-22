@@ -158,12 +158,12 @@ export default function GuidesHubPage() {
                       href={`/guides/${guide.slug}/`}
                       className="group card flex flex-col p-7 transition hover:border-ocean-300"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-600">
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-600">
                         <span className="inline-flex items-center gap-1.5">
                           <BookOpen className="size-3.5" aria-hidden="true" />
                           {guide.category}
                         </span>
-                        <span className="text-ink-soft">{guide.readingTime}</span>
+                        <span className="shrink-0 text-ink-soft">{guide.readingTime}</span>
                       </div>
                       <h3 className="mt-4 font-serif text-xl font-medium leading-snug tracking-tight text-ink">
                         {guide.title}

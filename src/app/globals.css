@@ -4,6 +4,10 @@
    (see "Seasonal layer" at the end of this file). */
 @custom-variant season (&:where(html[data-wd-season] *));
 
+/* Short screens: small phones, and phones turned sideways. */
+@custom-variant short (@media (max-height: 40rem));
+@custom-variant landscape-phone (@media (min-width: 30rem) and (max-height: 31rem));
+
 /* ------------------------------------------------------------------ *
  * Waikiki Dental — "Pacific Premium" design system
  * Anchored to the practice's real brand: royal Pacific blue (#0051ae
@@ -114,8 +118,18 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Disclosures draw their own chevron: Safari and Chrome disagree about the
+     native marker, and wrapped questions would run underneath it. */
+  summary {
+    list-style: none;
+  }
   summary::-webkit-details-marker {
     display: none;
+  }
+
+  /* Icons keep their size when the text beside them wraps. */
+  .lucide {
+    flex-shrink: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -136,6 +150,12 @@
   .wrap-wide {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
+  /* A single column may never grow past the screen, even with enlarged text.
+     Column utilities still win at their breakpoints. */
+  .wrap.grid,
+  .wrap-wide.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .eyebrow {
     @apply inline-flex flex-wrap items-center gap-2 font-sans text-[11px]
@@ -145,7 +165,7 @@
   /* Buttons — soft pills */
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full
-      px-6 text-sm font-semibold tracking-wide transition-all duration-200
+      px-6 py-2 text-center text-sm font-semibold tracking-wide transition-all duration-200
       active:translate-y-px;
   }
   /* Real outline + cream halo (see base :focus-visible) — ≥3:1 on cream
@@ -193,6 +213,9 @@
       placeholder:text-ink-soft focus:border-ocean-600 focus:bg-cream
       focus:ring-4 focus:ring-ocean-100 focus:inset-ring-1
       focus:inset-ring-ocean-600;
+  }
+  textarea.field {
+    @apply py-3;
   }
   .field[aria-invalid="true"] {
     @apply border-sunset-500 focus:border-sunset-600 focus:ring-sunset-100
@@ -1111,6 +1134,12 @@ html[data-wd-season] .wd-hero-wave {
 .wd-canopy {
   --canopy-w: clamp(196px, 54vw, 212px);
   height: calc(var(--canopy-w) * 0.75);
+}
+/* The narrowest phones: keep the palm clear of the greeting chip. */
+@media (max-width: 22.49rem) {
+  .wd-canopy {
+    --canopy-w: calc(100vw - 170px);
+  }
 }
 @media (min-width: 40rem) {
   .wd-canopy {
