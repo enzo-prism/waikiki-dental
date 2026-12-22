@@ -801,6 +801,34 @@ export const officeHoursSummary = hours
   .map(([day, range]) => `${day} ${range}`)
   .join("; ");
 
+/** Visible on the homepage and marked up as FAQPage there. */
+export const homeQuestions = [
+  {
+    question: "What does Waikiki Dental in Roseville do?",
+    answer:
+      "Waikiki Dental is a general dental office led by Dr. Narodovich, with a focus on IV sedation for anxious patients and dental implants. We also provide cleanings and exams, fillings, two-visit crowns, veneers, whitening, Invisalign, braces, and weekday emergency care.",
+  },
+  {
+    question: "Where is Waikiki Dental located?",
+    answer: `We are at ${site.address}, in Placer County. Despite the name, we are in California, not Hawaii. Patients also visit us from Rocklin, Granite Bay, and Lincoln.`,
+  },
+  {
+    question: "What are the office hours, and are you open on weekends?",
+    answer: `Our regular hours are ${hours
+      .filter(([, range]) => range !== "Closed")
+      .map(([day, range]) => `${day} ${range}`)
+      .join(", ")}. We are closed Saturday and Sunday.`,
+  },
+  {
+    question: "Can Waikiki Dental help if I am nervous about the dentist?",
+    answer: `Yes. Dr. Narodovich holds a California Moderate Sedation Permit (#44) and an Adult Oral Conscious Sedation Certificate (#1628). Call or text ${site.phone} to arrange a sedation consultation, where he reviews your health history and explains whether sedation is a good fit.`,
+  },
+  {
+    question: "How do I make an appointment?",
+    answer: `Send a request on our website, or call or text ${site.phone}. A request does not reserve a time. Our front desk will contact you to confirm one.`,
+  },
+];
+
 export const newPatientQuestions = [
   {
     question: "Are you accepting new patients?",
@@ -921,6 +949,24 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
   },
 };
 
+/**
+ * H1 text for service pages whose menu name is not what patients search for.
+ * Every service H1 ends with "in Roseville, CA": Google also has Roseville,
+ * Minnesota and Michigan to choose from.
+ */
+const serviceHeadings: Record<string, string> = {
+  "iv-sedation": "IV sedation dentistry",
+  "dental-emergencies": "Emergency Dentist",
+  veneers: "Porcelain Veneers",
+  "digital-x-ray": "Digital Dental X-Rays",
+  "early-dental-care": "Kids’ Dental Visits",
+  "cleanings-exams": "Dental Cleanings & Exams",
+};
+
+export function serviceHeading(service: Pick<Service, "slug" | "title">) {
+  return `${serviceHeadings[service.slug] ?? service.title} in Roseville, CA`;
+}
+
 export const contactTopics = [
   {
     key: "general",
@@ -984,7 +1030,7 @@ export const canonicalPageRoutes = [
 export const pageRoutes = canonicalPageRoutes;
 
 /** Last substantive update for the site-wide text index. Sitemap dates are independent. */
-export const siteLastUpdated = "2026-12-18";
+export const siteLastUpdated = "2026-12-22";
 
 /* ------------------------------------------------------------------ *
  * Imagery — self-hosted in /public/media for fast, reliable LCP.

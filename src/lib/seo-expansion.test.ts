@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { oralSedationGuide, visibleCareQuestions } from "./care-guides.ts";
 import { localAreas } from "./local-areas.ts";
-import { guideRoutes, patientGuides } from "./patient-guides.ts";
+import { guideRoutes, patientGuides, relatedPatientGuides } from "./patient-guides.ts";
 import { patientTools, toolRoutes } from "./patient-tools.ts";
 import {
   canonicalPageRoutes,
@@ -118,8 +118,8 @@ describe("oral conscious sedation page, patient guides, and interactive tools", 
     }
   });
 
-  it("keeps all 20 patient guides accurate, table-backed, unique, and within SERP limits", () => {
-    assert.equal(patientGuides.length, 20);
+  it("keeps all 24 patient guides accurate, table-backed, unique, and within SERP limits", () => {
+    assert.equal(patientGuides.length, 24);
     const slugs = new Set<string>();
     for (const guide of patientGuides) {
       assert.equal(slugs.has(guide.slug), false, `duplicate slug ${guide.slug}`);
@@ -169,6 +169,37 @@ describe("oral conscious sedation page, patient guides, and interactive tools", 
       }
       const qNames = guide.questions.map((q) => q.question);
       assert.equal(new Set(qNames).size, qNames.length, guide.slug);
+    }
+  });
+
+  it("claims a doctor review only for guides with a recorded review date", () => {
+    for (const guide of patientGuides) {
+      if (guide.reviewedOn) {
+        assert.ok(guide.reviewedOn <= guide.updatedOn, guide.slug);
+      }
+    }
+    assert.deepEqual(
+      patientGuides.filter((guide) => !guide.reviewedOn).map((guide) => guide.slug),
+      [
+        "dental-crown-fell-off-what-to-do",
+        "broken-bracket-or-poking-wire",
+        "teeth-whitening-options-compared",
+        "porcelain-veneers-vs-crowns",
+      ],
+    );
+  });
+
+  it("links every guide from at least one other guide and never to itself", () => {
+    const linked = new Set<string>();
+    for (const guide of patientGuides) {
+      const related = relatedPatientGuides(guide);
+      assert.equal(related.length, 3, guide.slug);
+      assert.ok(!related.includes(guide), guide.slug);
+      for (const item of related) linked.add(`/guides/${item.slug}/`);
+      for (const { href } of guide.relatedLinks) linked.add(href);
+    }
+    for (const guide of patientGuides) {
+      assert.ok(linked.has(`/guides/${guide.slug}/`), `${guide.slug} has no guide linking to it`);
     }
   });
 

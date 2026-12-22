@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: "Roseville Sedation & Dental Care Guides",
   description:
-    "Plain-language guides from Dr. Narodovich on IV sedation, oral sedation, dental implants, lab-made crowns, emergencies, and dental anxiety.",
+    "Plain-language guides from Waikiki Dental in Roseville, CA on IV sedation, implants, crowns, veneers, whitening, braces problems, and dental emergencies.",
   path: "/guides/",
 });
 
@@ -87,9 +87,9 @@ export default function GuidesHubPage() {
             Clear answers before your visit.
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-muted">
-            {patientGuides.length} straightforward guides reviewed by Dr. Narodovich
-            covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
-            lab-made crowns, urgent tooth symptoms, and written estimates across Roseville and
+            {patientGuides.length} straightforward guides from Dr. Narodovich&rsquo;s
+            Roseville office covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
+            lab-made crowns, veneers, whitening, urgent tooth symptoms, and written estimates across Roseville and
             Greater Sacramento.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -194,7 +194,7 @@ export default function GuidesHubPage() {
               />
             </span>
             <div>
-              <p className="eyebrow text-ocean-600">Reviewed by {doctor.name}</p>
+              <p className="eyebrow text-ocean-600">From the office of {doctor.name}</p>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-ink-muted">
                 Every guide reflects Waikiki Dental&rsquo;s verified Roseville clinical facts.
                 Explore{" "}

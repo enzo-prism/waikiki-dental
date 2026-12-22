@@ -1,11 +1,12 @@
 # Project status
 
-Last reviewed: December 18, 2026
+Last reviewed: December 22, 2026
 
 ## Current production baseline
 
 - Production: <https://waikikidental.com/>
 - Source of truth: GitHub `main`
+- December 22 search pass: quick answers and tables on the seven main treatment pages, four new guides (24 total, 64 sitemap URLs), homepage questions, topic-based guide links, and separate review and update dates for guides. Query baselines are in `ANALYTICS-SEARCH.md`.
 - December 9 baseline: SEO & AEO v2 expansion (60 sitemap URLs: 5 privacy-safe browser-only interactive patient planning tools under `/tools/`, 10 Placer & Greater Sacramento regional/demographic landing pages, 20 table-backed clinical AEO guides under `/guides/` with answer-first quick answers and `MedicalWebPage` + `SpeakableSpecification` schema, `/llms-full.txt` full Markdown corpus, explicit AI crawler allowlist in `robots.txt`, IndexNow verification + ping script, and live-verified Wikidata Q-IDs fixing 5 prior mismatches). Invisalign and crown listing titles/descriptions remain held steady for the active December 1 listing test.
 - December 7 baseline: Organic SEO & local footprint expansion (33 sitemap URLs: `/oral-sedation/`, 3 South Placer surrounding-city pages, `/guides/` + 6 clinical patient guides, entity disambiguation, homepage SVG payload reduction, footer heading hierarchy cleanup, and first-party photography on service/office pages).
 - November 23 baseline: IV sedation consultation requests use the Roseville office phone/text route (PR #27). PRs #24–26 added service guides, estimates, FAQ markup and search attribution.

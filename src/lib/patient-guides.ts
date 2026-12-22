@@ -51,6 +51,16 @@ const GUIDE_ENTITIES = {
     name: "Orthodontics",
     sameAs: "https://www.wikidata.org/wiki/Q118301",
   },
+  veneer: {
+    "@type": "Thing" as const,
+    name: "Dental veneer",
+    sameAs: "https://www.wikidata.org/wiki/Q1686140",
+  },
+  toothWhitening: {
+    "@type": "Thing" as const,
+    name: "Tooth whitening",
+    sameAs: "https://www.wikidata.org/wiki/Q143458",
+  },
   dentalEmergency: {
     "@type": "Thing" as const,
     name: "Dental emergency",
@@ -67,6 +77,12 @@ export type PatientGuide = {
   readingTime: string;
   publishedOn: string;
   updatedOn: string;
+  /**
+   * Date Dr. Narodovich last reviewed the guide. Leave it out until he has:
+   * the page then credits the practice and makes no review claim. Editing a
+   * guide changes `updatedOn` only.
+   */
+  reviewedOn?: string;
   summary: string;
   quickAnswer: string;
   intro: string;
@@ -75,9 +91,12 @@ export type PatientGuide = {
   questions: { question: string; answer: string }[];
   relatedLinks: { href: string; label: string }[];
   source: { href: string; label: string };
+  secondSource?: { href: string; label: string };
   professionalRecord?: { href: string; label: string; checked: string };
   about: GuideEntityRef[];
   isSedationTopic?: boolean;
+  /** Shows the office phone line right under the quick answer. */
+  isUrgentTopic?: boolean;
 };
 
 /**
@@ -96,6 +115,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Understand how monitored IV sedation compares with oral conscious sedation, who each option fits best, and what Dr. Narodovich reviews before recommending sedation.",
     quickAnswer:
@@ -196,6 +216,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Walk through every step of monitored IV sedation dentistry in Roseville so there are no surprises from your initial call through getting a ride home.",
     quickAnswer:
@@ -291,6 +312,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "A practical, zero-judgment walkthrough for Roseville, Granite Bay, Rocklin, and Lincoln adults ready to come back to dental care at their own pace.",
     quickAnswer:
@@ -381,6 +403,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Compare two-visit lab-crafted crowns with single-visit milled crowns so you know exactly how Waikiki Dental restores cracked or weakened teeth in Roseville.",
     quickAnswer:
@@ -470,6 +493,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "5 min read",
     publishedOn: "2026-12-07",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "See how dental implant treatment unfolds step by step in Roseville, how provider roles are clarified upfront, and how monitored IV sedation helps anxious patients.",
     quickAnswer:
@@ -560,6 +584,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-07",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "A transparent breakdown of the components inside a written dental implant or IV sedation estimate at Waikiki Dental—plus insurance, CareCredit, and Medi-Cal policies.",
     quickAnswer:
@@ -647,6 +672,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Clarify the clinical difference between moderate IV conscious sedation and hospital-level general anesthesia so you know what to expect at a dental office.",
     quickAnswer:
@@ -742,6 +768,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Plan your ride home, rest window, meals, and next-day schedule with a clear hour-by-hour recovery timeline after monitored IV sedation dentistry.",
     quickAnswer:
@@ -832,6 +859,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Understand why local numbing works alongside IV sedation, what awareness actually feels like, and how continuous monitoring protects your comfort.",
     quickAnswer:
@@ -917,6 +945,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Follow safe pre-visit fasting instructions and plan gentle, soft post-sedation foods for a smooth dental sedation day in Roseville.",
     quickAnswer:
@@ -1007,6 +1036,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "See how unhurried pacing, digital imaging, and verified oral or IV sedation help Roseville patients with strong gag reflexes complete care comfortably.",
     quickAnswer:
@@ -1070,6 +1100,7 @@ export const patientGuides: PatientGuide[] = [
       },
     ],
     relatedLinks: [
+      { href: "/guides/returning-to-the-dentist-after-years-away/", label: "Returning to the dentist after years away" },
       { href: "/iv-sedation/", label: "Monitored IV sedation in Roseville" },
       { href: "/oral-sedation/", label: "Adult oral conscious sedation" },
       { href: "/tools/dental-anxiety-quiz/", label: "Dental anxiety & comfort self-check" },
@@ -1092,6 +1123,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "5 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Walk through every phase of single or multiple dental implant treatment so you understand healing windows, temporary tooth options, and final crown placement.",
     quickAnswer:
@@ -1181,6 +1213,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "5 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "An honest side-by-side comparison of the three primary ways to replace a missing tooth so you can ask focused questions at your Roseville exam.",
     quickAnswer:
@@ -1269,11 +1302,12 @@ export const patientGuides: PatientGuide[] = [
     title: "Temporary Crown Fell Off? Exact Steps to Protect Your Tooth",
     seoTitle: "Temporary Crown Fell Off: What to Do",
     seoDescription:
-      "Lost a temporary or permanent dental crown? Follow calm step-by-step instructions to protect the tooth and call our Roseville dental office promptly.",
+      "Did your temporary crown come off? See how to protect the tooth, whether you can put it back on, what never to use as glue, and when to call a dentist.",
     category: "Restorative Care",
     readingTime: "3 min read",
     publishedOn: "2026-12-09",
-    updatedOn: "2026-12-09",
+    updatedOn: "2026-12-22",
+    reviewedOn: "2026-12-09",
     summary:
       "Stay calm if a temporary crown loosens between crown visits: learn how to protect the prepared tooth, what never to use, and when to call Roseville.",
     quickAnswer:
@@ -1322,6 +1356,16 @@ export const patientGuides: PatientGuide[] = [
     ],
     questions: [
       {
+        question: "Can I put my temporary crown back on myself?",
+        answer:
+          "Call your dentist first. They may say it is fine to use temporary dental cement from a pharmacy until your visit. Do not use superglue or any household adhesive, and do not force a crown that does not slide on easily.",
+      },
+      {
+        question: "What if my temporary crown falls off on a weekend?",
+        answer:
+          "Keep the crown in a clean container, chew on the other side, and brush the tooth gently. Waikiki Dental is closed on weekends, so call (916) 772-6248 when we reopen. Go to an emergency room if swelling is spreading or you have trouble breathing or swallowing.",
+      },
+      {
         question: "Is a fallen temporary crown an emergency room issue?",
         answer:
           "Usually no, unless there is severe facial swelling, fever, or trouble swallowing. Keep the crown safe, protect the tooth by chewing on the opposite side, and call our Roseville office promptly during weekday hours.",
@@ -1341,13 +1385,14 @@ export const patientGuides: PatientGuide[] = [
       { href: "/dental-crowns/", label: "Two-visit lab-made dental crowns" },
       { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
       { href: "/tools/dental-emergency-checker/", label: "Dental emergency triage checker" },
-      { href: "/guides/lab-made-crowns-vs-same-day-crowns/", label: "Two-visit lab crowns explained" },
+      { href: "/guides/dental-crown-fell-off-what-to-do/", label: "If it was a permanent crown" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
       label: "American Dental Association: dental crowns",
     },
     about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalEmergency],
+    isUrgentTopic: true,
   },
   {
     slug: "tooth-pain-after-dental-crown",
@@ -1358,7 +1403,8 @@ export const patientGuides: PatientGuide[] = [
     category: "Restorative Care",
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
-    updatedOn: "2026-12-09",
+    updatedOn: "2026-12-22",
+    reviewedOn: "2026-12-09",
     summary:
       "Distinguish normal short-term sensitivity after a crown appointment from a slightly high bite or deeper nerve irritation that needs an exam.",
     quickAnswer:
@@ -1411,6 +1457,16 @@ export const patientGuides: PatientGuide[] = [
     ],
     questions: [
       {
+        question: "Why does my crowned tooth hurt when I bite down?",
+        answer:
+          "A common reason is that the crown sits slightly high, so that tooth hits first. A dentist can check and adjust it. Pain when biting can also come from a crack or an irritated nerve, so call if it does not improve.",
+      },
+      {
+        question: "Can a tooth hurt years after getting a crown?",
+        answer:
+          "Yes. The tooth under a crown can still get decay, a crack, gum problems, or an infection. New pain in an older crowned tooth needs an exam and usually an X-ray to find the cause.",
+      },
+      {
         question: "How long does normal cold sensitivity last after a crown?",
         answer:
           "Mild sensitivity to cold often eases over several days to two weeks. If it worsens instead of fading, call your dentist for a quick check.",
@@ -1437,6 +1493,7 @@ export const patientGuides: PatientGuide[] = [
       label: "American Dental Association: dental crowns",
     },
     about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalRestoration],
+    isUrgentTopic: true,
   },
   {
     slug: "cracked-tooth-filling-vs-crown",
@@ -1448,6 +1505,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Learn how Dr. Narodovich evaluates enamel chips, fractured cusps, and hairline cracks to choose conservatively between a composite filling and a lab-made crown.",
     quickAnswer:
@@ -1537,6 +1595,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Understand why toothaches feel worse lying flat, what helps safely until morning, and which warning signs need immediate emergency care.",
     quickAnswer:
@@ -1610,6 +1669,7 @@ export const patientGuides: PatientGuide[] = [
       label: "American Dental Association: dental emergencies",
     },
     about: [GUIDE_ENTITIES.dentalEmergency, GUIDE_ENTITIES.dentistry],
+    isUrgentTopic: true,
   },
   {
     slug: "swollen-gum-or-cheek-dental-warning-signs",
@@ -1621,6 +1681,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Recognize localized gum swelling versus dangerous spreading facial infection so you get the right level of care fast.",
     quickAnswer:
@@ -1694,6 +1755,7 @@ export const patientGuides: PatientGuide[] = [
       label: "American Dental Association: dental emergencies",
     },
     about: [GUIDE_ENTITIES.dentalEmergency, GUIDE_ENTITIES.dentistry],
+    isUrgentTopic: true,
   },
   {
     slug: "knocked-out-tooth-first-aid-steps",
@@ -1705,6 +1767,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "3 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Fast, calm first aid during the first 30 to 60 minutes gives a knocked-out permanent adult tooth the strongest chance of being saved.",
     quickAnswer:
@@ -1778,6 +1841,7 @@ export const patientGuides: PatientGuide[] = [
       label: "American Dental Association: knocked-out tooth first aid",
     },
     about: [GUIDE_ENTITIES.dentalEmergency, GUIDE_ENTITIES.dentalImplant],
+    isUrgentTopic: true,
   },
   {
     slug: "invisalign-vs-traditional-braces-adults",
@@ -1789,6 +1853,7 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-09",
+    reviewedOn: "2026-12-09",
     summary:
       "Weigh Invisalign clear aligners against traditional bracket-and-wire braces around your bite complexity, daily habits, and long-term retainer needs.",
     quickAnswer:
@@ -1868,10 +1933,356 @@ export const patientGuides: PatientGuide[] = [
     },
     about: [GUIDE_ENTITIES.clearAligner, GUIDE_ENTITIES.orthodontics],
   },
+  {
+    slug: "dental-crown-fell-off-what-to-do",
+    title: "Permanent Crown Fell Off? What to Do Before You See a Dentist",
+    seoTitle: "Dental Crown Fell Off: What to Do Next",
+    seoDescription:
+      "Did a permanent dental crown come off? See what to do with the crown, how to protect the tooth, what not to use as glue, and when it needs urgent care.",
+    category: "Restorative Care",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-22",
+    updatedOn: "2026-12-22",
+    summary:
+      "What to do when a permanent crown comes off: save it, protect the tooth, skip household glue, and know whether it can go back on.",
+    quickAnswer:
+      "If a permanent crown falls off, find the crown, rinse it, and keep it in a small container. Chew on the other side, keep the tooth clean, and call a dentist soon, even if nothing hurts. Do not use superglue. A dentist can sometimes re-cement the same crown if both the crown and the tooth are still sound.",
+    intro:
+      "A lost crown is usually not a middle-of-the-night emergency, but it should not wait for weeks. The tooth underneath has been shaped to fit the crown, so it can be weaker and more sensitive without it. Here is how to look after it until you are seen.",
+    table: {
+      caption: "Permanent crown came off: what you notice and what to do",
+      headers: ["What you notice", "What it may mean", "What to do"],
+      rows: [
+        ["The crown is whole and the tooth feels fine", "The cement may have let go", "Save the crown and call soon to ask about re-cementing it."],
+        ["Part of the tooth is inside the crown", "The tooth may have broken", "Bring the crown and all the pieces to your visit."],
+        ["The tooth is sensitive to cold, air, or sweets", "The inner tooth layer is exposed", "Use lukewarm drinks and avoid chewing on that side."],
+        ["There is throbbing pain, a pimple on the gum, or swelling", "The tooth or gum may be infected", "Call a dentist promptly."],
+        ["Swelling is spreading, or it is hard to breathe or swallow", "A serious infection is possible", "Call 911 or go to an emergency room."],
+      ],
+    },
+    sections: [
+      {
+        heading: "What to do first when a crown comes off",
+        body: "Take the crown out of your mouth so you do not swallow it. Rinse it with water over a bowl or a closed drain, then store it in a clean container. Rinse your mouth with warm water, brush the tooth gently, and look for sharp edges. Then call your dentist and say whether you have pain or swelling.",
+      },
+      {
+        heading: "Can you put the crown back on yourself?",
+        body: "Do not use superglue or any household adhesive. It can harm your gums and damage the crown and the tooth. Pharmacies sell temporary dental cement, but ask a dentist before you use it, because a crown that sits in the wrong place can hurt your bite. Never sleep with a loose crown in your mouth.",
+      },
+      {
+        heading: "Why permanent crowns come loose",
+        body: "Cement can wear out over the years. New decay under the edge of the crown, grinding, very sticky foods, or a crack in the tooth can also loosen it. The cause matters, because putting the crown back without fixing the problem may mean it comes off again.",
+      },
+      {
+        heading: "Will you need a new crown?",
+        body: "It depends on the crown and the tooth. If both are in good shape and the crown still fits, a dentist may be able to clean it and cement it back. If there is decay, a crack, or a poor fit, the tooth may need a repair and a new crown. At Waikiki Dental, new crowns are made by a dental lab over two visits, and you get a written estimate first.",
+      },
+      {
+        heading: "Getting help with a lost crown in Roseville, CA",
+        body: "Call Waikiki Dental at (916) 772-6248 Monday to Friday and tell the front desk that a crown came off. Ask about the next opening and bring the crown with you. We are closed on weekends, so use an emergency room for spreading swelling or trouble breathing or swallowing.",
+      },
+    ],
+    questions: [
+      {
+        question: "Is a crown falling off a dental emergency?",
+        answer:
+          "Usually it is urgent but not an emergency. Call a dentist soon and protect the tooth. Get emergency care if swelling is spreading or you have trouble breathing or swallowing.",
+      },
+      {
+        question: "How long can a tooth go without its crown?",
+        answer:
+          "There is no safe number of days that fits every tooth. The tooth can chip, decay, or shift while it is uncovered, so call soon even if you feel no pain.",
+      },
+      {
+        question: "What if I swallowed my crown?",
+        answer:
+          "If you are coughing, choking, or having trouble breathing, call 911. If you feel well, call your doctor for advice and tell your dentist, because the tooth still needs to be covered.",
+      },
+      {
+        question: "Can the same crown be cemented back on?",
+        answer:
+          "Sometimes. A dentist needs to check that the crown is not damaged, that it still fits, and that the tooth has no new decay or cracks.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/dental-crowns/", label: "Dental crowns in Roseville" },
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/guides/temporary-crown-fell-off-what-to-do/", label: "If it was a temporary crown" },
+      { href: "/tools/dental-emergency-checker/", label: "Dental emergency checker" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
+      label: "American Dental Association: dental crowns",
+    },
+    about: [GUIDE_ENTITIES.dentalCrown, GUIDE_ENTITIES.dentalEmergency],
+    isUrgentTopic: true,
+  },
+  {
+    slug: "broken-bracket-or-poking-wire",
+    title: "Broken Bracket or Poking Wire? What to Do Until You Are Seen",
+    seoTitle: "Broken Bracket or Poking Wire: What to Do",
+    seoDescription:
+      "A loose bracket or a wire poking your cheek is rarely an emergency. See how to use orthodontic wax, what not to cut, and when to get urgent care.",
+    category: "Orthodontics & Cosmetics",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-22",
+    updatedOn: "2026-12-22",
+    summary:
+      "How to handle a loose bracket, a poking wire, or a lost aligner at home, and which braces problems need urgent care.",
+    quickAnswer:
+      "A broken bracket or poking wire is usually uncomfortable, not dangerous. Cover the sharp part with orthodontic wax, or gently push the wire flat with a clean pencil eraser. Then call the office that placed your braces. Get emergency care for trouble breathing or swallowing, a serious injury, or swelling that is spreading.",
+    intro:
+      "Brackets come loose and wires shift, often after something crunchy or sticky. Most of these problems can be made comfortable at home until the office can fix them. Here is what to do, and what to leave alone.",
+    table: {
+      caption: "Braces and aligner problems: what to do at home",
+      headers: ["Problem", "What to do now", "How soon to call"],
+      rows: [
+        ["Loose bracket still on the wire", "Slide it gently to the middle of the tooth and hold it with wax", "Soon, during office hours"],
+        ["Wire poking your cheek or gum", "Push it flat with a clean pencil eraser or cotton swab, then cover it with wax", "Soon, during office hours"],
+        ["Lost or cracked clear aligner", "Keep your other trays and ask which one to wear", "Soon, during office hours"],
+        ["Sore teeth after an adjustment", "Eat soft foods for a few days", "If it gets worse instead of better"],
+        ["Injury to the face, or a tooth that is loose or knocked out", "Follow first aid steps and get care", "Right away"],
+        ["Trouble breathing or swallowing, or spreading swelling", "Call 911 or go to an emergency room", "Immediately"],
+      ],
+    },
+    sections: [
+      {
+        heading: "How to fix a poking wire at home",
+        body: "Wash your hands and use a mirror with good light. Push the end of the wire flat against the tooth with a clean pencil eraser or a cotton swab. If it will not stay, dry the area, roll a small ball of orthodontic wax, and press it over the end. Do not pull on the wire or try to take it out.",
+      },
+      {
+        heading: "How to handle a loose bracket",
+        body: "If the bracket is still attached to the wire, slide it gently to the center of the tooth and cover it with wax. Skip hard, chewy, and sticky foods. If the bracket has come off completely, keep it and bring it with you. Tell the office before your next visit so they can plan time for the repair.",
+      },
+      {
+        heading: "When a braces problem is a real emergency",
+        body: "Most braces problems can wait for office hours. Get emergency care if you have trouble breathing or swallowing, a hard hit to the face or jaw, bleeding that will not stop, or swelling that is spreading. A knocked-out adult tooth also needs a dentist right away.",
+      },
+      {
+        heading: "Who to call near Roseville, CA",
+        body: "Start with the office that placed your braces, because they have your treatment plan and the right parts. If Waikiki Dental placed them, call (916) 772-6248 Monday to Friday. If another office treats you and you cannot reach them, you can call us and ask whether we can help. We are closed on weekends.",
+      },
+    ],
+    questions: [
+      {
+        question: "Can I cut a poking wire myself?",
+        answer:
+          "Try wax or a pencil eraser first, and call the office before you cut anything. A small cut piece can be swallowed or breathed in, and cutting the wrong part can affect your treatment.",
+      },
+      {
+        question: "What can I use if I do not have orthodontic wax?",
+        answer:
+          "Many pharmacies sell orthodontic wax. Until you can get some, try to push the wire flat with a clean pencil eraser or cotton swab, and call the office for advice.",
+      },
+      {
+        question: "Will a broken bracket slow down my treatment?",
+        answer:
+          "It can, because a loose bracket is no longer guiding that tooth. Tell the office soon rather than waiting for your next visit.",
+      },
+      {
+        question: "Is Waikiki Dental open on weekends for braces problems?",
+        answer:
+          "No. We are open Monday to Friday. Use wax to stay comfortable over the weekend, and go to an emergency room for a serious injury, spreading swelling, or trouble breathing or swallowing.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/traditional-braces/", label: "Braces in Roseville" },
+      { href: "/roseville-invisalign/", label: "Invisalign in Roseville" },
+      { href: "/dental-emergencies/", label: "Emergency dentist in Roseville" },
+      { href: "/guides/knocked-out-tooth-first-aid-steps/", label: "Knocked-out tooth first aid" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/orthodontics",
+      label: "American Dental Association: orthodontics",
+    },
+    secondSource: {
+      href: "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+      label: "American Association of Orthodontists: orthodontic emergencies",
+    },
+    about: [GUIDE_ENTITIES.orthodontics, GUIDE_ENTITIES.dentalEmergency],
+    isUrgentTopic: true,
+  },
+  {
+    slug: "teeth-whitening-options-compared",
+    title: "Teeth Whitening Options Compared: What Works on Which Stains",
+    seoTitle: "Teeth Whitening Options Compared",
+    seoDescription:
+      "Compare whitening toothpaste, store-bought strips, custom trays, and in-office whitening. Learn which stains respond and what whitening cannot change.",
+    category: "Orthodontics & Cosmetics",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-22",
+    updatedOn: "2026-12-22",
+    summary:
+      "How whitening toothpaste, strips, trays from a dentist, and in-office whitening differ, and which stains each one can change.",
+    quickAnswer:
+      "Whitening toothpaste removes only surface stains. Strips, trays, and in-office whitening use peroxide to lighten the tooth itself. In-office whitening is usually the fastest, while trays and strips work over days or weeks. Yellow stains respond best, brown stains less, and gray stains may not change. Crowns, veneers, and fillings do not whiten.",
+    intro:
+      "The best whitening method depends on the kind of stain, how sensitive your teeth are, and whether you have crowns or fillings that show. This guide compares the main options so you know what to ask before you spend money on one.",
+    table: {
+      caption: "Teeth whitening methods side by side",
+      headers: ["Method", "How it works", "Typical pace", "Keep in mind"],
+      rows: [
+        ["Whitening toothpaste", "Mild polishing removes surface stains", "Gradual, with daily use", "Does not change the natural tooth color"],
+        ["Store-bought strips or gels", "Lower-strength peroxide", "Days to weeks", "Look for the ADA Seal and follow the label"],
+        ["Custom trays from a dentist", "Peroxide gel in trays made to fit your teeth", "A few days to a few weeks", "A dentist checks your teeth first"],
+        ["In-office whitening", "Stronger peroxide applied by a dental team", "Often one visit", "Gums are protected; short-term sensitivity is common"],
+      ],
+    },
+    sections: [
+      {
+        heading: "Which stains respond to whitening",
+        body: "Yellowing from age, coffee, tea, or red wine usually lightens well. Brown stains may respond less, and gray tones may not lighten at all. Color changes from a medicine or a tooth injury often do not respond to whitening, so have a dentist look at a single dark tooth before you treat it.",
+      },
+      {
+        heading: "What whitening cannot change",
+        body: "Peroxide works on natural enamel. It does not change the color of crowns, veneers, or fillings. If you have dental work on your front teeth, whitening can leave it looking darker than the teeth around it. If you plan to have a front crown or veneer made, ask about whitening first so the new work can match.",
+      },
+      {
+        heading: "Sensitivity and safety",
+        body: "Short-term sensitivity is the most common side effect, and it usually passes. Using whitening products too often or for too long can harm enamel and gums. Cavities, exposed roots, or gum problems should be checked before you start. Tell your dentist if you are pregnant or your teeth are already sensitive.",
+      },
+      {
+        heading: "Asking about whitening in Roseville, CA",
+        body: "At Waikiki Dental, we check your teeth and gums, look for crowns or fillings that will not change color, and talk about a realistic shade. Ask which whitening method fits your teeth, how to manage sensitivity, and what it will cost. Call or text (916) 772-6248, or send an appointment request.",
+      },
+    ],
+    questions: [
+      {
+        question: "What is the fastest way to whiten teeth?",
+        answer:
+          "In-office whitening is usually the fastest because it uses stronger peroxide under a dental team's care. The result still depends on the type of stain and your natural tooth color.",
+      },
+      {
+        question: "Will whitening work on crowns or veneers?",
+        answer:
+          "No. Whitening does not change crowns, veneers, or fillings. If they show when you smile, ask a dentist how to keep the colors matched.",
+      },
+      {
+        question: "How long does teeth whitening last?",
+        answer:
+          "It varies. Coffee, tea, red wine, and tobacco bring stains back sooner. Good home care and regular cleanings help the result last longer.",
+      },
+      {
+        question: "Does teeth whitening damage enamel?",
+        answer:
+          "Peroxide whitening is considered safe for most people when it is used as directed. Overuse can damage enamel and gums, so follow the instructions and stop if you have strong pain.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/teeth-whitening/", label: "Teeth whitening in Roseville" },
+      { href: "/cleanings-exams/", label: "Cleanings and exams" },
+      { href: "/veneers/", label: "Porcelain veneers in Roseville" },
+      { href: "/smile-makeover/", label: "Smile makeover planning" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/whitening",
+      label: "American Dental Association: teeth whitening",
+    },
+    about: [GUIDE_ENTITIES.toothWhitening, GUIDE_ENTITIES.dentistry],
+  },
+  {
+    slug: "porcelain-veneers-vs-crowns",
+    title: "Porcelain Veneers vs. Crowns: Which One Does Your Tooth Need?",
+    seoTitle: "Porcelain Veneers vs Crowns Compared",
+    seoDescription:
+      "Veneers cover the front of a healthy tooth. Crowns cover and support a weak one. Compare enamel removal, insurance, repairs, and who each suits.",
+    category: "Orthodontics & Cosmetics",
+    readingTime: "4 min read",
+    publishedOn: "2026-12-22",
+    updatedOn: "2026-12-22",
+    summary:
+      "How veneers and crowns differ in what they cover, how much tooth is removed, what insurance may help with, and when each one makes sense.",
+    quickAnswer:
+      "A veneer is a thin shell that covers the front of a tooth to improve how it looks. A crown covers the whole tooth to restore strength as well as appearance. Veneers suit healthy front teeth with chips, stains, or uneven shape. Crowns suit teeth that are cracked, weak, or have large fillings. Neither one is reversible.",
+    intro:
+      "Veneers and crowns can look alike once they are in place, but they solve different problems. The right choice starts with how healthy the tooth is, not only how it looks.",
+    table: {
+      caption: "Porcelain veneers and dental crowns compared",
+      headers: ["Question", "Porcelain veneer", "Dental crown"],
+      rows: [
+        ["What does it cover?", "The front of the tooth", "The whole tooth above the gumline"],
+        ["What is the main purpose?", "Changing color, shape, or small gaps", "Protecting and rebuilding a weak or broken tooth"],
+        ["How much tooth is removed?", "A thin layer of enamel", "More, on all sides of the tooth"],
+        ["Is it reversible?", "No", "No"],
+        ["Does insurance help?", "Usually not, because it is cosmetic", "Often partly, when the tooth needs it; check your plan"],
+        ["Who may not be a good fit?", "People who grind, or teeth with decay or gum disease", "Healthy teeth that only need a color change"],
+      ],
+    },
+    sections: [
+      {
+        heading: "When a veneer makes sense",
+        body: "Veneers suit front teeth that are healthy but chipped, worn, stained, or uneven. Because they cover only the front, the tooth behind them needs to be sound. Decay and gum disease have to be treated first. Veneers can chip or come loose, so they may not suit people who clench or grind their teeth.",
+      },
+      {
+        heading: "When a crown is the safer choice",
+        body: "A crown covers and supports the whole tooth. Dentists often suggest one for a tooth that is cracked, badly worn, or held together by a large filling, and for the top of a dental implant. A veneer cannot add that kind of strength to a weak tooth.",
+      },
+      {
+        heading: "When you may not need either one",
+        body: "If the only concern is yellowing, whitening may help without removing any enamel. If healthy teeth are crooked, Invisalign or braces can move them instead of covering them. Ask about these options before you agree to treatment that cannot be undone.",
+      },
+      {
+        heading: "Comparing veneers and crowns in Roseville, CA",
+        body: "At Waikiki Dental, Dr. Narodovich checks the tooth, your gums, and your bite, then explains which option fits and why. Crowns are made by a dental lab over two visits. You get a written estimate before you decide. Call or text (916) 772-6248 to ask about a visit.",
+      },
+    ],
+    questions: [
+      {
+        question: "Do veneers or crowns last longer?",
+        answer:
+          "Both can last many years, but neither lasts forever. It depends on your bite, grinding, home care, and the health of the tooth. A dentist can tell you what to expect for your own teeth.",
+      },
+      {
+        question: "Can a tooth with a veneer get a cavity?",
+        answer:
+          "Yes. The tooth behind the veneer can still decay, especially near the edges. Brush, floss, and keep up with regular exams.",
+      },
+      {
+        question: "Can I get veneers if I grind my teeth?",
+        answer:
+          "Grinding can chip or loosen veneers, so they may not be the best choice. Tell your dentist about grinding, clenching, or morning jaw pain before you decide.",
+      },
+      {
+        question: "Does insurance cover veneers or crowns?",
+        answer:
+          "Plans usually do not cover veneers, because they are cosmetic. Many plans help with a crown when the tooth needs one. Our front desk can check your benefits. We do not accept Medi-Cal.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/veneers/", label: "Porcelain veneers in Roseville" },
+      { href: "/dental-crowns/", label: "Dental crowns in Roseville" },
+      { href: "/teeth-whitening/", label: "Teeth whitening in Roseville" },
+      { href: "/smile-makeover/", label: "Smile makeover planning" },
+    ],
+    source: {
+      href: "https://www.mouthhealthy.org/all-topics-a-z/veneers",
+      label: "American Dental Association: veneers",
+    },
+    about: [GUIDE_ENTITIES.veneer, GUIDE_ENTITIES.dentalCrown],
+  },
 ];
 
 export function findPatientGuide(slug: string): PatientGuide | undefined {
   return patientGuides.find((guide) => guide.slug === slug);
+}
+
+/**
+ * The closest guides by topic, skipping any the guide already links to.
+ * Ties go to the guides that come next in the list, so links spread across
+ * the library instead of piling onto the first few guides.
+ */
+export function relatedPatientGuides(guide: PatientGuide, limit = 3): PatientGuide[] {
+  const start = patientGuides.indexOf(guide);
+  const linked = new Set(guide.relatedLinks.map(({ href }) => href));
+  const topics = new Set(guide.about.map(({ sameAs }) => sameAs));
+  const score = (item: PatientGuide) =>
+    (item.category === guide.category ? 2 : 0) +
+    item.about.filter(({ sameAs }) => topics.has(sameAs)).length;
+
+  return [...patientGuides.slice(start + 1), ...patientGuides.slice(0, start)]
+    .filter((item) => !linked.has(`/guides/${item.slug}/`))
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, limit);
 }
 
 export const guideRoutes = patientGuides.map((guide) => `guides/${guide.slug}`);

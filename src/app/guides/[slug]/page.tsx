@@ -10,7 +10,7 @@ import { SeasonQuiet } from "@/components/seasonal";
 import { BookStrip, Eyebrow } from "@/components/sections";
 import { SedationContactActions } from "@/components/sedation-contact-actions";
 import { createPageMetadata } from "@/lib/metadata";
-import { findPatientGuide, patientGuides } from "@/lib/patient-guides";
+import { findPatientGuide, patientGuides, relatedPatientGuides } from "@/lib/patient-guides";
 import {
   absoluteUrl,
   dentistId,
@@ -58,7 +58,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
   if (!guide) notFound();
 
   const url = absoluteUrl(`/guides/${guide.slug}/`);
-  const otherGuides = patientGuides.filter((item) => item.slug !== guide.slug).slice(0, 3);
+  const otherGuides = relatedPatientGuides(guide);
 
   const jsonLd = [
     {
@@ -70,16 +70,21 @@ export default async function PatientGuideArticlePage({ params }: Props) {
       url,
       datePublished: guide.publishedOn,
       dateModified: guide.updatedOn,
-      lastReviewed: guide.updatedOn,
       inLanguage: "en-US",
       medicalAudience: { "@type": "MedicalAudience", audienceType: "Patient" },
-      author: { "@id": doctorPersonId },
-      reviewedBy: { "@id": doctorPersonId },
+      // Only claim a clinical review once Dr. Narodovich has done one.
+      ...(guide.reviewedOn
+        ? {
+            author: { "@id": doctorPersonId },
+            reviewedBy: { "@id": doctorPersonId },
+            lastReviewed: guide.reviewedOn,
+          }
+        : { author: { "@id": dentistId } }),
       publisher: { "@id": dentistId },
       about: guide.about,
-      citation: guide.professionalRecord
-        ? [guide.source.href, guide.professionalRecord.href]
-        : [guide.source.href],
+      citation: [guide.source, guide.secondSource, guide.professionalRecord].flatMap((item) =>
+        item ? [item.href] : [],
+      ),
       image: absoluteUrl("/social/waikiki-dental-share-v3.jpg"),
       speakable: {
         "@type": "SpeakableSpecification",
@@ -153,6 +158,18 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                 {guide.quickAnswer}
               </p>
             </div>
+            {guide.isUrgentTopic ? (
+              <p className="mt-4 leading-7 text-ink">
+                In or near Roseville, CA? Call{" "}
+                <a
+                  className="font-semibold text-ocean-700 underline underline-offset-4"
+                  href={site.phoneHref}
+                >
+                  {site.phone}
+                </a>{" "}
+                Monday to Friday and ask about the next opening.
+              </p>
+            ) : null}
 
             <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-cream p-4">
               <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-ocean-50">
@@ -166,7 +183,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
               </span>
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-semibold text-ink">
-                  Reviewed by{" "}
+                  {guide.reviewedOn ? "Reviewed by" : "From the office of"}{" "}
                   <Link
                     href={doctorProfilePath}
                     className="text-ocean-700 underline underline-offset-4"
@@ -251,6 +268,14 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                 <a className="underline underline-offset-4" href={guide.source.href}>
                   {guide.source.label}
                 </a>
+                {guide.secondSource ? (
+                  <>
+                    {" "}and{" "}
+                    <a className="underline underline-offset-4" href={guide.secondSource.href}>
+                      {guide.secondSource.label}
+                    </a>
+                  </>
+                ) : null}
                 . General information only; Dr. Narodovich provides personalized recommendations
                 after an exam.
               </p>

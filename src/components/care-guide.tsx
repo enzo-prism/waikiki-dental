@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { careGuides, visibleCareQuestions } from "@/lib/care-guides";
 import { site } from "@/lib/site";
+import { AeoDataTable } from "./aeo-table";
 import { FaqJsonLd, FaqList } from "./faq";
 
 export function ConsultationAnswer({ slug }: { slug: string }) {
@@ -26,6 +27,19 @@ export function CareGuide({ slug }: { slug: string }) {
         <h2 id="care-guide-title" className="font-serif text-3xl font-medium text-ink sm:text-4xl">
           {guide.title ?? "Answers before you choose your care."}
         </h2>
+        {guide.quickAnswer ? (
+          <div className="mt-7 rounded-2xl border border-ocean-200 bg-ocean-50/75 p-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ocean-700">
+              Quick answer
+            </p>
+            <p className="mt-2 leading-7 text-ink">{guide.quickAnswer}</p>
+          </div>
+        ) : null}
+        {guide.table ? (
+          <div className="mt-6">
+            <AeoDataTable table={guide.table} />
+          </div>
+        ) : null}
         <div className="mt-10 grid gap-10">
           {guide.sections.map(({ heading, body }) => (
             <article key={heading}>

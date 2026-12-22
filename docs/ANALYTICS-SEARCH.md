@@ -1,5 +1,30 @@
 # Analytics and search operations
 
+## December 22, 2026 search and answer-engine pass
+
+Search Console, November 23–December 20 (Web): 144 clicks, about 21,300 impressions, average position 14.9. The separate generative AI report showed 41 clicks and about 5,380 impressions, rising from about December 11, after the December 9 guides went live. The most-shown pages there were tooth pain after a crown, temporary crown fell off, swollen gum, IV sedation recovery and cracked tooth.
+
+Baseline for the queries this release targets (same dates, 0 clicks each):
+
+| Query | Impressions | Average position |
+| --- | ---: | ---: |
+| teeth whitening roseville | 336 | 23.8 |
+| invisalign roseville | 242 | 12.8 |
+| emergency dentist roseville | 235 | 9.2 |
+| dental implants roseville | 164 | 16.2 |
+| dental crowns roseville | 156 | 15.1 |
+| dentist in roseville | 141 | 25.0 |
+| sedation dentistry roseville | 118 | 25.0 |
+| porcelain veneers roseville | 97 | 22.2 |
+| emergency orthodontist near me | 92 | 6.3 |
+
+- The seven main treatment pages now open their care guide with a quick answer and a table. Service headings end in "Roseville, CA".
+- **Listing test:** the Invisalign and crown titles and descriptions are unchanged, but both pages gained a quick answer, a table and a new heading on December 22. Treat that as a content change when reading the December 1 test.
+- The homepage title now leads with "Roseville Dentist". Its description and heading are unchanged.
+- Four guides were added: permanent crown fell off, broken bracket or poking wire, teeth whitening options, and veneers vs. crowns.
+- `reviewedOn` in `src/lib/patient-guides.ts` controls the "Reviewed by" line and the `reviewedBy` markup. The four new guides do not have it. Add the date only after Dr. Narodovich has reviewed the guide. The 20 older guides keep the dates they already displayed.
+- After release: submit the sitemap again, run `scripts/ping-indexnow.mjs`, and compare 28 full days against the table above.
+
 ## December 9, 2026 search and booking follow-up
 
 - Google downloaded the 60-URL sitemap at 10:19 a.m. Pacific and reported Success. The initial URL inspections showed 29 indexed, 17 discovered, 13 unknown and one crawled but unindexed. Google queued the guides index, tools index and traditional braces for priority crawling. Recheck these in 7–14 days.

@@ -6,6 +6,10 @@ import { mediCalNotice, newPatientQuestions, services, site } from "./site.ts";
 const allText = (guide: (typeof careGuides)[string]) =>
   [
     guide.title ?? "",
+    guide.quickAnswer ?? "",
+    ...(guide.table
+      ? [guide.table.caption, ...guide.table.headers, ...guide.table.rows.flat()]
+      : []),
     ...guide.sections.flatMap(({ heading, body }) => [heading, body]),
     ...visibleCareQuestions(guide).flatMap(({ question, answer }) => [question, answer]),
   ].join(" ");
@@ -23,6 +27,24 @@ describe("care guides (visible answers + FAQPage markup)", () => {
       assert.ok(guide.questions.length >= 4, `${slug} questions`);
       assert.match(guide.source.href, /^https:\/\/www\.mouthhealthy\.org\//, slug);
       for (const link of guide.links) assert.match(link.href, /^\/[a-z0-9-]+\/$/, `${slug} ${link.href}`);
+    }
+  });
+
+  it("open the main treatment pages with a quick answer and a complete table", () => {
+    for (const slug of [
+      "iv-sedation",
+      "roseville-dental-implants",
+      "dental-crowns",
+      "dental-emergencies",
+      "roseville-invisalign",
+      "veneers",
+      "teeth-whitening",
+    ]) {
+      const { quickAnswer, table } = careGuides[slug];
+      assert.ok(quickAnswer && quickAnswer.length >= 120, `${slug} quick answer`);
+      assert.match(quickAnswer, /Roseville, CA/, slug);
+      assert.ok(table && table.rows.length >= 3, `${slug} table`);
+      for (const row of table.rows) assert.equal(row.length, table.headers.length, slug);
     }
   });
 
