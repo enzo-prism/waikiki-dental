@@ -279,7 +279,7 @@ export function PaymentStrip({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
       <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
-        <ShieldCheck className="size-4 text-ocean-600" aria-hidden="true" />
+        <ShieldCheck className="mt-0.5 size-4 self-start text-ocean-600" aria-hidden="true" />
         {paymentOptions.insuranceNote}
       </span>
       <div className="flex flex-wrap gap-2">
@@ -419,7 +419,7 @@ export function TeamWelcome() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link href={scheduleHref} className="btn btn-sunset">
               <CalendarCheck className="size-4" aria-hidden="true" />
               Request Appointment
@@ -601,7 +601,7 @@ export function VisitPanel({
             </div>
           </div>
         ) : (
-          <div className="flex flex-col justify-between rounded-[1.75rem] bg-deep p-8 text-cream sm:p-10">
+          <div className="rounded-[1.75rem] bg-deep p-8 text-cream sm:p-10 lg:sticky lg:top-28 lg:self-start">
             <div>
               <p className="eyebrow text-gold-soft">Schedule your visit</p>
               <h3 className="mt-4 font-serif text-3xl font-medium tracking-tight text-cream">
@@ -631,7 +631,7 @@ export function VisitPanel({
 export function BookStrip() {
   return (
     <section className="border-t border-line bg-cream">
-      <div className="wrap flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+      <div className="wrap flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="font-serif text-3xl font-medium tracking-tight text-ink">
             Whenever you are ready.
@@ -640,7 +640,7 @@ export function BookStrip() {
             Send a request anytime, or call or text our Roseville front desk.
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <Link href={scheduleHref} className="btn btn-sunset">
             <CalendarCheck className="size-4" aria-hidden="true" />
             Request Appointment

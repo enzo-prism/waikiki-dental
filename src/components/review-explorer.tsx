@@ -97,7 +97,7 @@ export function ReviewExplorer() {
 
       <div
         id="review-highlight-results"
-        className="mt-7 grid min-h-[270px] content-start gap-5 md:min-h-[36rem] md:grid-cols-2"
+        className="mt-7 grid min-h-[270px] grid-cols-1 content-start gap-5 md:min-h-[36rem] md:grid-cols-2"
       >
         {visibleReviews.map((review) => (
           <article
@@ -108,7 +108,7 @@ export function ReviewExplorer() {
               <ReviewStars />
               <Quote className="size-5 text-ocean-200" aria-hidden="true" />
             </div>
-            <blockquote className="mt-6 text-balance font-serif text-2xl font-medium leading-snug tracking-tight text-ink">
+            <blockquote className="my-6 text-balance font-serif text-2xl font-medium leading-snug tracking-tight text-ink">
               “{review.quote}”
             </blockquote>
             <footer className="mt-auto flex items-center gap-3 border-t border-line pt-6">

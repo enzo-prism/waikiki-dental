@@ -38,7 +38,7 @@ export function CareGuide({ slug }: { slug: string }) {
         <div className="mt-6">
           <FaqList questions={guide.questions} />
         </div>
-        <nav aria-label="Explore your care" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700">
+        <nav aria-label="Explore your care" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center">
           {guide.links.map(({ href, label }) => <Link className="underline underline-offset-4" key={href} href={href}>{label}</Link>)}
         </nav>
         {guide.relatedGuides && guide.relatedGuides.length > 0 ? (

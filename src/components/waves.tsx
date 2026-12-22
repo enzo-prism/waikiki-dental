@@ -6,6 +6,8 @@ export function WaveUnderline({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 180 16"
+      // Stretch to the full width of the words instead of centering beneath them.
+      preserveAspectRatio="none"
       aria-hidden="true"
       fill="none"
       className={`block ${className}`}

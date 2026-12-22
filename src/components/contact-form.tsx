@@ -224,7 +224,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       // hydration; the JS handler always prevents the native submit.
       method="post"
       onSubmit={submitForm}
-      className="grid gap-5"
+      className="grid grid-cols-1 gap-5"
       aria-label="Contact Waikiki Dental"
       aria-busy={status === "submitting"}
       noValidate
@@ -267,7 +267,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
       <fieldset {...invalidProps("replyBy")}>
         <legend className="text-sm font-medium text-ink">How should we reply?</legend>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid gap-3 min-[360px]:grid-cols-2">
           <ChoiceChip
             name="replyBy"
             value="email"
@@ -318,10 +318,12 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           </label>
         ) : (
           <label className="grid gap-2 text-sm font-medium text-ink">
-            Email{" "}
-            {form.replyBy === "email" ? null : (
-              <span className="font-normal text-ink-soft">(optional)</span>
-            )}
+            <span>
+              Email
+              {form.replyBy === "email" ? null : (
+                <span className="font-normal text-ink-soft"> (optional)</span>
+              )}
+            </span>
             <input
               value={form.email}
               onChange={(event) => update("email", event.target.value)}
@@ -339,7 +341,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
       {form.replyBy === "phone" ? (
         <label className="grid gap-2 text-sm font-medium text-ink">
-          Email <span className="font-normal text-ink-soft">(optional)</span>
+          <span>
+            Email <span className="font-normal text-ink-soft">(optional)</span>
+          </span>
           <input
             value={form.email}
             onChange={(event) => update("email", event.target.value)}
@@ -354,7 +358,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </label>
       ) : form.replyBy === "email" ? (
         <label className="grid gap-2 text-sm font-medium text-ink">
-          Phone <span className="font-normal text-ink-soft">(optional)</span>
+          <span>
+            Phone <span className="font-normal text-ink-soft">(optional)</span>
+          </span>
           <input
             value={form.phone}
             onChange={(event) => update("phone", event.target.value)}

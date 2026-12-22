@@ -150,7 +150,7 @@ export default function Home() {
                 </span>
               </span>
               <ArrowUpRight
-                className="size-4 shrink-0 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ocean-600"
+                className="size-4 shrink-0 max-[339px]:hidden text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ocean-600"
                 aria-hidden="true"
               />
             </Link>

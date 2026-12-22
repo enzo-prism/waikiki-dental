@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { absoluteUrl } from "@/lib/site";
 
 export type FaqItem = { question: string; answer: string };
@@ -36,8 +37,14 @@ export function FaqList({ questions }: { questions: FaqItem[] }) {
   return (
     <div className="divide-y divide-line">
       {questions.map(({ question, answer }) => (
-        <details className="py-5" key={question}>
-          <summary className="cursor-pointer font-semibold leading-7 text-ink">{question}</summary>
+        <details className="group py-5" key={question}>
+          <summary className="flex cursor-pointer items-start justify-between gap-4 font-semibold leading-7 text-ink">
+            {question}
+            <ChevronDown
+              className="mt-1.5 size-4 text-ocean-600 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
           <p className="mt-3 leading-8 text-ink-muted">{answer}</p>
         </details>
       ))}

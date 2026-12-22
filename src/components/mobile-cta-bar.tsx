@@ -26,6 +26,8 @@ export function MobileCtaBar() {
         className="h-[calc(4.25rem+env(safe-area-inset-bottom,0px))] lg:hidden"
       />
       <div
+        role="region"
+        aria-label="Quick contact"
         className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-cream/95 backdrop-blur-xl lg:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >

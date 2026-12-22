@@ -65,7 +65,7 @@ export function SiteFooter() {
             <span className="inline-flex w-full max-w-[17rem] rounded-[1.75rem] border border-cream/14 bg-gradient-to-br from-cream via-cream to-ocean-50 px-5 py-4 shadow-[0_20px_50px_rgba(2,13,34,0.28)] transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_24px_60px_rgba(2,13,34,0.34)] motion-reduce:transform-none motion-reduce:transition-none">
               <BrandLogo className="h-auto w-full" />
             </span>
-            <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-200">
+            <span className="inline-flex items-center gap-3.5 pl-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-200">
               <span
                 aria-hidden="true"
                 className="size-2 rounded-full bg-sunset-400 shadow-[0_0_0_6px_rgba(255,255,255,0.05)]"

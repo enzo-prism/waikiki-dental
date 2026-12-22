@@ -469,7 +469,7 @@ function EmergencyTriageWidget() {
             : "border-ocean-200 bg-ocean-50/70"
         }`}
       >
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+        <p className="flex items-start gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
           <AlertTriangle className="size-4 text-sunset-600" aria-hidden="true" />
           {scenario.urgency}
         </p>
@@ -678,10 +678,10 @@ function ReturningPatientPlannerWidget() {
 
       <div className="mt-6 grid gap-5 md:grid-cols-3">
         <fieldset className="rounded-2xl border border-line bg-background p-4">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
+          <legend className="float-left w-full text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
             1. Time since last visit
           </legend>
-          <div className="mt-3 grid gap-2">
+          <div className="clear-both grid gap-2 pt-3">
             {(
               [
                 ["2-4", "2 to 4 years"],
@@ -707,10 +707,10 @@ function ReturningPatientPlannerWidget() {
         </fieldset>
 
         <fieldset className="rounded-2xl border border-line bg-background p-4">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
+          <legend className="float-left w-full text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
             2. Main priority
           </legend>
-          <div className="mt-3 grid gap-2">
+          <div className="clear-both grid gap-2 pt-3">
             {(
               [
                 ["checkup", "Fresh start & checkup"],
@@ -736,10 +736,10 @@ function ReturningPatientPlannerWidget() {
         </fieldset>
 
         <fieldset className="rounded-2xl border border-line bg-background p-4">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
+          <legend className="float-left w-full text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
             3. Comfort preference
           </legend>
-          <div className="mt-3 grid gap-2">
+          <div className="clear-both grid gap-2 pt-3">
             {(
               [
                 ["pacing", "Gentle pacing only"],
@@ -766,7 +766,7 @@ function ReturningPatientPlannerWidget() {
       </div>
 
       <div aria-live="polite" className="mt-6 rounded-2xl border border-ocean-200 bg-ocean-50/70 p-6">
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-800">
+        <p className="flex items-start gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-800">
           <CheckCircle2 className="size-4 text-ocean-600" aria-hidden="true" />
           Your personalized Roseville roadmap ({gap === "10+" ? "10+ years away" : `${gap} years away`})
         </p>
@@ -796,7 +796,7 @@ function ReturningPatientPlannerWidget() {
             Call or text {site.phone}
           </a>
         </div>
-        <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
+        <p className="mt-4 flex items-start gap-1.5 text-xs text-ink-soft">
           <BadgeCheck className="size-3.5 text-ocean-600" aria-hidden="true" />
           No judgment, clear written estimates before care begins, and CareCredit available (Medi-Cal is not accepted).
         </p>
