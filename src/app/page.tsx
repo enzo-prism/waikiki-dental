@@ -57,7 +57,7 @@ export default function Home() {
                 sizes="24px"
                 className="h-auto w-6 shrink-0"
               />
-              <span className="min-w-0">
+              <span className="min-w-0 text-balance">
                 Roseville, CA Dentist · IV Sedation &amp; Dental Implants
               </span>
             </span>
@@ -123,7 +123,7 @@ export default function Home() {
 
             <Link
               href="/dr-narodovich/"
-              className="group absolute inset-x-4 bottom-0 flex items-center gap-4 rounded-2xl border border-line bg-cream/95 p-3 pr-4 shadow-soft-lg backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 sm:inset-x-auto sm:left-6 sm:w-[24.5rem] lg:-bottom-8 lg:-left-8"
+              className="group absolute inset-x-0 bottom-0 flex items-center gap-3.5 rounded-2xl border border-line bg-cream/95 p-3 pr-4 shadow-soft-lg backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 sm:inset-x-auto sm:gap-4 sm:left-6 sm:w-[24.5rem] lg:-bottom-8 lg:-left-8"
             >
               <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-ocean-50">
                 <Image
@@ -145,7 +145,8 @@ export default function Home() {
                   <Star className="size-3.5 fill-gold text-gold" aria-hidden="true" />
                   <span>
                     <strong className="font-semibold text-ink">{reviewStats.rating}</strong>{" "}
-                    on {reviewStats.source} · {reviewStats.verifiedOn}
+                    on {reviewStats.source} ·{" "}
+                    <span className="inline-block">{reviewStats.verifiedOn}</span>
                   </span>
                 </span>
               </span>

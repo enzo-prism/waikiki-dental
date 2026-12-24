@@ -53,6 +53,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [error, setError] = useState("");
   // Which control the current error belongs to (null for network errors).
   const [errorField, setErrorField] = useState<ErrorField | null>(null);
+  const [errorCount, setErrorCount] = useState(0);
   const [status, setStatus] = useState<"idle" | "submitting" | "sent">("idle");
   const isSubmittingRef = useRef(false);
   const focusFormAfterReset = useRef(false);
@@ -60,12 +61,16 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   const errorRef = useRef<HTMLParagraphElement>(null);
   const errorId = useId();
 
-  // Move focus to a new error so it is announced and the visitor lands next
-  // to it.
+  // Bring the error into view and put focus on the control to fix, or on the
+  // message itself when the problem is delivery. `errorCount` repeats this
+  // when the same error comes back.
   useEffect(() => {
-    if (!error) return;
-    errorRef.current?.focus({ preventScroll: false });
-  }, [error]);
+    if (!errorCount) return;
+    const invalid = formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]");
+    const control = invalid?.matches("fieldset") ? invalid.querySelector("input") : invalid;
+    errorRef.current?.scrollIntoView({ block: "center" });
+    (control ?? errorRef.current)?.focus({ preventScroll: true });
+  }, [errorCount]);
 
   // "Send another message" unmounts the success panel; return focus to the
   // top of the fresh form instead of dropping it to <body>.
@@ -84,6 +89,23 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   function showError(message: string, field: ErrorField | null = null) {
     setError(message);
     setErrorField(field);
+    if (message) setErrorCount((count) => count + 1);
+  }
+
+  /** The current error, shown next to the control it belongs to. */
+  function errorMessage(field: ErrorField | null) {
+    if (!error || errorField !== field) return null;
+    return (
+      <p
+        ref={errorRef}
+        id={errorId}
+        tabIndex={-1}
+        className="text-sm font-medium leading-6 text-sunset-600 outline-none"
+        role="alert"
+      >
+        {error}
+      </p>
+    );
   }
 
   /** aria-invalid + aria-describedby for the control the error belongs to. */
@@ -231,8 +253,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     >
       <fieldset {...invalidProps("topic")}>
         <legend className="text-sm font-medium text-ink">What is this about?</legend>
+        {errorMessage("topic")}
         <div
-          className={`mt-3 grid gap-3 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}
+          className={`mt-3 grid gap-3 ${compact ? "grid-cols-1" : "sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2"}`}
         >
           {contactTopics.map((topic) => {
             const Icon = topic.icon;
@@ -252,21 +275,25 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </div>
       </fieldset>
 
-      <label className="grid gap-2 text-sm font-medium text-ink">
-        Message
-        <textarea
-          value={form.message}
-          onChange={(event) => update("message", event.target.value)}
-          className="field min-h-36 resize-y"
-          name="message"
-          placeholder={formPrivacy.contactPlaceholder}
-          {...invalidProps("message")}
-          maxLength={2_000}
-        />
-      </label>
+      <div className="grid content-start gap-2">
+        <label className="grid gap-2 text-sm font-medium text-ink">
+          Message
+          <textarea
+            value={form.message}
+            onChange={(event) => update("message", event.target.value)}
+            className="field min-h-36 resize-y"
+            name="message"
+            placeholder={formPrivacy.contactPlaceholder}
+            {...invalidProps("message")}
+            maxLength={2_000}
+          />
+        </label>
+        {errorMessage("message")}
+      </div>
 
       <fieldset {...invalidProps("replyBy")}>
         <legend className="text-sm font-medium text-ink">How should we reply?</legend>
+        {errorMessage("replyBy")}
         <div className="mt-3 grid gap-3 min-[360px]:grid-cols-2">
           <ChoiceChip
             name="replyBy"
@@ -288,22 +315,92 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       </fieldset>
 
       <div className={compact ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}>
-        <label className="grid gap-2 text-sm font-medium text-ink">
-          Full name
-          <input
-            value={form.name}
-            onChange={(event) => update("name", event.target.value)}
-            className="field"
-            name="name"
-            placeholder="Your name"
-            autoComplete="name"
-            maxLength={120}
-            {...invalidProps("name")}
-          />
-        </label>
-        {form.replyBy === "phone" ? (
+        <div className="grid content-start gap-2">
           <label className="grid gap-2 text-sm font-medium text-ink">
-            Phone
+            Full name
+            <input
+              value={form.name}
+              onChange={(event) => update("name", event.target.value)}
+              className="field"
+              name="name"
+              placeholder="Your name"
+              autoComplete="name"
+              maxLength={120}
+              {...invalidProps("name")}
+            />
+          </label>
+          {errorMessage("name")}
+        </div>
+        {form.replyBy === "phone" ? (
+          <div className="grid content-start gap-2">
+            <label className="grid gap-2 text-sm font-medium text-ink">
+              Phone
+              <input
+                value={form.phone}
+                onChange={(event) => update("phone", event.target.value)}
+                className="field"
+                name="phone"
+                type="tel"
+                placeholder="(916) …"
+                autoComplete="tel"
+                maxLength={32}
+                {...invalidProps("phone")}
+              />
+            </label>
+            {errorMessage("phone")}
+          </div>
+        ) : (
+          <div className="grid content-start gap-2">
+            <label className="grid gap-2 text-sm font-medium text-ink">
+              <span>
+                Email
+                {form.replyBy === "email" ? null : (
+                  <span className="font-normal text-ink-soft"> (optional)</span>
+                )}
+              </span>
+              <input
+                value={form.email}
+                onChange={(event) => update("email", event.target.value)}
+                className="field"
+                name="email"
+                type="email"
+                placeholder="you@email.com"
+                autoComplete="email"
+                maxLength={254}
+                {...invalidProps("email")}
+              />
+            </label>
+            {errorMessage("email")}
+          </div>
+        )}
+      </div>
+
+      {form.replyBy === "phone" ? (
+        <div className="grid content-start gap-2">
+          <label className="grid gap-2 text-sm font-medium text-ink">
+            <span>
+              Email <span className="font-normal text-ink-soft">(optional)</span>
+            </span>
+            <input
+              value={form.email}
+              onChange={(event) => update("email", event.target.value)}
+              className="field"
+              name="email-optional"
+              type="email"
+              placeholder="you@email.com"
+              autoComplete="email"
+              maxLength={254}
+              {...invalidProps("email")}
+            />
+          </label>
+          {errorMessage("email")}
+        </div>
+      ) : form.replyBy === "email" ? (
+        <div className="grid content-start gap-2">
+          <label className="grid gap-2 text-sm font-medium text-ink">
+            <span>
+              Phone <span className="font-normal text-ink-soft">(optional)</span>
+            </span>
             <input
               value={form.phone}
               onChange={(event) => update("phone", event.target.value)}
@@ -316,86 +413,24 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
               {...invalidProps("phone")}
             />
           </label>
-        ) : (
-          <label className="grid gap-2 text-sm font-medium text-ink">
-            <span>
-              Email
-              {form.replyBy === "email" ? null : (
-                <span className="font-normal text-ink-soft"> (optional)</span>
-              )}
-            </span>
-            <input
-              value={form.email}
-              onChange={(event) => update("email", event.target.value)}
-              className="field"
-              name="email"
-              type="email"
-              placeholder="you@email.com"
-              autoComplete="email"
-              maxLength={254}
-              {...invalidProps("email")}
-            />
-          </label>
-        )}
-      </div>
-
-      {form.replyBy === "phone" ? (
-        <label className="grid gap-2 text-sm font-medium text-ink">
-          <span>
-            Email <span className="font-normal text-ink-soft">(optional)</span>
-          </span>
-          <input
-            value={form.email}
-            onChange={(event) => update("email", event.target.value)}
-            className="field"
-            name="email-optional"
-            type="email"
-            placeholder="you@email.com"
-            autoComplete="email"
-            maxLength={254}
-            {...invalidProps("email")}
-          />
-        </label>
-      ) : form.replyBy === "email" ? (
-        <label className="grid gap-2 text-sm font-medium text-ink">
-          <span>
-            Phone <span className="font-normal text-ink-soft">(optional)</span>
-          </span>
-          <input
-            value={form.phone}
-            onChange={(event) => update("phone", event.target.value)}
-            className="field"
-            name="phone"
-            type="tel"
-            placeholder="(916) …"
-            autoComplete="tel"
-            maxLength={32}
-            {...invalidProps("phone")}
-          />
-        </label>
+          {errorMessage("phone")}
+        </div>
       ) : null}
 
-      <PrivacyConsent
-        checked={form.consent}
-        onChange={(value) => update("consent", value)}
-        invalid={Boolean(error) && errorField === "consent"}
-        describedBy={errorId}
-      >
-        {formPrivacy.contactConsent}
-      </PrivacyConsent>
+      <div className="grid gap-2">
+        <PrivacyConsent
+          checked={form.consent}
+          onChange={(value) => update("consent", value)}
+          invalid={Boolean(error) && errorField === "consent"}
+          describedBy={errorId}
+        >
+          {formPrivacy.contactConsent}
+        </PrivacyConsent>
+        {errorMessage("consent")}
+      </div>
       <Honeypot value={company} onChange={setCompany} />
 
-      {error ? (
-        <p
-          ref={errorRef}
-          id={errorId}
-          tabIndex={-1}
-          className="text-sm font-medium text-sunset-600"
-          role="alert"
-        >
-          {error}
-        </p>
-      ) : null}
+      {errorMessage(null)}
       <button
         className="btn btn-primary"
         type="submit"

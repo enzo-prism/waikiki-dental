@@ -1,3 +1,4 @@
+import { KeepTogether } from "@/components/keep-together";
 import type { ComparisonTable } from "@/lib/patient-tools";
 
 /**
@@ -51,11 +52,11 @@ export function AeoDataTable({ table }: { table: ComparisonTable }) {
                       scope="row"
                       className="px-5 py-3.5 font-semibold text-ink"
                     >
-                      {cell}
+                      <KeepTogether>{cell}</KeepTogether>
                     </th>
                   ) : (
                     <td key={`${row[0]}-${index}`} className="px-5 py-3.5 leading-6 text-ink-muted">
-                      {cell}
+                      <KeepTogether>{cell}</KeepTogether>
                     </td>
                   ),
                 )}

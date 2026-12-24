@@ -105,7 +105,7 @@ export default function GuidesHubPage() {
               <a
                 key={category}
                 href={`#${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                className="rounded-full border border-line bg-cream px-4 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-ocean-300 hover:text-ocean-800"
+                className="inline-flex items-center rounded-full border border-line bg-cream px-4 py-1.5 text-xs max-lg:min-h-11 font-semibold text-ink-muted transition hover:border-ocean-300 hover:text-ocean-800"
               >
                 {category}
               </a>
@@ -156,7 +156,7 @@ export default function GuidesHubPage() {
                     <Link
                       key={guide.slug}
                       href={`/guides/${guide.slug}/`}
-                      className="group card flex flex-col p-7 transition hover:border-ocean-300"
+                      className="group card flex flex-col p-7 md:max-lg:last:odd:col-span-2 transition hover:border-ocean-300"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-600">
                         <span className="inline-flex items-center gap-1.5">

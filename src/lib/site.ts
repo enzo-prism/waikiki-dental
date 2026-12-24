@@ -1,14 +1,19 @@
 import {
-  BadgeCheck,
+  AlignHorizontalJustifyCenter,
+  Baby,
   Building2,
   CalendarClock,
   Ellipsis,
   HeartPulse,
   MessageCircle,
+  Paintbrush,
+  ScanLine,
   ShieldCheck,
+  Smile,
   SmilePlus,
   Sparkles,
   Stethoscope,
+  Sun,
   Syringe,
   WandSparkles,
 } from "lucide-react";
@@ -378,7 +383,7 @@ export const services: Service[] = [
       "Calm, well-numbed appointments at your pace",
       "Strong, smooth support for everyday chewing",
     ],
-    icon: SmilePlus,
+    icon: Paintbrush,
   },
   {
     title: "Dental Crowns",
@@ -412,7 +417,7 @@ export const services: Service[] = [
       "Sharp digital images ready to review with you chairside",
       "Guides accurate, conservative treatment planning",
     ],
-    icon: BadgeCheck,
+    icon: ScanLine,
   },
   {
     title: "Early Dental Care",
@@ -429,7 +434,7 @@ export const services: Service[] = [
       "Clear, supportive communication for parents",
       "Positive early habits that grow with your child",
     ],
-    icon: HeartPulse,
+    icon: Baby,
   },
   {
     title: "Smile Makeover",
@@ -463,7 +468,7 @@ export const services: Service[] = [
       "Consistent, natural-looking brightness under dentist guidance",
       "Easy to sequence ahead of veneers or crowns",
     ],
-    icon: Sparkles,
+    icon: Sun,
   },
   {
     title: "Veneers",
@@ -497,7 +502,7 @@ export const services: Service[] = [
       "Planned step by step around your bite and alignment",
       "Clear written estimate including checkups and retainers",
     ],
-    icon: ShieldCheck,
+    icon: Smile,
   },
   {
     title: "Traditional Braces",
@@ -514,7 +519,7 @@ export const services: Service[] = [
       "Improves both smile alignment and everyday bite comfort",
       "Time-tested option for teens and adults alike",
     ],
-    icon: ShieldCheck,
+    icon: AlignHorizontalJustifyCenter,
   },
   {
     title: "Dental Implants",

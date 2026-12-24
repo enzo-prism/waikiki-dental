@@ -106,10 +106,20 @@
 
   /* Choice cards / chips / consent rows wrap a visually hidden input:
      show the indicator on the visible label. */
-  :where(label):has(input:focus-visible) {
+  :where(label):has(input:is([type="radio"], [type="checkbox"]):focus-visible) {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--focus-halo);
+  }
+
+  /* No one-word last lines where the browser can avoid them. */
+  :where(h1, h2, h3, legend) {
+    text-wrap: balance;
+    /* Only when a single word is wider than the screen (very large text). */
+    overflow-wrap: break-word;
+  }
+  :where(p, li, dd, figcaption) {
+    text-wrap: pretty;
   }
 
   button,
@@ -196,6 +206,26 @@
   }
   .btn-sm {
     @apply min-h-10 px-4 text-[13px];
+  }
+
+  /* The narrowest phones: keep button labels on one line. */
+  @media (width < 23.5rem) {
+    .btn {
+      @apply px-3 tracking-normal;
+    }
+  }
+
+  /* Lists of text links: roomy on touch screens, compact with a mouse. */
+  .link-list a {
+    @apply inline-block py-1;
+  }
+  @media (width < 64rem) {
+    .btn-sm {
+      @apply min-h-11;
+    }
+    .link-list a {
+      @apply inline-flex min-h-11 items-center;
+    }
   }
 
   .chip {
@@ -1567,5 +1597,26 @@ html[data-wd-season] .wd-porthole {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Print. Browsers drop backgrounds on paper, so cream text on navy
+ * would vanish and the fixed bars would repeat on every sheet.
+ * ------------------------------------------------------------------ */
+@media print {
+  *,
+  ::before,
+  ::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #14243d !important;
+    text-shadow: none !important;
+  }
+  :where(h1, h2, h3) {
+    break-after: avoid;
+  }
+  :where(.card, tr, li, figure) {
+    break-inside: avoid;
   }
 }
