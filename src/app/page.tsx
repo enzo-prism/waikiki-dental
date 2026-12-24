@@ -19,6 +19,7 @@ import {
   SeasonGreetingChip,
 } from "@/components/seasonal";
 import { SeasonAmbience, SeasonPauseButton, SeasonPokes } from "@/components/seasonal-client";
+import { FaqJsonLd, FaqList } from "@/components/faq";
 import { WaveUnderline } from "@/components/waves";
 import {
   artwork,
@@ -26,6 +27,7 @@ import {
   doctor,
   doctorAvatar,
   heroFacts,
+  homeQuestions,
   ownership,
   reviewStats,
   scheduleHref,
@@ -164,6 +166,17 @@ export default function Home() {
       <TeamWelcome />
       <FlagshipServices />
       <DoctorSpotlight />
+      <section className="bg-background py-16 sm:py-20" aria-labelledby="home-questions">
+        <FaqJsonLd path="/" questions={homeQuestions} />
+        <div className="wrap max-w-4xl">
+          <h2 id="home-questions" className="font-serif text-3xl font-medium text-ink sm:text-4xl">
+            Questions about our Roseville dental office
+          </h2>
+          <div className="mt-6">
+            <FaqList questions={homeQuestions} />
+          </div>
+        </div>
+      </section>
       <VisitPanel showForm={false} />
     </>
   );

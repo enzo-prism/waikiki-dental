@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const homeTitle =
-  "Roseville IV Sedation & Implant Dentist | Waikiki Dental";
+  "Roseville Dentist: IV Sedation & Implants | Waikiki Dental";
 
 export const socialImage = {
   url: absoluteUrl("/social/waikiki-dental-share-v3.jpg"),

@@ -88,7 +88,7 @@ test("words and phone numbers never break in the middle", async ({ page }) => {
     "/",
     "/iv-sedation/",
     "/patient-testimonials/",
-    "/guides/temporary-crown-fell-off-what-to-do/",
+    "/guides/temporary-crown-fell-off-what-to-do/", "/guides/broken-bracket-or-poking-wire/", "/veneers/",
     "/tools/dental-emergency-checker/",
   ];
   for (const path of paths) {

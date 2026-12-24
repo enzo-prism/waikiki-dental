@@ -255,6 +255,12 @@ export function FlagshipServices() {
           <Link href="/veneers/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Porcelain veneers
           </Link>
+          <Link href="/teeth-whitening/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
+            Teeth whitening
+          </Link>
+          <Link href="/cleanings-exams/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
+            Cleanings and exams
+          </Link>
           <Link href="/dental-emergencies/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Emergency dentist
           </Link>

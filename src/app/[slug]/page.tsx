@@ -35,7 +35,7 @@ const staticPages: Record<
   }
 > = {
   "dr-narodovich": {
-    title: "Dr. Narodovich in Roseville",
+    title: "Dr. Narodovich, Roseville Sedation Dentist",
     description:
       "Meet Dr. Narodovich, a Roseville sedation dentist with active California sedation permits and a calm, unhurried approach to dental care.",
   },

@@ -81,6 +81,8 @@ function buildLlmsFullTxt() {
     );
     const guide = careGuides[service.slug];
     if (guide) {
+      if (guide.quickAnswer) push(`**Quick answer:** ${guide.quickAnswer}`, "");
+      if (guide.table) push(...markdownTable(guide.table.headers, guide.table.rows), "");
       for (const sec of guide.sections) {
         push(`#### ${sec.heading}`, "", sec.body, "");
       }
@@ -141,7 +143,7 @@ function buildLlmsFullTxt() {
     push(
       `### ${guide.title} (${absoluteUrl(`/guides/${guide.slug}/`)})`,
       "",
-      `Category: ${guide.category} | Updated: ${guide.updatedOn} | Reviewed by: ${doctor.name}`,
+      `Category: ${guide.category} | Updated: ${guide.updatedOn} | ${guide.reviewedOn ? `Reviewed by: ${doctor.name} (${guide.reviewedOn})` : `Published by: ${site.name}`}`,
       "",
       `**Quick answer:** ${guide.quickAnswer}`,
       "",
@@ -153,6 +155,9 @@ function buildLlmsFullTxt() {
       ...guide.questions.flatMap((q) => [`- **Q: ${q.question}**`, `  A: ${q.answer}`]),
       "",
       `Source: ${guide.source.label} (${guide.source.href})`,
+      ...(guide.secondSource
+        ? [`Source: ${guide.secondSource.label} (${guide.secondSource.href})`]
+        : []),
       "",
     );
   }

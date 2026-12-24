@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarCheck, Compass } from "lucide-react";
 import { OfficeContactLinks } from "@/components/office-contact-links";
@@ -10,8 +9,6 @@ import { patientGuides } from "@/lib/patient-guides";
 import {
   absoluteUrl,
   dentistId,
-  doctor,
-  doctorAvatar,
   doctorProfilePath,
   scheduleHref,
 } from "@/lib/site";
@@ -19,7 +16,7 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: "Roseville Sedation & Dental Care Guides",
   description:
-    "Plain-language guides from Dr. Narodovich on IV sedation, oral sedation, dental implants, lab-made crowns, emergencies, and dental anxiety.",
+    "Plain-language guides from Waikiki Dental in Roseville, CA on IV sedation, implants, crowns, veneers, whitening, braces problems, and dental emergencies.",
   path: "/guides/",
 });
 
@@ -87,9 +84,8 @@ export default function GuidesHubPage() {
             Clear answers before your visit.
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-muted">
-            {patientGuides.length} straightforward guides reviewed by Dr. Narodovich
-            covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
-            lab-made crowns, urgent tooth symptoms, and written estimates across Roseville and
+            {patientGuides.length} straightforward guides from Waikiki Dental covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
+            lab-made crowns, veneers, whitening, urgent tooth symptoms, and written estimates across Roseville and
             Greater Sacramento.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -184,20 +180,10 @@ export default function GuidesHubPage() {
           })}
 
           <div className="flex flex-col gap-6 rounded-3xl border border-line bg-cream p-7 sm:flex-row sm:items-center sm:p-8">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-line bg-ocean-50">
-              <Image
-                src={doctorAvatar}
-                alt="Dr. Narodovich"
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            </span>
             <div>
-              <p className="eyebrow text-ocean-600">Reviewed by {doctor.name}</p>
+              <p className="eyebrow text-ocean-600">About these guides</p>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-ink-muted">
-                Every guide reflects Waikiki Dental&rsquo;s verified Roseville clinical facts.
-                Explore{" "}
+                These guides give general information and do not replace an exam. Explore{" "}
                 <Link
                   className="font-semibold text-ocean-700 underline underline-offset-4"
                   href="/iv-sedation/"

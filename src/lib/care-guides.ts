@@ -2,10 +2,15 @@
  * No medication, sedation depth, permit, fee, or individual outcome is inferred.
  */
 type CareQuestion = { question: string; answer: string };
+type CareTable = { caption: string; headers: string[]; rows: string[][] };
 
 export type CareGuide = {
   /** Section heading; defaults to "Answers before you choose your care." */
   title?: string;
+  /** Two or three plain sentences that answer the page's main question on their own. */
+  quickAnswer?: string;
+  /** Short reference table shown under the quick answer. */
+  table?: CareTable;
   sections: { heading: string; body: string }[];
   consultation?: CareQuestion;
   questions: CareQuestion[];
@@ -131,6 +136,17 @@ export const orthodonticsQuestions = [
 
 export const careGuides: Record<string, CareGuide> = {
   "iv-sedation": {
+    quickAnswer:
+      "Waikiki Dental offers monitored IV sedation at its Roseville, CA office for adults with dental anxiety, a strong gag reflex, or longer treatment. Dr. Narodovich holds California Moderate Sedation Permit #44. Care starts with a consultation to review your health history, and you will need a responsible adult to drive you home after sedation.",
+    table: {
+      caption: "Comfort options at the dentist, compared",
+      headers: ["Option", "How it is given", "What to expect", "Ride home"],
+      rows: [
+        ["Local anesthesia", "Numbing medication placed near the tooth", "You are fully awake and the treatment area is numb", "Not usually needed"],
+        ["Oral conscious sedation", "Prescribed medication taken by mouth before the visit", "Relaxed but responsive, with local anesthesia as well", "Required"],
+        ["Monitored IV sedation", "Medication given through a vein and adjusted during care", "Deeply relaxed, often with little memory of the visit, with local anesthesia as well", "Required"],
+      ],
+    },
     consultation: {
       question: "What happens when I call about IV sedation?",
       answer: "Call or text Waikiki Dental at (916) 772-6248 and ask the Roseville front desk for an IV sedation consultation. The front desk schedules these consultations directly. Before you book, ask whether there is a consultation fee and what it covers. At the visit, Dr. Narodovich reviews your health history and the dental work you need. You can ask who would administer and monitor sedation for your procedure.",
@@ -203,6 +219,20 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "roseville-dental-implants": {
+    quickAnswer:
+      "A dental implant replaces a missing tooth with a titanium post in the jawbone, a connector, and a custom crown. At Waikiki Dental in Roseville, CA, the first step is an exam and a written estimate that lists each part separately. Total time varies because the bone needs to heal around the post before the final crown is attached.",
+    table: {
+      caption: "What a written dental implant estimate should list",
+      headers: ["Item", "What it covers", "Does everyone need it?"],
+      rows: [
+        ["Exam and digital imaging", "Checking the space, bite, gums, and supporting bone", "Yes"],
+        ["Implant post", "The titanium root placed in the jawbone", "Yes"],
+        ["Abutment and final crown", "The connector and the custom-shaded tooth on top", "Yes"],
+        ["Bone graft", "Added support where the jawbone is too thin", "Only if imaging shows a need"],
+        ["Temporary tooth", "A stand-in while the implant heals", "Depends on the tooth and your preference"],
+        ["Sedation", "IV or oral sedation for eligible patients", "Optional"],
+      ],
+    },
     consultation: {
       question: "Which dental implant visits take place in Roseville?",
       answer: "Your implant consultation takes place at Waikiki Dental on Pleasant Grove Boulevard in Roseville. The clinician and location for surgical placement depend on your treatment plan. Before scheduling surgery, confirm who will place the implant, where that visit will happen and who will fit the final crown. If a specialist takes part in your care, our team will explain the referral and when to return to Waikiki Dental.",
@@ -266,6 +296,17 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "dental-crowns": {
+    quickAnswer:
+      "Waikiki Dental in Roseville, CA makes traditional lab-made dental crowns over two visits. At the first visit the tooth is numbed, shaped, and covered with a temporary crown. At the second visit the finished crown is checked for fit and shade, then cemented. You get a written estimate before treatment starts.",
+    table: {
+      caption: "What happens at each dental crown visit",
+      headers: ["Stage", "What we do", "What you do"],
+      rows: [
+        ["Visit one", "Numb and shape the tooth, take records for the lab, and place a temporary crown", "Tell us about sensitivity, grinding, or dental anxiety"],
+        ["Between visits", "The dental lab makes your crown", "Avoid sticky or hard foods on that side and call if the temporary feels loose"],
+        ["Visit two", "Check the fit, bite, and shade, then cement the crown", "Tell us if your bite feels high or uneven"],
+      ],
+    },
     title: "Two-visit lab-made dental crowns in Roseville.",
     sections: [
       {
@@ -316,6 +357,7 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/new-patients/", label: "Insurance and CareCredit options" },
     ],
     relatedGuides: [
+      { href: "/guides/dental-crown-fell-off-what-to-do/", label: "What to do if a permanent crown falls off" },
       { href: "/guides/cracked-tooth-filling-vs-crown/", label: "Does a cracked tooth need a filling or a crown?" },
       { href: "/guides/temporary-crown-fell-off-what-to-do/", label: "What to do if a temporary crown comes off" },
       { href: "/guides/tooth-pain-after-dental-crown/", label: "Tooth pain after a crown" },
@@ -327,6 +369,20 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "dental-emergencies": {
+    quickAnswer:
+      "For a toothache, swelling, a broken tooth, or a lost crown in Roseville, CA, call Waikiki Dental at (916) 772-6248 Monday to Friday and ask about the next opening. Call 911 or go to an emergency room first if you have trouble breathing or swallowing, swelling that is spreading, or bleeding that will not stop.",
+    table: {
+      caption: "Dental emergencies: what to do first",
+      headers: ["Problem", "Do this first", "Who to contact"],
+      rows: [
+        ["Trouble breathing or swallowing, or spreading swelling", "Call 911 or go to an emergency room now", "911 or an emergency room, not a dental office"],
+        ["Knocked-out adult tooth", "Hold it by the crown and keep it moist, in the socket or in milk", "A dentist right away; an emergency room if no dental office is open"],
+        ["Cracked or broken tooth", "Rinse with warm water and use a cold compress", "Our office, Monday to Friday"],
+        ["Toothache", "Rinse with warm water and floss gently around the tooth", "Our office, Monday to Friday"],
+        ["Lost crown or filling", "Keep the crown, chew on the other side, and skip household glue", "Our office, Monday to Friday"],
+        ["Poking wire or loose bracket", "Cover the sharp part with orthodontic wax", "The office that placed your braces"],
+      ],
+    },
     title: "What to do in a dental emergency.",
     sections: [
       {
@@ -354,6 +410,11 @@ export const careGuides: Record<string, CareGuide> = {
           "Call us as early in the day as possible, Monday to Friday, at (916) 772-6248. We make every effort to fit urgent dental problems in quickly depending on the day's schedule.",
       },
       {
+        question: "Is Waikiki Dental open on weekends for dental emergencies?",
+        answer:
+          "No. Our regular hours are Monday to Friday, and we are closed Saturday and Sunday. If you have trouble breathing or swallowing, spreading swelling, or bleeding that will not stop, call 911 or go to an emergency room. For other problems, call (916) 772-6248 when we reopen and ask about the next opening.",
+      },
+      {
         question: "What should I do if a permanent tooth gets knocked out?",
         answer:
           "Hold the tooth only by the crown, avoid touching the root, and keep it moist. Place it gently back in the socket if possible; otherwise keep it in milk or between your cheek and gum and call us right away.",
@@ -371,6 +432,8 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/contact-waikiki-dental/", label: "Roseville office hours and directions" },
     ],
     relatedGuides: [
+      { href: "/guides/dental-crown-fell-off-what-to-do/", label: "What to do if a permanent crown falls off" },
+      { href: "/guides/broken-bracket-or-poking-wire/", label: "Broken bracket or poking wire" },
       { href: "/guides/knocked-out-tooth-first-aid-steps/", label: "First aid for a knocked-out tooth" },
       { href: "/guides/swollen-gum-or-cheek-dental-warning-signs/", label: "Swollen gum or cheek warning signs" },
       { href: "/guides/throbbing-toothache-at-night-what-to-do/", label: "What to do about a toothache at night" },
@@ -382,6 +445,19 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   "roseville-invisalign": {
+    quickAnswer:
+      "Waikiki Dental offers Invisalign clear aligners for adults and teens in Roseville, CA. An exam shows whether aligners or braces suit your bite. Your written estimate covers the aligners, progress visits, any refinement trays, and retainers, and our front desk can check your orthodontic benefits first.",
+    table: {
+      caption: "Invisalign and traditional braces at a glance",
+      headers: ["Question", "Invisalign", "Traditional braces"],
+      rows: [
+        ["Can you take them out?", "Yes, for meals, brushing, and flossing", "No, they stay on until treatment ends"],
+        ["How visible are they?", "Clear trays that are hard to notice", "Brackets and wires that show when you smile"],
+        ["What do they suit best?", "Many crowding, spacing, and mild bite concerns", "Complex rotations and larger bite changes"],
+        ["What does success depend on?", "Wearing the trays consistently every day", "Keeping adjustment visits and protecting the brackets"],
+        ["Are retainers needed after?", "Yes", "Yes"],
+      ],
+    },
     title: "Invisalign clear aligners in Roseville: what to expect.",
     sections: [
       {
@@ -483,6 +559,7 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/new-patients/", label: "Insurance and CareCredit options" },
     ],
     relatedGuides: [
+      { href: "/guides/broken-bracket-or-poking-wire/", label: "What to do about a broken bracket or poking wire" },
       { href: "/guides/invisalign-vs-traditional-braces-adults/", label: "Invisalign or braces? A side-by-side guide for adults" },
     ],
     source: {
@@ -491,6 +568,18 @@ export const careGuides: Record<string, CareGuide> = {
     },
   },
   veneers: {
+    quickAnswer:
+      "Porcelain veneers are thin custom shells that cover the front of a tooth to change its color, shape, or size. Waikiki Dental plans veneers in Roseville, CA after checking your teeth, gums, and bite. A small amount of enamel is removed, so the treatment is not reversible.",
+    table: {
+      caption: "Veneers, crowns, or whitening: which fits?",
+      headers: ["If your concern is", "Often considered", "Why"],
+      rows: [
+        ["Coffee, tea, or age-related yellowing", "Whitening", "It lightens natural enamel without removing any"],
+        ["Chips, small gaps, or uneven shape on healthy front teeth", "Porcelain veneers", "They change the visible front surface"],
+        ["A weak, cracked, or heavily filled tooth", "Dental crown", "It covers and supports the whole tooth"],
+        ["Crooked teeth in good condition", "Invisalign or braces", "They move teeth instead of covering them"],
+      ],
+    },
     title: "Porcelain veneers in Roseville: what to know first.",
     sections: [
       {
@@ -533,12 +622,28 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/teeth-whitening/", label: "Professional teeth whitening in Roseville" },
       { href: "/dental-crowns/", label: "When a dental crown is the better fit" },
     ],
+    relatedGuides: [
+      { href: "/guides/porcelain-veneers-vs-crowns/", label: "Porcelain veneers vs. crowns: how to choose" },
+    ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/veneers",
       label: "American Dental Association: veneers",
     },
   },
   "teeth-whitening": {
+    quickAnswer:
+      "Professional teeth whitening uses peroxide to lighten stains in natural enamel. It works best on yellow stains and does not change crowns, veneers, or fillings. At Waikiki Dental in Roseville, CA, we check your teeth first, ask about sensitivity, and tell you what shade change is realistic.",
+    table: {
+      caption: "What teeth whitening can and cannot change",
+      headers: ["What you see", "How whitening usually responds"],
+      rows: [
+        ["Yellow stains from food, drinks, or age", "Usually responds well"],
+        ["Brown stains", "May respond less"],
+        ["Gray tones", "May not lighten at all"],
+        ["One dark tooth after an injury", "Needs an exam first; whitening may not work"],
+        ["Crowns, veneers, or fillings", "Does not change color"],
+      ],
+    },
     title: "Professional teeth whitening in Roseville: shade and sensitivity.",
     sections: [
       {
@@ -580,6 +685,9 @@ export const careGuides: Record<string, CareGuide> = {
       { href: "/veneers/", label: "Porcelain veneers in Roseville" },
       { href: "/smile-makeover/", label: "Plan a coordinated smile makeover" },
       { href: "/cleanings-exams/", label: "Routine cleanings and exams" },
+    ],
+    relatedGuides: [
+      { href: "/guides/teeth-whitening-options-compared/", label: "Teeth whitening options compared" },
     ],
     source: {
       href: "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",

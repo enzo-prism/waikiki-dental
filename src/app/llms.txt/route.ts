@@ -13,6 +13,7 @@ import {
   doctorProfilePath,
   hours,
   mediCalNotice,
+  homeQuestions,
   newPatientQuestions,
   ownership,
   paymentOptions,
@@ -118,6 +119,7 @@ function buildLlmsTxt() {
   );
 
   const faqBlocks: [string, { question: string; answer: string }[]][] = [
+    [absoluteUrl("/"), homeQuestions],
     [absoluteUrl("/new-patients/"), newPatientQuestions],
     [absoluteUrl("/orthodontics/"), orthodonticsQuestions],
     [absoluteUrl("/oral-sedation/"), visibleCareQuestions(oralSedationGuide)],

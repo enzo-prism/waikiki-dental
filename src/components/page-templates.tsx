@@ -21,6 +21,7 @@ import {
   medicalEntities,
   newPatientQuestions,
   ownership,
+  serviceHeading,
   serviceNodeId,
   websiteJsonLd,
   featuredServices,
@@ -305,9 +306,7 @@ function DefaultServicePage({ service }: { service: Service }) {
             <ServiceBreadcrumbs service={service} />
             <Eyebrow>{service.eyebrow}</Eyebrow>
             <h1 className="mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              {service.slug === "dental-emergencies"
-                ? "Emergency Dentist in Roseville"
-                : `${service.title} in Roseville`}
+              {serviceHeading(service)}
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-ink-muted">
               {service.description}
@@ -374,7 +373,7 @@ function SedationServicePage({ service }: { service: Service }) {
           <ServiceBreadcrumbs service={service} tone="dark" />
           <Eyebrow className="text-gold-soft">{service.eyebrow}</Eyebrow>
           <h1 className="mt-5 max-w-2xl text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-cream sm:text-6xl">
-            IV sedation dentistry in Roseville
+            {serviceHeading(service)}
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-cream/75">
             {service.description}
@@ -472,7 +471,7 @@ function ProcessServicePage({
           <ServiceBreadcrumbs service={service} />
           <Eyebrow>{service.eyebrow}</Eyebrow>
           <h1 className="mt-4 max-w-3xl text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
-            {service.title} in Roseville
+            {serviceHeading(service)}
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-muted">
             {service.description}
@@ -1648,6 +1647,23 @@ export function LocalAreaPage({ area }: { area: LocalAreaPageData }) {
               ))}
             </ul>
           </div>
+          <nav
+            aria-label="Nearby communities"
+            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center"
+          >
+            <span className="font-semibold text-ink">We also see patients from</span>
+            {localAreas
+              .filter((item) => item.slug !== area.slug)
+              .map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/${item.slug}/`}
+                  className="underline underline-offset-4 hover:text-ocean-700"
+                >
+                  {item.city}
+                </Link>
+              ))}
+          </nav>
         </div>
       </section>
 
