@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { absoluteUrl } from "@/lib/site";
+import { KeepTogether } from "./keep-together";
 
 export type FaqItem = { question: string; answer: string };
 
@@ -45,7 +46,7 @@ export function FaqList({ questions }: { questions: FaqItem[] }) {
               aria-hidden="true"
             />
           </summary>
-          <p className="mt-3 leading-8 text-ink-muted">{answer}</p>
+          <p className="mt-3 leading-8 text-ink-muted"><KeepTogether>{answer}</KeepTogether></p>
         </details>
       ))}
     </div>

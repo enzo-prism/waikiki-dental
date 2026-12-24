@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { KeepTogether } from "@/components/keep-together";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AeoDataTable } from "@/components/aeo-table";
@@ -140,7 +141,7 @@ export default async function PatientToolPage({ params }: Props) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ocean-700">
                 Quick clinical overview
               </p>
-              <p className="mt-2 text-sm leading-7 text-ink sm:text-base">{tool.quickAnswer}</p>
+              <p className="mt-2 text-sm leading-7 text-ink sm:text-base"><KeepTogether>{tool.quickAnswer}</KeepTogether></p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-cream p-4">
@@ -207,8 +208,8 @@ export default async function PatientToolPage({ params }: Props) {
                 ))}
               </nav>
               <p className="mt-6 text-sm leading-7 text-ink-muted">
-                Visit Waikiki Dental at {site.address}, or call/text{" "}
-                <a className="underline" href={site.phoneHref}>
+                Visit Waikiki Dental at <KeepTogether>{site.address}</KeepTogether>, or call/text{" "}
+                <a className="inline-block underline" href={site.phoneHref}>
                   {site.phone}
                 </a>{" "}
                 Monday through Friday.
@@ -276,7 +277,7 @@ export default async function PatientToolPage({ params }: Props) {
             <p className="mt-2 max-w-xl text-ink-muted">
               Our Roseville front desk arranges sedation consultations directly by phone or text.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href={sedationConsultHref} className="btn btn-sunset">
                 Consultation contacts
               </a>
@@ -284,7 +285,7 @@ export default async function PatientToolPage({ params }: Props) {
             </div>
             <Link
               href={scheduleHref}
-              className="mt-5 inline-block text-sm font-semibold text-ocean-700 underline underline-offset-4"
+              className="mt-5 inline-block text-sm font-semibold text-ocean-700 underline underline-offset-4 max-lg:mt-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               Request a routine dental visit
             </Link>

@@ -106,7 +106,7 @@ export default function ToolsHubPage() {
               <Link
                 key={tool.slug}
                 href={`/tools/${tool.slug}/`}
-                className="group card flex flex-col p-7 transition hover:border-ocean-300"
+                className="group card flex flex-col p-7 md:max-lg:last:odd:col-span-2 transition hover:border-ocean-300"
               >
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-600">
                   <span className="inline-flex items-center gap-1.5">

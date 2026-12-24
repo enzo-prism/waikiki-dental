@@ -1103,7 +1103,7 @@ export function SeasonalFooterGreeting() {
       <SeasonPlay className="wd-greeting wrap-wide relative flex flex-col items-center gap-1.5 py-7 text-center sm:flex-row sm:justify-center sm:gap-4">
         <span aria-hidden="true" className="wd-greeting-sparkles pointer-events-none absolute inset-0" />
         <PoinsettiaGlyph className="relative size-7 shrink-0" />
-        <p className="relative font-serif text-xl italic text-gold-soft sm:text-2xl">
+        <p className="relative text-balance font-serif text-xl italic text-gold-soft sm:text-2xl">
           <span className="wd-foil" data-text="Mele Kalikimaka & Hauʻoli Makahiki Hou">
             Mele Kalikimaka &amp; Hauʻoli Makahiki Hou
           </span>

@@ -9,12 +9,13 @@ import {
 } from "lucide-react";
 import { emergency, hours, navItems, scheduleHref, site } from "@/lib/site";
 import { BrandLogo, Hibiscus } from "./brand";
+import { KeepTogether } from "./keep-together";
 import { SeasonalFooterGreeting } from "./seasonal";
 import { DesktopNav, MobileMenu } from "./site-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 print:static border-b border-line bg-cream/90 backdrop-blur-xl">
       <nav
         aria-label="Primary"
         className="wrap-wide flex items-center justify-between gap-6 py-3.5"
@@ -55,7 +56,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-deep text-cream/75 wrap-anywhere">
       <SeasonalFooterGreeting />
-      <section className="wrap-wide grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_0.9fr]">
+      <section className="wrap-wide grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_1fr_max-content] lg:gap-x-8 xl:gap-x-12">
         <div>
           <Link
             href="/"
@@ -96,7 +97,7 @@ export function SiteFooter() {
           >
             Explore
           </p>
-          <ul className="mt-5 grid gap-1 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-7">
+          <ul className="mt-5 grid gap-x-4 gap-y-1 text-sm min-[360px]:max-sm:grid-cols-2 md:max-lg:grid-cols-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-7">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
@@ -138,7 +139,7 @@ export function SiteFooter() {
           </p>
           <address className="mt-5 not-italic text-sm leading-7 text-cream/75">
             <a href={site.mapsHref} className="transition hover:text-cream">
-              {site.address}
+              <KeepTogether>{site.address}</KeepTogether>
             </a>
             <br />
             <a href={site.emailHref} className="transition hover:text-cream">

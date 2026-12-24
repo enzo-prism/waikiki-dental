@@ -102,7 +102,7 @@ export function ReviewExplorer() {
         {visibleReviews.map((review) => (
           <article
             key={`${review.name}-${review.context}`}
-            className="flex min-h-[270px] flex-col rounded-3xl border border-line bg-cream p-6 shadow-soft sm:p-7"
+            className="flex min-h-[270px] flex-col md:last:odd:col-span-2 rounded-3xl border border-line bg-cream p-6 shadow-soft sm:p-7"
           >
             <div className="flex items-center justify-between gap-4">
               <ReviewStars />
