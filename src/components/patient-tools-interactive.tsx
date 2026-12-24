@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { KeepTogether } from "@/components/keep-together";
 import {
   AlertTriangle,
   ArrowRight,
@@ -106,7 +107,7 @@ function DentalAnxietyQuizWidget() {
             setAnswers([null, null, null, null, null]);
             setCopied(false);
           }}
-          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-3.5 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-ocean-300 hover:text-ink"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-3.5 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-ocean-300 hover:text-ink max-lg:min-h-11"
         >
           <RotateCcw className="size-3.5" aria-hidden="true" />
           Reset
@@ -126,7 +127,7 @@ function DentalAnxietyQuizWidget() {
                   return (
                     <label
                       key={choice.score}
-                      className={`flex cursor-pointer items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition ${
+                      className={`flex cursor-pointer items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs max-sm:min-h-11 sm:px-1.5 font-semibold transition ${
                         selected
                           ? "border-ocean-600 bg-ocean-600 text-cream shadow-xs"
                           : "border-line bg-cream text-ink-muted hover:border-ocean-300 hover:text-ink"
@@ -296,7 +297,7 @@ function CaliforniaPermitGuideWidget() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedPermit(item.id)}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-full border px-4 py-2 text-sm font-semibold transition max-lg:min-h-11 max-sm:w-full max-sm:rounded-2xl max-sm:text-left max-sm:text-balance ${
                   active
                     ? "border-ocean-600 bg-ocean-600 text-cream"
                     : "border-line bg-background text-ink-muted hover:border-ocean-300 hover:text-ink"
@@ -314,7 +315,7 @@ function CaliforniaPermitGuideWidget() {
             Dental Board of California · {current.code}
           </div>
           <p className="mt-3 text-sm leading-7 text-ink-muted">{current.summary}</p>
-          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-ocean-700">
+          <div className="link-list mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-ocean-700">
             <a
               href={current.drMike.href}
               target="_blank"
@@ -356,7 +357,7 @@ function CaliforniaPermitGuideWidget() {
                     next[idx] = !next[idx];
                     setChecked(next);
                   }}
-                  className="mt-1 size-4 shrink-0 accent-ocean-600"
+                  className="mt-0.5 size-5 shrink-0 accent-ocean-600"
                 />
                 <span className={checked[idx] ? "line-through text-ink-soft" : "text-ink-muted"}>
                   {item}
@@ -469,14 +470,14 @@ function EmergencyTriageWidget() {
             : "border-ocean-200 bg-ocean-50/70"
         }`}
       >
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+        <p className="flex items-start gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
           <AlertTriangle className="size-4 text-sunset-600" aria-hidden="true" />
           {scenario.urgency}
         </p>
         <ol className="mt-4 grid gap-2.5 text-sm leading-7 text-ink-muted">
           {scenario.steps.map((step, index) => (
             <li key={step}>
-              <strong className="text-ink">{index + 1}.</strong> {step}
+              <strong className="text-ink">{index + 1}.</strong> <KeepTogether>{step}</KeepTogether>
             </li>
           ))}
         </ol>
@@ -484,10 +485,11 @@ function EmergencyTriageWidget() {
           <div className="mt-5 flex flex-wrap gap-3">
             <a href={site.phoneHref} className="btn btn-sunset btn-sm">
               <Phone className="size-4" aria-hidden="true" />
-              Call Roseville office: {site.phone}
+              Call <span className="max-sm:hidden">Roseville office: </span>
+              <span className="whitespace-nowrap">{site.phone}</span>
             </a>
             <Link href="/dental-emergencies/" className="btn btn-outline btn-sm">
-              View weekday hours &amp; emergency page
+              Hours &amp; emergency page
             </Link>
           </div>
         ) : null}
@@ -606,7 +608,7 @@ function TreatmentComparisonWidget() {
               type="button"
               aria-pressed={active}
               onClick={() => setGoalId(item.id)}
-              className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+              className={`rounded-full border px-4 py-2 text-sm font-semibold transition max-lg:min-h-11 max-sm:w-full max-sm:rounded-2xl max-sm:text-left max-sm:text-balance ${
                 active
                   ? "border-ocean-600 bg-ocean-600 text-cream"
                   : "border-line bg-background text-ink-muted hover:border-ocean-300 hover:text-ink"
@@ -629,14 +631,13 @@ function TreatmentComparisonWidget() {
               <strong className="text-ink">Strengths:</strong> {card.pros}
             </p>
             <p className="mt-2 text-sm leading-7 text-ink-muted">
-              <strong className="text-ink">What to consider:</strong> {card.considerations}
+              <strong className="text-ink">What to consider:</strong> <KeepTogether>{card.considerations}</KeepTogether>
             </p>
             <Link
               href={card.href}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ocean-700 underline underline-offset-4 hover:text-ocean-900"
+              className="mt-4 inline-block text-balance text-sm font-semibold text-ocean-700 underline underline-offset-4 hover:text-ocean-900 max-lg:py-2"
             >
-              Explore {card.title}
-              <ArrowRight className="size-4" aria-hidden="true" />
+              Explore {card.title}&#8288;<ArrowRight className="ml-1.5 inline size-4" aria-hidden="true" />
             </Link>
           </article>
         ))}
@@ -678,10 +679,10 @@ function ReturningPatientPlannerWidget() {
 
       <div className="mt-6 grid gap-5 md:grid-cols-3">
         <fieldset className="rounded-2xl border border-line bg-background p-4">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
+          <legend className="float-left w-full text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
             1. Time since last visit
           </legend>
-          <div className="mt-3 grid gap-2">
+          <div className="clear-both grid gap-2 pt-3">
             {(
               [
                 ["2-4", "2 to 4 years"],
@@ -694,7 +695,7 @@ function ReturningPatientPlannerWidget() {
                 type="button"
                 aria-pressed={gap === val}
                 onClick={() => setGap(val)}
-                className={`rounded-xl border px-3 py-2 text-left text-sm font-semibold transition ${
+                className={`rounded-xl border px-3 py-2 text-left text-sm max-lg:min-h-11 font-semibold transition ${
                   gap === val
                     ? "border-ocean-600 bg-ocean-600 text-cream"
                     : "border-line bg-cream text-ink-muted hover:border-ocean-300"
@@ -707,10 +708,10 @@ function ReturningPatientPlannerWidget() {
         </fieldset>
 
         <fieldset className="rounded-2xl border border-line bg-background p-4">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
+          <legend className="float-left w-full text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
             2. Main priority
           </legend>
-          <div className="mt-3 grid gap-2">
+          <div className="clear-both grid gap-2 pt-3">
             {(
               [
                 ["checkup", "Fresh start & checkup"],
@@ -723,7 +724,7 @@ function ReturningPatientPlannerWidget() {
                 type="button"
                 aria-pressed={priority === val}
                 onClick={() => setPriority(val)}
-                className={`rounded-xl border px-3 py-2 text-left text-sm font-semibold transition ${
+                className={`rounded-xl border px-3 py-2 text-left text-sm max-lg:min-h-11 font-semibold transition ${
                   priority === val
                     ? "border-ocean-600 bg-ocean-600 text-cream"
                     : "border-line bg-cream text-ink-muted hover:border-ocean-300"
@@ -736,10 +737,10 @@ function ReturningPatientPlannerWidget() {
         </fieldset>
 
         <fieldset className="rounded-2xl border border-line bg-background p-4">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
+          <legend className="float-left w-full text-xs font-semibold uppercase tracking-[0.14em] text-ocean-700">
             3. Comfort preference
           </legend>
-          <div className="mt-3 grid gap-2">
+          <div className="clear-both grid gap-2 pt-3">
             {(
               [
                 ["pacing", "Gentle pacing only"],
@@ -752,7 +753,7 @@ function ReturningPatientPlannerWidget() {
                 type="button"
                 aria-pressed={comfort === val}
                 onClick={() => setComfort(val)}
-                className={`rounded-xl border px-3 py-2 text-left text-sm font-semibold transition ${
+                className={`rounded-xl border px-3 py-2 text-left text-sm max-lg:min-h-11 font-semibold transition ${
                   comfort === val
                     ? "border-ocean-600 bg-ocean-600 text-cream"
                     : "border-line bg-cream text-ink-muted hover:border-ocean-300"
@@ -766,19 +767,19 @@ function ReturningPatientPlannerWidget() {
       </div>
 
       <div aria-live="polite" className="mt-6 rounded-2xl border border-ocean-200 bg-ocean-50/70 p-6">
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-800">
+        <p className="flex items-start gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-800">
           <CheckCircle2 className="size-4 text-ocean-600" aria-hidden="true" />
           Your personalized Roseville roadmap ({gap === "10+" ? "10+ years away" : `${gap} years away`})
         </p>
         <ol className="mt-4 grid gap-3 text-sm leading-7 text-ink-muted">
           <li>
-            <strong className="text-ink">Step 1 — Starting smoothly:</strong> {firstStep}
+            <strong className="text-ink">Step 1 — Starting smoothly:</strong> <KeepTogether>{firstStep}</KeepTogether>
           </li>
           <li>
-            <strong className="text-ink">Step 2 — First appointment:</strong> {visitOne}
+            <strong className="text-ink">Step 2 — First appointment:</strong> <KeepTogether>{visitOne}</KeepTogether>
           </li>
           <li>
-            <strong className="text-ink">Step 3 — Your comfort plan:</strong> {comfortStep}
+            <strong className="text-ink">Step 3 — Your comfort plan:</strong> <KeepTogether>{comfortStep}</KeepTogether>
           </li>
         </ol>
         <div className="mt-5 flex flex-wrap gap-3">
@@ -788,16 +789,16 @@ function ReturningPatientPlannerWidget() {
             </Link>
           ) : (
             <a href={sedationConsultHref} className="btn btn-sunset btn-sm">
-              Sedation consultation contacts
+              Consultation contacts
             </a>
           )}
           <a href={site.phoneHref} className="btn btn-outline btn-sm">
             <Phone className="size-4" aria-hidden="true" />
-            Call or text {site.phone}
+            Call <span className="max-sm:hidden">or text </span><span className="whitespace-nowrap">{site.phone}</span>
           </a>
         </div>
-        <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
-          <BadgeCheck className="size-3.5 text-ocean-600" aria-hidden="true" />
+        <p className="mt-4 flex items-start gap-1.5 text-xs text-ink-soft">
+          <BadgeCheck className="mt-0.5 size-3.5 shrink-0 text-ocean-600" aria-hidden="true" />
           No judgment, clear written estimates before care begins, and CareCredit available (Medi-Cal is not accepted).
         </p>
       </div>

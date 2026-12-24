@@ -2,6 +2,7 @@ import Link from "next/link";
 import { careGuides, visibleCareQuestions } from "@/lib/care-guides";
 import { site } from "@/lib/site";
 import { AeoDataTable } from "./aeo-table";
+import { KeepTogether } from "./keep-together";
 import { FaqJsonLd, FaqList } from "./faq";
 
 export function ConsultationAnswer({ slug }: { slug: string }) {
@@ -11,7 +12,7 @@ export function ConsultationAnswer({ slug }: { slug: string }) {
   return (
     <div id="first-visit" className="max-w-2xl scroll-mt-28">
       <h2 className="font-serif text-2xl font-medium text-ink">{answer.question}</h2>
-      <p className="mt-3 leading-8 text-ink-muted">{answer.answer}</p>
+      <p className="mt-3 leading-8 text-ink-muted"><KeepTogether>{answer.answer}</KeepTogether></p>
     </div>
   );
 }
@@ -32,7 +33,7 @@ export function CareGuide({ slug }: { slug: string }) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ocean-700">
               Quick answer
             </p>
-            <p className="mt-2 leading-7 text-ink">{guide.quickAnswer}</p>
+            <p className="mt-2 leading-7 text-ink"><KeepTogether>{guide.quickAnswer}</KeepTogether></p>
           </div>
         ) : null}
         {guide.table ? (
@@ -44,7 +45,7 @@ export function CareGuide({ slug }: { slug: string }) {
           {guide.sections.map(({ heading, body }) => (
             <article key={heading}>
               <h3 className="font-serif text-2xl font-medium text-ink">{heading}</h3>
-              <p className="mt-3 leading-8 text-ink-muted">{body}</p>
+              <p className="mt-3 leading-8 text-ink-muted"><KeepTogether>{body}</KeepTogether></p>
             </article>
           ))}
         </div>
@@ -52,13 +53,13 @@ export function CareGuide({ slug }: { slug: string }) {
         <div className="mt-6">
           <FaqList questions={guide.questions} />
         </div>
-        <nav aria-label="Explore your care" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700">
+        <nav aria-label="Explore your care" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center">
           {guide.links.map(({ href, label }) => <Link className="underline underline-offset-4" key={href} href={href}>{label}</Link>)}
         </nav>
         {guide.relatedGuides && guide.relatedGuides.length > 0 ? (
           <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
             <p className="eyebrow text-ocean-600">Related Roseville patient guides</p>
-            <ul className="mt-3 grid gap-2 text-sm font-semibold text-ocean-700 sm:grid-cols-2">
+            <ul className="mt-3 link-list grid gap-x-6 text-sm font-semibold text-ocean-700 sm:grid-cols-2">
               {guide.relatedGuides.map(({ href, label }) => (
                 <li key={href}>
                   <Link className="underline underline-offset-4 hover:text-ocean-900" href={href}>
@@ -70,9 +71,9 @@ export function CareGuide({ slug }: { slug: string }) {
           </div>
         ) : null}
         <p className="mt-8 text-sm leading-7 text-ink-muted">
-          Visit our Roseville office at {site.address}, or call <a className="underline" href={site.phoneHref}>{site.phone}</a> to check availability.
+          Visit our Roseville office at <KeepTogether>{site.address}</KeepTogether>, or call <a className="inline-block underline" href={site.phoneHref}>{site.phone}</a> to check availability.
         </p>
-        {guide.professionalRecord ? <p className="mt-4 text-sm leading-7 text-ink-muted">State license verification: <a className="underline" href={guide.professionalRecord.href}>{guide.professionalRecord.label}</a> showed current-active status when checked {guide.professionalRecord.checked}. During your consultation, we confirm who will administer and monitor your care.</p> : null}
+        {guide.professionalRecord ? <p className="mt-4 text-sm leading-7 text-ink-muted">State license verification: <a className="underline" href={guide.professionalRecord.href}>{guide.professionalRecord.label}</a> showed current-active status when checked <span className="inline-block">{guide.professionalRecord.checked}</span>. During your consultation, we confirm who will administer and monitor your care.</p> : null}
         <p className="mt-4 text-sm leading-7 text-ink-muted">
           Independent patient guide: <a className="underline underline-offset-4" href={guide.source.href}>{guide.source.label}</a>.
           {" "}General information only; Dr. Narodovich provides personalized recommendations after an exam.

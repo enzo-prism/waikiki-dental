@@ -1,4 +1,5 @@
 import { OfficeContactLinks } from "@/components/office-contact-links";
+import { KeepTogether } from "@/components/keep-together";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -170,9 +171,11 @@ function PageHeader({
   body,
   note,
   actions = true,
+  longTitle = false,
 }: {
   eyebrow: string;
   title: React.ReactNode;
+  longTitle?: boolean;
   body?: string;
   note?: string;
   actions?: boolean;
@@ -180,7 +183,9 @@ function PageHeader({
   return (
     <div>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 className="mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
+      <h1
+        className={`mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl ${longTitle ? "lg:text-[3.25rem]" : ""}`}
+      >
         {title}
       </h1>
       {body ? (
@@ -253,19 +258,23 @@ function RelatedCare({ excludeSlug }: { excludeSlug?: string }) {
 function ClinicianTrustStrip({ context }: { context: string }) {
   return (
     <section className="border-y border-line bg-cream py-12">
-      <div className="wrap grid gap-8 md:grid-cols-[120px_1fr] md:items-center">
-        <div className="relative aspect-[4/5] w-28 overflow-hidden rounded-2xl border border-line bg-ocean-50 shadow-soft">
+      <div className="wrap grid grid-cols-[min(5.5rem,30%)_minmax(0,1fr)] items-center gap-x-5 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-x-10">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-ocean-50 shadow-soft md:row-span-2">
           <DoctorPortrait priority={false} />
         </div>
-        <div>
+        <div className="md:self-end">
           <p className="eyebrow text-ocean-600">Your Roseville clinician</p>
           <p className="mt-2 font-serif text-2xl font-medium text-ink">
-            {doctor.name} · Waikiki Dental
+            {doctor.name}
+            <span className="max-sm:hidden"> · </span>
+            <span className="max-sm:block max-sm:text-lg max-sm:text-ink-muted">Waikiki Dental</span>
           </p>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-ink-muted">
-            {context}
+        </div>
+        <div className="max-md:col-span-2 max-md:mt-5 md:mt-2 md:self-start">
+          <p className="max-w-2xl text-sm leading-7 text-ink-muted">
+            <KeepTogether>{context}</KeepTogether>
           </p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ocean-700">
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center text-sm font-semibold text-ocean-700">
             <Link
               href={doctorProfilePath}
               className="underline underline-offset-4 hover:text-ocean-900"
@@ -304,7 +313,7 @@ function DefaultServicePage({ service }: { service: Service }) {
             </p>
             {service.slug === "dental-emergencies" ? (
               <div className="mt-6">
-                <a href={site.phoneHref} className="btn btn-outline border-ocean-600">
+                <a href={site.phoneHref} className="btn btn-outline w-full border-ocean-600 sm:w-auto">
                   <Phone className="size-4" aria-hidden="true" />
                   Call {site.phone}
                 </a>
@@ -369,7 +378,7 @@ function SedationServicePage({ service }: { service: Service }) {
           <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-cream/75">
             {service.description}
           </p>
-          <div className="mt-10 flex max-w-2xl flex-wrap gap-3">
+          <div className="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={sedationConsultHref} className="btn btn-sunset">Consultation contacts</a>
             <SedationContactActions dark />
           </div>
@@ -391,31 +400,29 @@ function SedationServicePage({ service }: { service: Service }) {
       </section>
 
       <section className="bg-background py-20">
-        <div className="wrap grid gap-12 lg:grid-cols-2">
-          <div className="space-y-10">
-            <ConsultationAnswer slug={service.slug} />
-            <div id="sedation-cost" className="scroll-mt-28">
-              <h2 className="font-serif text-3xl font-medium tracking-tight text-ink">
-                How much does IV sedation cost in Roseville?
-              </h2>
-              <p className="mt-4 text-lg leading-8 text-ink-muted">
-                Every sedation estimate reflects two parts: the dental care you
-                need and the sedation planned for those visits. During your
-                consultation, we break out the sedation fee and dental treatment
-                fees separately, along with any imaging or follow-up visits, and
-                check what your insurance covers so you know your expected cost
-                upfront.
-              </p>
-              <Link href="/roseville-dental-implants/" className="mt-4 inline-block font-semibold text-ocean-700 underline underline-offset-4">
-                Considering dental implants? Review the stages and estimate.
-              </Link>
-            </div>
+        <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-x-16">
+          <ConsultationAnswer slug={service.slug} />
+          <div id="sedation-cost" className="max-w-2xl scroll-mt-28">
+            <h2 className="font-serif text-2xl font-medium text-ink">
+              How much does IV sedation cost in Roseville?
+            </h2>
+            <p className="mt-3 leading-8 text-ink-muted">
+              Every sedation estimate reflects two parts: the dental care you
+              need and the sedation planned for those visits. During your
+              consultation, we break out the sedation fee and dental treatment
+              fees separately, along with any imaging or follow-up visits, and
+              check what your insurance covers so you know your expected cost
+              upfront.
+            </p>
+            <Link href="/roseville-dental-implants/" className="mt-4 inline-block font-semibold text-ocean-700 underline underline-offset-4">
+              Considering dental implants? Review the stages and estimate.
+            </Link>
           </div>
-          <ul className="grid gap-4">
+          <ul className="grid gap-x-16 gap-y-4 lg:col-span-2 lg:grid-cols-2">
             {service.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex gap-3 border-t border-line pt-4 text-ink first:border-0 first:pt-0"
+                className="flex gap-3 border-t border-line pt-4 text-ink"
               >
                 <BadgeCheck
                   className="mt-0.5 size-5 shrink-0 text-ocean-600"
@@ -435,11 +442,11 @@ function SedationServicePage({ service }: { service: Service }) {
       <section className="border-t border-line bg-cream">
         <div className="wrap py-12">
           <h2 className="font-serif text-3xl text-ink">Ready to talk through IV sedation?</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={sedationConsultHref} className="btn btn-sunset">Consultation contacts</a>
             <SedationContactActions />
           </div>
-          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4">Request a routine dental visit</Link>
+          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4 max-lg:mt-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">Request a routine dental visit</Link>
         </div>
       </section>
     </>
@@ -504,8 +511,8 @@ function ProcessServicePage({
       </section>
 
       <section className="bg-background py-16">
-        <div className="wrap max-w-3xl">
-          <ul className="grid gap-3">
+        <div className="wrap">
+          <ul className="grid gap-x-12 gap-y-4 sm:grid-cols-2">
             {service.highlights.map((highlight) => (
               <li key={highlight} className="flex gap-3 text-ink-muted">
                 <BadgeCheck
@@ -569,19 +576,17 @@ export function ServicesHubPage() {
                 {group.key === "orthodontics" ? (
                   <Link
                     href="/orthodontics/"
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ocean-700 underline underline-offset-4"
+                    className="mt-2 inline-block text-balance text-sm font-semibold text-ocean-700 underline underline-offset-4 max-lg:py-2"
                   >
-                    Compare Invisalign and traditional braces side by side
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                    Compare Invisalign and traditional braces side by side&#8288;<ArrowRight className="ml-1 inline size-3.5" aria-hidden="true" />
                   </Link>
                 ) : null}
                 {group.key === "sedation" ? (
                   <Link
                     href="/oral-sedation/"
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ocean-700 underline underline-offset-4"
+                    className="mt-2 inline-block text-balance text-sm font-semibold text-ocean-700 underline underline-offset-4 max-lg:py-2"
                   >
-                    Also explore adult oral conscious sedation in Roseville
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                    Also explore adult oral conscious sedation in Roseville&#8288;<ArrowRight className="ml-1 inline size-3.5" aria-hidden="true" />
                   </Link>
                 ) : null}
               </div>
@@ -694,7 +699,7 @@ export function OrthodonticsPage() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div className="grid gap-4 sm:grid-cols-2">
               <article className="rounded-2xl border border-line bg-cream p-6">
                 <h3 className="font-serif text-2xl font-medium text-ink">
@@ -776,11 +781,11 @@ export function DoctorPage() {
         ],
       }).replace(/</g, "\\u003c") }} />
       <section className="bg-background py-16 sm:py-20">
-        <div className="wrap grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div className="wrap grid gap-12 md:grid-cols-[1.3fr_0.7fr] lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <Eyebrow>Roseville dentist</Eyebrow>
             <h1 className="mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              Meet {doctor.name}
+              Meet <span className="inline-block">{doctor.name}</span>
             </h1>
             <div className="mt-6 grid gap-4 text-lg leading-8 text-ink-muted">
               {doctor.bio.map((paragraph) => (
@@ -788,7 +793,7 @@ export function DoctorPage() {
               ))}
               <p data-wd-ownership-about>{ownership.aboutSentence}</p>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href={scheduleHref} className="btn btn-sunset">
                 <CalendarCheck className="size-4" aria-hidden="true" />
                 Request Appointment
@@ -820,9 +825,9 @@ export function DoctorPage() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[275px] lg:mx-0 lg:mt-12 lg:self-start lg:justify-self-end">
+          <div className="relative mx-auto w-full max-w-[275px] md:sticky md:top-28 md:mx-0 md:self-start md:justify-self-end lg:max-w-[21rem]">
             <div className="relative aspect-[275/412] overflow-hidden rounded-3xl border border-line shadow-soft">
-              <DoctorPortrait priority />
+              <DoctorPortrait priority sizes="(min-width: 1024px) 336px, 275px" />
             </div>
             <p className="mt-4 font-serif text-lg text-ink">{doctor.name}</p>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ocean-600">
@@ -892,7 +897,7 @@ export function DoctorPage() {
             <h3 className="font-serif text-xl font-medium text-ink">
               Patient guides reviewed by Dr. Narodovich
             </h3>
-            <ul className="mt-2 grid gap-1.5 text-sm font-semibold text-ocean-700">
+            <ul className="link-list mt-2 grid text-sm font-semibold text-ocean-700">
               {patientGuides.slice(0, 3).map((guide) => (
                 <li key={guide.slug}>
                   <Link
@@ -955,7 +960,7 @@ export function OfficePage() {
                 />
               </div>
               <figcaption className="mt-3 text-xs text-ink-soft">
-                Waikiki Dental at {site.address} in Roseville, CA.
+                Waikiki Dental at <KeepTogether>{site.address}</KeepTogether>.
               </figcaption>
             </figure>
           </div>
@@ -982,12 +987,12 @@ export function OfficePage() {
               convenient surface parking. Explore local directions and sedation/implant
               details for nearby communities:
             </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-5 grid gap-3 min-[360px]:grid-cols-2 md:grid-cols-5">
               {localAreas.map((area) => (
                 <Link
                   key={area.slug}
                   href={`/${area.slug}/`}
-                  className="group rounded-2xl border border-line bg-background p-4 transition hover:border-ocean-300"
+                  className="group rounded-2xl border border-line bg-background px-3.5 py-4 transition hover:border-ocean-300"
                 >
                   <p className="font-serif text-base font-medium text-ink">{area.city}</p>
                   <p className="mt-1 text-xs leading-5 text-ink-muted">
@@ -1143,10 +1148,10 @@ export function TestimonialsPage() {
     <>
       <JsonLd />
       <section className="overflow-hidden bg-deep text-cream">
-        <div className="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
+        <div className="wrap grid grid-cols-1 gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
           <div>
             <Eyebrow className="text-gold-soft">
-              {reviewStats.count} Google reviews · verified {reviewStats.verifiedOn}
+              {reviewStats.count} Google reviews · verified <span className="inline-block">{reviewStats.verifiedOn}</span>
             </Eyebrow>
             <h1 className="mt-5 max-w-3xl text-balance font-serif text-[2.7rem] font-medium leading-[1.04] tracking-tight text-cream sm:text-6xl">
               Waikiki Dental reviews in Roseville, CA.
@@ -1157,7 +1162,7 @@ export function TestimonialsPage() {
               {reviewStats.writtenReviewCount} written patient reviews on Google,
               then gathered the themes people bring up most often.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={reviewStats.href}
                 target="_blank"
@@ -1178,12 +1183,16 @@ export function TestimonialsPage() {
             <div className="flex flex-wrap items-end justify-between gap-5 border-b border-cream/15 pb-6">
               <div>
                 <p className="eyebrow text-gold-soft">Google rating</p>
-                <div className="mt-3 flex items-end gap-3">
+                <div className="mt-3 flex flex-wrap items-end gap-3">
                   <span className="font-serif text-7xl font-medium leading-none text-cream">
                     {rating}
                   </span>
                   <div className="pb-1.5">
-                    <div className="flex gap-1 text-gold-soft" aria-label={`${rating} out of 5 stars`}>
+                    <div
+                      role="img"
+                      aria-label={`${rating} out of 5 stars`}
+                      className="flex gap-1 text-gold-soft"
+                    >
                       {Array.from({ length: 5 }).map((_, index) => (
                         <Star key={index} className="size-4 fill-current" aria-hidden="true" />
                       ))}
@@ -1197,7 +1206,7 @@ export function TestimonialsPage() {
               </p>
             </div>
 
-            <div className="mt-6 grid gap-3" aria-label="Google review rating distribution">
+            <div role="group" className="mt-6 grid gap-3" aria-label="Google review rating distribution">
               {reviewDistribution.map((row) => (
                 <div key={row.stars} className="grid grid-cols-[2.75rem_1fr_2.25rem] items-center gap-3 text-xs">
                   <span className="text-cream/65">{row.stars} star</span>
@@ -1235,7 +1244,7 @@ export function TestimonialsPage() {
             </p>
           </div>
 
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
             {corpusStats.map((stat) => (
               <article key={stat.label} className="rounded-2xl border border-line bg-background p-5 sm:p-6">
                 <p className="font-serif text-4xl font-medium leading-none text-ocean-700">
@@ -1267,11 +1276,11 @@ export function TestimonialsPage() {
             body="Across hundreds of Google reviews, patients keep pointing to the same things: a welcoming, attentive team, clear communication from Dr. Narodovich, and a calmer visit than they expected."
           />
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {featuredTopics.map((topic, index) => (
               <article
                 key={topic.label}
-                className={`rounded-3xl border p-6 ${
+                className={`rounded-3xl border p-5 sm:p-6 ${
                   index === 0
                     ? "border-ocean-700 bg-ocean-700 text-cream"
                     : "border-line bg-cream text-ink"
@@ -1284,7 +1293,7 @@ export function TestimonialsPage() {
                 >
                   {topic.mentions}
                 </p>
-                <h3 className="mt-4 font-serif text-xl font-medium">{topic.label}</h3>
+                <h3 className="mt-4 font-serif text-lg font-medium min-[430px]:text-xl">{topic.label}</h3>
                 <p className={`mt-2 text-sm leading-6 ${index === 0 ? "text-cream/70" : "text-ink-muted"}`}>
                   mentions in Google reviews
                 </p>
@@ -1401,7 +1410,7 @@ export function OralSedationPage() {
             move forward calmly. Dr. Narodovich reviews your medical history and
             compares oral sedation with monitored IV sedation during a calm consultation.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={sedationConsultHref} className="btn btn-sunset">
               Consultation contacts
             </a>
@@ -1421,7 +1430,7 @@ export function OralSedationPage() {
                 {guide.consultation.question}
               </h2>
               <p className="mt-3 leading-8 text-ink-muted">
-                {guide.consultation.answer}
+                <KeepTogether>{guide.consultation.answer}</KeepTogether>
               </p>
               <Link
                 href="/iv-sedation/"
@@ -1431,7 +1440,7 @@ export function OralSedationPage() {
               </Link>
             </div>
           ) : null}
-          <ul className="grid gap-4">
+          <ul className="grid gap-4 self-start">
             {highlights.map((highlight) => (
               <li
                 key={highlight}
@@ -1458,7 +1467,7 @@ export function OralSedationPage() {
             {guide.sections.map(({ heading, body }) => (
               <article key={heading}>
                 <h3 className="font-serif text-2xl font-medium text-ink">{heading}</h3>
-                <p className="mt-3 leading-8 text-ink-muted">{body}</p>
+                <p className="mt-3 leading-8 text-ink-muted"><KeepTogether>{body}</KeepTogether></p>
               </article>
             ))}
           </div>
@@ -1466,7 +1475,7 @@ export function OralSedationPage() {
           <div className="mt-6">
             <FaqList questions={guide.questions} />
           </div>
-          <nav aria-label="Explore sedation options" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700">
+          <nav aria-label="Explore sedation options" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center">
             {guide.links.map(({ href, label }) => (
               <Link className="underline underline-offset-4" key={href} href={href}>
                 {label}
@@ -1476,7 +1485,7 @@ export function OralSedationPage() {
           {guide.relatedGuides ? (
             <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
               <p className="eyebrow text-ocean-600">Related Roseville patient guides</p>
-              <ul className="mt-3 grid gap-2 text-sm font-semibold text-ocean-700 sm:grid-cols-2">
+              <ul className="mt-3 link-list grid gap-x-6 text-sm font-semibold text-ocean-700 sm:grid-cols-2">
                 {guide.relatedGuides.map(({ href, label }) => (
                   <li key={href}>
                     <Link className="underline underline-offset-4" href={href}>
@@ -1509,13 +1518,13 @@ export function OralSedationPage() {
       <section className="border-t border-line bg-cream">
         <div className="wrap py-12">
           <h2 className="font-serif text-3xl text-ink">Ready to talk through sedation options?</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={sedationConsultHref} className="btn btn-sunset">
               Consultation contacts
             </a>
             <SedationContactActions />
           </div>
-          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4">
+          <Link href={scheduleHref} className="mt-5 inline-block underline underline-offset-4 max-lg:mt-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
             Request a routine dental visit
           </Link>
         </div>
@@ -1566,6 +1575,7 @@ export function LocalAreaPage({ area }: { area: LocalAreaPageData }) {
             <PageHeader
               eyebrow={area.eyebrow}
               title={area.h1}
+              longTitle
               body={area.intro}
             />
           </div>
@@ -1594,7 +1604,7 @@ export function LocalAreaPage({ area }: { area: LocalAreaPageData }) {
                 <h2 className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
                   {heading}
                 </h2>
-                <p className="mt-3 leading-8 text-ink-muted">{body}</p>
+                <p className="mt-3 leading-8 text-ink-muted"><KeepTogether>{body}</KeepTogether></p>
               </article>
             ))}
           </div>
@@ -1627,7 +1637,7 @@ export function LocalAreaPage({ area }: { area: LocalAreaPageData }) {
           </div>
           <div className="mt-8 rounded-2xl border border-line bg-cream p-5">
             <p className="eyebrow text-ocean-600">Helpful patient guides</p>
-            <ul className="mt-3 grid gap-2 text-sm font-semibold text-ocean-700 sm:grid-cols-3">
+            <ul className="mt-3 link-list grid gap-x-6 text-sm font-semibold text-ocean-700 sm:grid-cols-3">
               {area.relatedGuides.map(({ href, label }) => (
                 <li key={href}>
                   <Link className="underline underline-offset-4" href={href}>
@@ -1639,7 +1649,7 @@ export function LocalAreaPage({ area }: { area: LocalAreaPageData }) {
           </div>
           <nav
             aria-label="Nearby communities"
-            className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted"
+            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center"
           >
             <span className="font-semibold text-ink">We also see patients from</span>
             {localAreas

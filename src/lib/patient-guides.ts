@@ -79,8 +79,8 @@ export type PatientGuide = {
   updatedOn: string;
   /**
    * Date Dr. Narodovich last reviewed the guide. Leave it out until he has:
-   * the page then credits the practice and makes no review claim. Editing a
-   * guide changes `updatedOn` only.
+   * the page then credits the practice and makes no review claim. Remove it
+   * when clinical text is added that he has not read.
    */
   reviewedOn?: string;
   summary: string;
@@ -1307,7 +1307,6 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "3 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-22",
-    reviewedOn: "2026-12-09",
     summary:
       "Stay calm if a temporary crown loosens between crown visits: learn how to protect the prepared tooth, what never to use, and when to call Roseville.",
     quickAnswer:
@@ -1404,7 +1403,6 @@ export const patientGuides: PatientGuide[] = [
     readingTime: "4 min read",
     publishedOn: "2026-12-09",
     updatedOn: "2026-12-22",
-    reviewedOn: "2026-12-09",
     summary:
       "Distinguish normal short-term sensitivity after a crown appointment from a slightly high bite or deeper nerve irritation that needs an exam.",
     quickAnswer:

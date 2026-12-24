@@ -1,3 +1,4 @@
+import { KeepTogether } from "@/components/keep-together";
 import type { ComparisonTable } from "@/lib/patient-tools";
 
 /**
@@ -7,11 +8,26 @@ import type { ComparisonTable } from "@/lib/patient-tools";
  */
 export function AeoDataTable({ table }: { table: ComparisonTable }) {
   return (
-    <div className="min-w-0 max-w-full overflow-hidden rounded-3xl border border-line bg-cream shadow-soft">
-      <div className="w-full overflow-x-auto">
+    <div className="min-w-0 max-w-full overflow-hidden rounded-3xl border border-line bg-cream shadow-soft @container">
+      <div
+        role="region"
+        aria-label={table.caption}
+        // Keyboard visitors scroll the table with the arrow keys on small screens.
+        tabIndex={0}
+        className="w-full overflow-x-auto rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ocean-600"
+      >
         <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
-          <caption className="border-b border-line bg-surface-alt px-5 py-3.5 text-left font-serif text-lg font-medium text-ink">
-            {table.caption}
+          <caption className="border-b border-line bg-surface-alt text-left font-serif text-lg font-medium text-ink">
+            {/* Sized to the card, not the wider table, so it wraps and stays put. */}
+            <span className="sticky left-0 block w-[100cqw] px-5 py-3.5">
+              {table.caption}
+              <span
+                aria-hidden="true"
+                className="mt-1 block font-sans text-xs font-normal text-ink-muted @min-[34rem]:hidden"
+              >
+                Swipe sideways to see the full table
+              </span>
+            </span>
           </caption>
           <thead>
             <tr className="border-b border-line bg-ocean-50/60">
@@ -36,11 +52,11 @@ export function AeoDataTable({ table }: { table: ComparisonTable }) {
                       scope="row"
                       className="px-5 py-3.5 font-semibold text-ink"
                     >
-                      {cell}
+                      <KeepTogether>{cell}</KeepTogether>
                     </th>
                   ) : (
                     <td key={`${row[0]}-${index}`} className="px-5 py-3.5 leading-6 text-ink-muted">
-                      {cell}
+                      <KeepTogether>{cell}</KeepTogether>
                     </td>
                   ),
                 )}

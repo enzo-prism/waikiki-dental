@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { KeepTogether } from "@/components/keep-together";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BadgeCheck } from "lucide-react";
 import { AeoDataTable } from "@/components/aeo-table";
@@ -155,14 +156,14 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                 Quick answer
               </p>
               <p className="mt-2 text-sm leading-7 text-ink sm:text-base">
-                {guide.quickAnswer}
+                <KeepTogether>{guide.quickAnswer}</KeepTogether>
               </p>
             </div>
             {guide.isUrgentTopic ? (
               <p className="mt-4 leading-7 text-ink">
                 In or near Roseville, CA? Call{" "}
                 <a
-                  className="font-semibold text-ocean-700 underline underline-offset-4"
+                  className="inline-block font-semibold text-ocean-700 underline underline-offset-4"
                   href={site.phoneHref}
                 >
                   {site.phone}
@@ -172,28 +173,40 @@ export default async function PatientGuideArticlePage({ params }: Props) {
             ) : null}
 
             <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-cream p-4">
-              <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-ocean-50">
-                <Image
-                  src={doctorAvatar}
-                  alt="Dr. Narodovich"
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              </span>
+              {guide.reviewedOn ? (
+                <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-ocean-50">
+                  <Image
+                    src={doctorAvatar}
+                    alt="Dr. Narodovich"
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
+                </span>
+              ) : null}
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-semibold text-ink">
-                  {guide.reviewedOn ? "Reviewed by" : "From the office of"}{" "}
-                  <Link
-                    href={doctorProfilePath}
-                    className="text-ocean-700 underline underline-offset-4"
-                  >
-                    {doctor.name}
-                  </Link>
+                  {guide.reviewedOn ? (
+                    <>
+                      Reviewed by{" "}
+                      <Link
+                        href={doctorProfilePath}
+                        className="text-ocean-700 underline underline-offset-4"
+                      >
+                        {doctor.name}
+                      </Link>
+                    </>
+                  ) : (
+                    `Published by ${site.name}`
+                  )}
                 </p>
                 <p className="text-ink-muted">
-                  Roseville dentist · California DDS #57101 · Moderate Sedation Permit #44 · Updated{" "}
-                  <time dateTime={guide.updatedOn}>{formatIsoDate(guide.updatedOn)}</time>
+                  {guide.reviewedOn
+                    ? "Roseville dentist · California DDS #57101 · Moderate Sedation Permit #44 · Updated "
+                    : "General information, not a diagnosis · Updated "}
+                  <time dateTime={guide.updatedOn} className="inline-block">
+                    {formatIsoDate(guide.updatedOn)}
+                  </time>
                 </p>
               </div>
             </div>
@@ -213,7 +226,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                     {section.heading}
                   </h2>
                   <p className="mt-3 text-base leading-8 text-ink-muted sm:text-lg">
-                    {section.body}
+                    <KeepTogether>{section.body}</KeepTogether>
                   </p>
                 </section>
               ))}
@@ -232,7 +245,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
               <p className="eyebrow text-ocean-600">Next steps in Roseville</p>
               <nav
                 aria-label="Related care pages"
-                className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700"
+                className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-ocean-700 max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center"
               >
                 {guide.relatedLinks.map(({ href, label }) => (
                   <Link
@@ -245,15 +258,15 @@ export default async function PatientGuideArticlePage({ params }: Props) {
                 ))}
               </nav>
               <p className="mt-6 text-sm leading-7 text-ink-muted">
-                Visit Waikiki Dental at {site.address}, or call/text{" "}
-                <a className="underline" href={site.phoneHref}>
+                Visit Waikiki Dental at <KeepTogether>{site.address}</KeepTogether>, or call/text{" "}
+                <a className="inline-block underline" href={site.phoneHref}>
                   {site.phone}
                 </a>{" "}
                 Monday through Friday.
               </p>
               {guide.professionalRecord ? (
-                <p className="mt-3 inline-flex flex-wrap items-center gap-1.5 text-sm leading-7 text-ink-muted">
-                  <BadgeCheck className="size-4 text-ocean-600" aria-hidden="true" />
+                <p className="mt-3 flex items-start gap-2 text-sm leading-7 text-ink-muted">
+                  <BadgeCheck className="mt-1.5 size-4 text-ocean-600" aria-hidden="true" />
                   <span>
                     State license verification:{" "}
                     <a className="underline" href={guide.professionalRecord.href}>
@@ -284,7 +297,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
             <div className="mt-12">
               <Link
                 href="/guides/"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-ocean-700 underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean-700 underline underline-offset-4"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
                 Back to all Roseville patient guides
@@ -331,7 +344,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
             <p className="mt-2 max-w-xl text-ink-muted">
               Our Roseville front desk arranges sedation consultations directly by phone or text.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href={sedationConsultHref} className="btn btn-sunset">
                 Consultation contacts
               </a>
@@ -339,7 +352,7 @@ export default async function PatientGuideArticlePage({ params }: Props) {
             </div>
             <Link
               href={scheduleHref}
-              className="mt-5 inline-block text-sm font-semibold text-ocean-700 underline underline-offset-4"
+              className="mt-5 inline-block text-sm font-semibold text-ocean-700 underline underline-offset-4 max-lg:mt-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
             >
               Request a routine dental visit
             </Link>

@@ -22,7 +22,7 @@ Baseline for the queries this release targets (same dates, 0 clicks each):
 - **Listing test:** the Invisalign and crown titles and descriptions are unchanged, but both pages gained a quick answer, a table and a new heading on December 22. Treat that as a content change when reading the December 1 test.
 - The homepage title now leads with "Roseville Dentist". Its description and heading are unchanged.
 - Four guides were added: permanent crown fell off, broken bracket or poking wire, teeth whitening options, and veneers vs. crowns.
-- `reviewedOn` in `src/lib/patient-guides.ts` controls the "Reviewed by" line and the `reviewedBy` markup. The four new guides do not have it. Add the date only after Dr. Narodovich has reviewed the guide. The 20 older guides keep the dates they already displayed.
+- `reviewedOn` in `src/lib/patient-guides.ts` controls the "Reviewed by" line and the `reviewedBy` markup. The four new guides do not have it, and neither do the temporary crown and pain-after-crown guides, which gained new answers on December 22. Add the date only after Dr. Narodovich has reviewed the guide. The other 18 keep the dates they already displayed.
 - After release: submit the sitemap again, run `scripts/ping-indexnow.mjs`, and compare 28 full days against the table above.
 
 ## December 9, 2026 search and booking follow-up

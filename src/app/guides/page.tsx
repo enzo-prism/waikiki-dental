@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarCheck, Compass } from "lucide-react";
 import { OfficeContactLinks } from "@/components/office-contact-links";
@@ -10,8 +9,6 @@ import { patientGuides } from "@/lib/patient-guides";
 import {
   absoluteUrl,
   dentistId,
-  doctor,
-  doctorAvatar,
   doctorProfilePath,
   scheduleHref,
 } from "@/lib/site";
@@ -87,8 +84,7 @@ export default function GuidesHubPage() {
             Clear answers before your visit.
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-muted">
-            {patientGuides.length} straightforward guides from Dr. Narodovich&rsquo;s
-            Roseville office covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
+            {patientGuides.length} straightforward guides from Waikiki Dental covering monitored IV sedation, oral conscious sedation, dental implants, two-visit
             lab-made crowns, veneers, whitening, urgent tooth symptoms, and written estimates across Roseville and
             Greater Sacramento.
           </p>
@@ -105,7 +101,7 @@ export default function GuidesHubPage() {
               <a
                 key={category}
                 href={`#${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                className="rounded-full border border-line bg-cream px-4 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-ocean-300 hover:text-ocean-800"
+                className="inline-flex items-center rounded-full border border-line bg-cream px-4 py-1.5 text-xs max-lg:min-h-11 font-semibold text-ink-muted transition hover:border-ocean-300 hover:text-ocean-800"
               >
                 {category}
               </a>
@@ -156,14 +152,14 @@ export default function GuidesHubPage() {
                     <Link
                       key={guide.slug}
                       href={`/guides/${guide.slug}/`}
-                      className="group card flex flex-col p-7 transition hover:border-ocean-300"
+                      className="group card flex flex-col p-7 md:max-lg:last:odd:col-span-2 transition hover:border-ocean-300"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-600">
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-ocean-600">
                         <span className="inline-flex items-center gap-1.5">
                           <BookOpen className="size-3.5" aria-hidden="true" />
                           {guide.category}
                         </span>
-                        <span className="text-ink-soft">{guide.readingTime}</span>
+                        <span className="shrink-0 text-ink-soft">{guide.readingTime}</span>
                       </div>
                       <h3 className="mt-4 font-serif text-xl font-medium leading-snug tracking-tight text-ink">
                         {guide.title}
@@ -184,20 +180,10 @@ export default function GuidesHubPage() {
           })}
 
           <div className="flex flex-col gap-6 rounded-3xl border border-line bg-cream p-7 sm:flex-row sm:items-center sm:p-8">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-line bg-ocean-50">
-              <Image
-                src={doctorAvatar}
-                alt="Dr. Narodovich"
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            </span>
             <div>
-              <p className="eyebrow text-ocean-600">From the office of {doctor.name}</p>
+              <p className="eyebrow text-ocean-600">About these guides</p>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-ink-muted">
-                Every guide reflects Waikiki Dental&rsquo;s verified Roseville clinical facts.
-                Explore{" "}
+                These guides give general information and do not replace an exam. Explore{" "}
                 <Link
                   className="font-semibold text-ocean-700 underline underline-offset-4"
                   href="/iv-sedation/"

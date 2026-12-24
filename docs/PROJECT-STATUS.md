@@ -1,6 +1,6 @@
 # Project status
 
-Last reviewed: December 22, 2026
+Last reviewed: December 24, 2026
 
 ## Current production baseline
 
@@ -18,6 +18,22 @@ Last reviewed: December 22, 2026
 - Vercel project: `waikiki-dental-preview`
 - Scheduling: every appointment CTA remains on-site at
   `/request-appointment/`; no legacy booking-system links are permitted
+
+## December 24, 2026 second design review (pending release)
+
+- Read every page template by eye at phone, tablet, laptop and wide sizes, and checked every page in Firefox 136, Chromium and WebKitGTK. No physical phone was used.
+- Contact form errors now appear beside the field to fix and move focus there. Text fields show one focus ring.
+- Fixed footer hours breaking mid-word on tablets turned sideways (1024px).
+- Phone numbers, hours, dates, suite numbers and names stay on one line (`src/components/keep-together.tsx`); headings balance and paragraphs avoid one-word last lines.
+- Rebalanced uneven sections (homepage visit panel, IV sedation, doctor page, services hub, odd last cards), gave each service its own icon, redrew the small hibiscus mark, and enlarged small touch targets.
+- Printed pages use dark text on white without the fixed phone bar.
+- Covered by `e2e/layout.spec.ts`.
+
+## December 22, 2026 design review (PR #36)
+
+- Checked every page from 280px to 2560px in Chromium and at 447px, 820px and 1280px in WebKitGTK (Safari's engine), with the seasonal layer on and off. Firefox was not run.
+- Fixed contact form alignment and padding, two-line buttons, comparison tables on phones, the phone menu on short and sideways screens, disclosure chevrons, review card spacing, stretched homepage and IV sedation panels, and the seasonal palm covering the greeting below 360px.
+- Layout regressions are covered by `e2e/layout.spec.ts`.
 
 ## December 9, 2026 SEO & AEO v2 release
 

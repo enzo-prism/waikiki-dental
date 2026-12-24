@@ -181,6 +181,8 @@ describe("oral conscious sedation page, patient guides, and interactive tools", 
     assert.deepEqual(
       patientGuides.filter((guide) => !guide.reviewedOn).map((guide) => guide.slug),
       [
+        "temporary-crown-fell-off-what-to-do",
+        "tooth-pain-after-dental-crown",
         "dental-crown-fell-off-what-to-do",
         "broken-bracket-or-poking-wire",
         "teeth-whitening-options-compared",

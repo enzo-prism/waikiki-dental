@@ -1,4 +1,5 @@
 import { OfficeContactLinks } from "@/components/office-contact-links";
+import { KeepTogether } from "@/components/keep-together";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -201,7 +202,7 @@ export function ServicesGrid({ items = featuredServices }: { items?: Service[] }
       ? ""
       : rest.length === 2
         ? "sm:grid-cols-2"
-        : "sm:grid-cols-2 lg:grid-cols-3";
+        : "sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2";
 
   return (
     <div className="grid gap-5">
@@ -230,7 +231,7 @@ export function FlagshipServices() {
           title="IV sedation dentistry and dental implants in Roseville."
           body="Calm, carefully planned care for anxious patients and lasting tooth replacement, backed by full restorative, cosmetic, orthodontic, and family dentistry under one roof."
         />
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted max-lg:gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center">
           <Link
             href="/roseville-dental-care/"
             className="inline-flex items-center gap-1.5 font-semibold text-ocean-700 transition hover:text-ocean-800"
@@ -238,7 +239,7 @@ export function FlagshipServices() {
             Explore all Roseville services
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-          <span className="text-line-strong" aria-hidden="true">·</span>
+          <span className="text-line-strong max-lg:hidden" aria-hidden="true">·</span>
           <Link href="/dental-crowns/" className="underline decoration-ocean-200 underline-offset-4 transition hover:text-ocean-700">
             Lab-made crowns
           </Link>
@@ -285,8 +286,8 @@ export function PaymentStrip({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
       <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
-        <ShieldCheck className="size-4 text-ocean-600" aria-hidden="true" />
-        {paymentOptions.insuranceNote}
+        <ShieldCheck className="mt-0.5 size-4 self-start text-ocean-600" aria-hidden="true" />
+        <span className="text-pretty">{paymentOptions.insuranceNote}</span>
       </span>
       <div className="flex flex-wrap gap-2">
         {paymentOptions.items.map((item) => (
@@ -351,7 +352,7 @@ export function HomeReviewProof() {
 
           <Link
             href="/patient-testimonials/"
-            className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-cream underline-offset-4 hover:underline"
+            className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-cream max-lg:mt-4 max-lg:min-h-11 underline-offset-4 hover:underline"
           >
             Read all patient reviews
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -425,7 +426,7 @@ export function TeamWelcome() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link href={scheduleHref} className="btn btn-sunset">
               <CalendarCheck className="size-4" aria-hidden="true" />
               Request Appointment
@@ -450,8 +451,8 @@ export function TeamWelcome() {
 export function DoctorSpotlight() {
   return (
     <section className="reveal bg-surface-alt py-20 sm:py-24">
-      <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <div className="relative mx-auto w-full max-w-[275px] lg:mx-0">
+      <div className="wrap grid gap-12 md:grid-cols-[0.6fr_1.4fr] md:items-center lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="relative mx-auto w-full max-w-[275px] md:mx-0">
           <div className="relative aspect-[275/412] overflow-hidden rounded-3xl border border-line shadow-soft">
             <DoctorPortrait priority={false} />
           </div>
@@ -499,6 +500,27 @@ export function VisitPanel({
   showForm?: boolean;
 } = {}) {
   const FormHeading = headingLevel === "h1" ? "h2" : "h3";
+  const officeHours = (
+    <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
+      <p className="eyebrow mb-3">Office hours</p>
+      <dl className="grid gap-2" aria-label="Office hours">
+        {hours.map(([day, time]) => {
+          const closed = time === "Closed";
+          return (
+            <div
+              key={day}
+              className="flex justify-between gap-4 border-b border-line/70 pb-2 text-sm last:border-0 last:pb-0"
+            >
+              <dt className="text-ink-muted">{day}</dt>
+              <dd className={closed ? "text-ink-soft" : "font-semibold text-ink"}>
+                {time}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  );
 
   return (
     <section className="reveal bg-background py-20 sm:py-24">
@@ -526,7 +548,7 @@ export function VisitPanel({
               />
               <span>
                 <span className="block font-serif text-lg text-ink">
-                  {site.address}
+                  <KeepTogether>{site.address}</KeepTogether>
                 </span>
                 <span className="mt-1 block text-sm text-ink-muted">
                   Get directions in Google Maps
@@ -542,25 +564,7 @@ export function VisitPanel({
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-line bg-cream p-5">
-            <p className="eyebrow mb-3">Office hours</p>
-            <dl className="grid gap-2" aria-label="Office hours">
-              {hours.map(([day, time]) => {
-                const closed = time === "Closed";
-                return (
-                  <div
-                    key={day}
-                    className="flex justify-between gap-4 border-b border-line/70 pb-2 text-sm last:border-0 last:pb-0"
-                  >
-                    <dt className="text-ink-muted">{day}</dt>
-                    <dd className={closed ? "text-ink-soft" : "font-semibold text-ink"}>
-                      {time}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </div>
+          {showForm ? officeHours : null}
 
           <PaymentStrip className="mt-6" />
 
@@ -607,25 +611,28 @@ export function VisitPanel({
             </div>
           </div>
         ) : (
-          <div className="flex flex-col justify-between rounded-[1.75rem] bg-deep p-8 text-cream sm:p-10">
-            <div>
-              <p className="eyebrow text-gold-soft">Schedule your visit</p>
-              <h3 className="mt-4 font-serif text-3xl font-medium tracking-tight text-cream">
-                Start with a simple conversation.
-              </h3>
-              <p className="mt-4 max-w-md text-pretty leading-8 text-cream/75">
-                Send a request anytime, or call or text our Roseville office
-                directly. Our team will confirm your appointment and answer any
-                questions ahead of your visit.
-              </p>
+          <div>
+            <div className="rounded-[1.75rem] bg-deep p-8 text-cream sm:p-10">
+              <div>
+                <p className="eyebrow text-gold-soft">Schedule your visit</p>
+                <h3 className="mt-4 font-serif text-3xl font-medium tracking-tight text-cream">
+                  Start with a simple conversation.
+                </h3>
+                <p className="mt-4 max-w-md text-pretty leading-8 text-cream/75">
+                  Send a request anytime, or call or text our Roseville office
+                  directly. Our team will confirm your appointment and answer any
+                  questions ahead of your visit.
+                </p>
+              </div>
+              <div className="mt-8 flex flex-col gap-3">
+                <Link href={scheduleHref} className="btn btn-sunset">
+                  <CalendarCheck className="size-4" aria-hidden="true" />
+                  Request Appointment
+                </Link>
+                <OfficeContactLinks className="border-cream/40 text-cream hover:border-cream hover:bg-cream/10" />
+              </div>
             </div>
-            <div className="mt-8 flex flex-col gap-3">
-              <Link href={scheduleHref} className="btn btn-sunset">
-                <CalendarCheck className="size-4" aria-hidden="true" />
-                Request Appointment
-              </Link>
-              <OfficeContactLinks className="border-cream/40 text-cream hover:border-cream hover:bg-cream/10" />
-            </div>
+            {officeHours}
           </div>
         )}
       </div>
@@ -637,7 +644,7 @@ export function VisitPanel({
 export function BookStrip() {
   return (
     <section className="border-t border-line bg-cream">
-      <div className="wrap flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+      <div className="wrap flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="font-serif text-3xl font-medium tracking-tight text-ink">
             Whenever you are ready.
@@ -646,7 +653,7 @@ export function BookStrip() {
             Send a request anytime, or call or text our Roseville front desk.
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <Link href={scheduleHref} className="btn btn-sunset">
             <CalendarCheck className="size-4" aria-hidden="true" />
             Request Appointment
