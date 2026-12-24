@@ -15,7 +15,7 @@ import { DesktopNav, MobileMenu } from "./site-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 print:static border-b border-line bg-cream/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 print:static border-b border-line bg-cream/[0.97] backdrop-blur-xl">
       <nav
         aria-label="Primary"
         className="wrap-wide flex items-center justify-between gap-6 py-3.5"
